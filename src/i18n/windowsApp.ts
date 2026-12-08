@@ -8,7 +8,8 @@
  *
  * Facts on this page must stay true: the app is a Tauri shell that opens the
  * web cabinet (so it always runs the current workspace version), the
- * installer is not code-signed yet (SmartScreen warning), Pro = a license key
+ * direct-download installer is not code-signed (SmartScreen warning; the
+ * Microsoft Store version is signed by Microsoft), Pro = a license key
  * that comes with any active paid NICS Trading Ecosystem subscription, 2 computers
  * per key, daily check, 7 days offline grace (src/features/cabinet/license.ts).
  */
@@ -17,9 +18,8 @@ export const WINDOWS_APP_LANGS = ["en", "ru", "bg", "de", "es"] as const;
 export type WindowsAppLang = (typeof WINDOWS_APP_LANGS)[number];
 
 export const WINDOWS_APP_DOWNLOAD = "/downloads/NICS-Trading-Ecosystem-Setup.exe";
-// Microsoft Store listing is pending (Partner Center identity not set up yet).
-// Put the Store URL here when it exists; the button turns live by itself.
-export const WINDOWS_APP_STORE_URL = "";
+// Microsoft Store listing, published 2026-12-08 (Store ID 9PN9SN8Q9K51).
+export const WINDOWS_APP_STORE_URL = "https://apps.microsoft.com/detail/9PN9SN8Q9K51";
 
 export const windowsAppPath = (lang: string) =>
   lang !== "en" && (WINDOWS_APP_LANGS as readonly string[]).includes(lang)
@@ -119,7 +119,7 @@ const en: WindowsAppTexts = {
   faq: [
     { q: "Is the app free?", a: "Downloading and signing in is free. The trading screens need Pro, which comes with any active paid NICS Trading Ecosystem subscription." },
     { q: "Does the app place trades for me?", a: "No. It delivers technical analysis; you decide whether to open a position with your broker." },
-    { q: "Why does Windows show a warning?", a: "The installer is not code-signed yet. The Microsoft Store version, signed by Microsoft, is being prepared." },
+    { q: "Why does Windows show a warning?", a: "The direct-download installer is not code-signed yet. Install from the Microsoft Store instead: that version is signed by Microsoft and updates automatically." },
     { q: "Do I need to update the app?", a: "The workspace inside the app loads the current version every time it starts, so new features arrive without reinstalling." },
     { q: "Is there a Mac or mobile version?", a: "Not as a separate app yet. On Mac, phone or tablet use the web dashboard or the Telegram Mini App with the same account." },
     { q: "Can I use one subscription on several devices?", a: "Yes: the web dashboard and Telegram everywhere, and the Windows app on up to two computers per key." },
@@ -190,7 +190,7 @@ const ru: WindowsAppTexts = {
   faq: [
     { q: "Приложение бесплатное?", a: "Скачать и войти можно бесплатно. Торговые экраны работают с Pro, который входит в любую активную платную подписку NICS Trading Ecosystem." },
     { q: "Приложение само открывает сделки?", a: "Нет. Оно даёт технический анализ, а решение открыть позицию у брокера принимаете вы." },
-    { q: "Почему Windows показывает предупреждение?", a: "Установщик пока без цифровой подписи. Версия для Microsoft Store, подписанная Microsoft, готовится." },
+    { q: "Почему Windows показывает предупреждение?", a: "Установщик для прямого скачивания пока без цифровой подписи. Установите приложение из Microsoft Store: эта версия подписана Microsoft и обновляется сама." },
     { q: "Нужно ли обновлять приложение?", a: "Рабочее место внутри приложения при каждом запуске загружает актуальную версию, новые функции появляются без переустановки." },
     { q: "Есть версия для Mac или телефона?", a: "Отдельного приложения пока нет. На Mac, телефоне или планшете используйте веб-кабинет или Mini App в Telegram с тем же аккаунтом." },
     { q: "Можно пользоваться одной подпиской на нескольких устройствах?", a: "Да: веб-кабинет и Telegram — везде, приложение для Windows — на двух компьютерах на один ключ." },
@@ -261,7 +261,7 @@ const bg: WindowsAppTexts = {
   faq: [
     { q: "Безплатно ли е приложението?", a: "Изтеглянето и входът са безплатни. Търговските екрани изискват Pro, който е включен във всеки активен платен абонамент за NICS Trading Ecosystem." },
     { q: "Приложението само ли отваря сделки?", a: "Не. То дава технически анализ, а решението да отворите позиция при брокера е ваше." },
-    { q: "Защо Windows показва предупреждение?", a: "Инсталаторът все още няма цифров подпис. Подготвя се версия за Microsoft Store, подписана от Microsoft." },
+    { q: "Защо Windows показва предупреждение?", a: "Инсталаторът за директно изтегляне все още няма цифров подпис. Инсталирайте от Microsoft Store: тази версия е подписана от Microsoft и се обновява автоматично." },
     { q: "Трябва ли да обновявам приложението?", a: "Работното място в приложението зарежда актуалната версия при всяко стартиране, новите функции идват без преинсталиране." },
     { q: "Има ли версия за Mac или телефон?", a: "Все още няма отделно приложение. На Mac, телефон или таблет използвайте уеб таблото или Mini App в Telegram със същия акаунт." },
     { q: "Може ли един абонамент на няколко устройства?", a: "Да: уеб таблото и Telegram навсякъде, а приложението за Windows — на до два компютъра с един ключ." },
@@ -332,7 +332,7 @@ const de: WindowsAppTexts = {
   faq: [
     { q: "Ist die App kostenlos?", a: "Download und Anmeldung sind kostenlos. Die Trading-Bereiche benötigen Pro, das in jedem aktiven bezahlten NICS Trading Ecosystem Abo enthalten ist." },
     { q: "Eröffnet die App Trades für mich?", a: "Nein. Sie liefert technische Analysen; ob Sie bei Ihrem Broker eine Position eröffnen, entscheiden Sie." },
-    { q: "Warum zeigt Windows eine Warnung?", a: "Der Installer ist noch nicht digital signiert. Eine von Microsoft signierte Version für den Microsoft Store wird vorbereitet." },
+    { q: "Warum zeigt Windows eine Warnung?", a: "Der Installer zum direkten Download ist noch nicht digital signiert. Installieren Sie die App aus dem Microsoft Store: Diese Version ist von Microsoft signiert und aktualisiert sich automatisch." },
     { q: "Muss ich die App aktualisieren?", a: "Der Arbeitsplatz in der App lädt bei jedem Start die aktuelle Version, neue Funktionen kommen ohne Neuinstallation." },
     { q: "Gibt es eine Mac- oder Handy-Version?", a: "Noch nicht als eigene App. Auf Mac, Handy oder Tablet nutzen Sie das Web-Dashboard oder die Telegram Mini App mit demselben Konto." },
     { q: "Kann ich ein Abo auf mehreren Geräten nutzen?", a: "Ja: Web-Dashboard und Telegram überall, die Windows-App auf bis zu zwei Computern pro Schlüssel." },
@@ -403,7 +403,7 @@ const es: WindowsAppTexts = {
   faq: [
     { q: "¿La app es gratis?", a: "Descargarla y acceder es gratis. Las pantallas de trading necesitan Pro, que viene con cualquier suscripción de pago activa de NICS Trading Ecosystem." },
     { q: "¿La app abre operaciones por mí?", a: "No. Ofrece análisis técnico; tú decides si abrir una posición con tu bróker." },
-    { q: "¿Por qué Windows muestra un aviso?", a: "El instalador aún no tiene firma digital. Se está preparando la versión de Microsoft Store, firmada por Microsoft." },
+    { q: "¿Por qué Windows muestra un aviso?", a: "El instalador de descarga directa aún no tiene firma digital. Instala la app desde Microsoft Store: esa versión está firmada por Microsoft y se actualiza sola." },
     { q: "¿Tengo que actualizar la app?", a: "El espacio de trabajo dentro de la app carga la versión actual en cada inicio, así que las novedades llegan sin reinstalar." },
     { q: "¿Hay versión para Mac o móvil?", a: "Todavía no como app aparte. En Mac, móvil o tablet usa el panel web o la Mini App de Telegram con la misma cuenta." },
     { q: "¿Puedo usar una suscripción en varios dispositivos?", a: "Sí: el panel web y Telegram en todas partes, y la app de Windows en hasta dos ordenadores por clave." },
