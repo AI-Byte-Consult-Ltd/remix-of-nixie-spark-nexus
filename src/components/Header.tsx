@@ -15,8 +15,9 @@ import logoImg from "@/assets/logo.jpeg";
 import { isHalloween } from "@/lib/halloween";
 import { isNewYear } from "@/lib/newYear";
 import { JOURNAL_LABEL, journalPath } from "@/i18n/phasedSeo";
+import { isHiddenLang } from "@/i18n/hiddenLangs";
 
-const languages: {code: Language;flag: string;name: string;}[] = [
+const allLanguages: {code: Language;flag: string;name: string;}[] = [
 { code: "en", flag: "🇬🇧", name: "English" },
 { code: "de", flag: "🇩🇪", name: "Deutsch" },
 { code: "fr", flag: "🇫🇷", name: "Français" },
@@ -29,6 +30,9 @@ const languages: {code: Language;flag: string;name: string;}[] = [
 { code: "ru", flag: "🇷🇺", name: "Русский" },
 { code: "es", flag: "🇪🇸", name: "Español" },
 { code: "pt", flag: "🇵🇹", name: "Português" }];
+
+// Hidden languages (src/i18n/hiddenLangs.ts) stay translated but are not offered.
+const languages = allLanguages.filter((l) => !isHiddenLang(l.code));
 
 
 const nicsServices = [

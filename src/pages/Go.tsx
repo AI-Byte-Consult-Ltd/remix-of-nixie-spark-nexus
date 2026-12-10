@@ -1,5 +1,6 @@
 import { ArrowRight, Briefcase, Clapperboard, Send } from "lucide-react";
 import SEO from "@/components/SEO";
+import { isHiddenLang } from "@/i18n/hiddenLangs";
 import alexanderPhoto from "@/assets/go-alexander.webp";
 
 // Link-in-bio page for Instagram, TikTok, YouTube and Threads profiles:
@@ -85,11 +86,12 @@ const Go = () => {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const utm = `utm_source=${tag}&utm_medium=bio&utm_campaign=go`;
   const search = typeof window !== "undefined" ? window.location.search : "";
-  const langLinks: { code: Lang; label: string; href: string }[] = [
+  const allLangLinks: { code: Lang; label: string; href: string }[] = [
     { code: "ru", label: "RU", href: `/ru/go${search}` },
     { code: "bg", label: "BG", href: `/bg/go${search}` },
     { code: "en", label: "EN", href: `/go${search}` },
   ];
+  const langLinks = allLangLinks.filter((l) => !isHiddenLang(l.code));
 
   const buttons = [
     { icon: Clapperboard, title: c.video[0], text: c.video[1], href: `${prefix}/subtitles?${utm}`, external: false },

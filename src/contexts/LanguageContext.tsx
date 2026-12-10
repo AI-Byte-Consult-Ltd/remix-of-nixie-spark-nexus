@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { PHASED_BASE_PATHS, isPhase1 } from "@/i18n/phasedSeo";
+import { isHiddenLang, visibleAlternates } from "@/i18n/hiddenLangs";
 import { subPageTranslations } from "./subPageTranslations";
 import { componentTranslations } from "./componentTranslations";
 
@@ -2309,11 +2310,11 @@ export const getLocalizedSeoMeta = (basePath: string, language: Language) => {
     canonical: `${SITE_URL}${pathFor(langPrefix)}`,
     htmlLang,
     locale,
-    alternates: [
+    alternates: visibleAlternates([
       { lang: "en", href: `${SITE_URL}${pathFor("")}` },
       ...URL_LANGUAGES.map((lang) => ({ lang, href: `${SITE_URL}${pathFor(`/${lang}`)}` })),
       { lang: "x-default", href: `${SITE_URL}${pathFor("")}` },
-    ],
+    ]),
   };
 };
 
@@ -2322,7 +2323,9 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const fromPath = detectLanguageFromPath();
     if (fromPath) return fromPath;
     const saved = localStorage.getItem("language");
-    return (saved as Language) || "en";
+    // A hidden language (src/i18n/hiddenLangs.ts) is used only on its own
+    // /<lang>/ pages, never carried over to the rest of the site.
+    return saved && !isHiddenLang(saved) ? (saved as Language) : "en";
   });
 
   const setLanguage = (lang: Language) => {
@@ -2342,7 +2345,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   // /nics-video in a new tab) does not fall back to an older stored choice.
   useEffect(() => {
     const fromPath = detectLanguageFromPath();
-    if (!fromPath) return;
+    if (!fromPath || isHiddenLang(fromPath)) return;
     try {
       localStorage.setItem("language", fromPath);
     } catch {

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+import { isHiddenLang, isHiddenLangPath, visibleAlternates } from "@/i18n/hiddenLangs";
 
 // GitHub Pages serves one fully pre-rendered <head> per URL (see
 // scripts/generate-seo-pages.mjs), correct for whatever route a crawler or
@@ -64,10 +65,17 @@ const SEO = ({
   ogType = "website",
   locale = "en_US",
   htmlLang = "en",
-  alternates,
   jsonLd,
-  noindex,
+  noindex: noindexProp,
+  alternates: rawAlternates,
 }: SEOProps) => {
+  // Pages of a hidden language (src/i18n/hiddenLangs.ts) still open by direct
+  // link, but are not indexed, and no page names them as an alternate.
+  const noindex =
+    noindexProp ||
+    isHiddenLang(htmlLang) ||
+    (typeof window !== "undefined" && isHiddenLangPath(window.location.pathname));
+  const alternates = rawAlternates && visibleAlternates(rawAlternates);
   const rawCanonical = noindex
     ? undefined
     : canonical ||

@@ -4,6 +4,7 @@ import { subPageTranslations } from "../src/contexts/subPageTranslations.ts";
 import { buildBlog } from "./blog.mjs";
 import { windowsAppTexts, WINDOWS_APP_LANGS, WINDOWS_APP_DOWNLOAD } from "../src/i18n/windowsApp.ts";
 import { PHASE1_LANGS } from "../src/i18n/phasedSeo.ts";
+import { isHiddenLang, isHiddenLangPath, visibleAlternates } from "../src/i18n/hiddenLangs.ts";
 import { tradingSoftwareTexts } from "../src/i18n/tradingSoftware.ts";
 import { ecosystemTexts } from "../src/i18n/ecosystem.ts";
 import { aboutTexts } from "../src/i18n/aboutPage.ts";
@@ -82,7 +83,7 @@ const websiteNode = {
   "@id": `${siteUrl}/#website`,
   url: `${siteUrl}/`,
   name: "AI Byte Consult",
-  inLanguage: ALL_LANGUAGES,
+  inLanguage: ALL_LANGUAGES.filter((lang) => !isHiddenLang(lang)),
   publisher: { "@id": `${siteUrl}/#organization` },
 };
 
@@ -526,7 +527,13 @@ const staticBody = (page) => {
   return `<div style="max-width:720px;margin:0 auto;padding:96px 16px;font-family:system-ui,sans-serif;color:#0f172a"><h1 style="font-size:28px;line-height:1.25">${escapeAttribute(page.title)}</h1><p style="font-size:16px;line-height:1.6;color:#475569">${escapeAttribute(page.description)}</p>${sections}<nav style="font-size:14px;line-height:2;margin-top:28px">${links}</nav></div>`;
 };
 
-const renderPage = (page, noindex = false) => {
+// Pages of a hidden language (src/i18n/hiddenLangs.ts) are still written, so
+// old links open, but they are noindex and out of the sitemap, and no page
+// lists them as an hreflang alternate.
+const isHiddenPage = (page) => isHiddenLang(page.lang) || isHiddenLangPath(page.route);
+
+const renderPage = (page, noindexArg = false) => {
+  const noindex = noindexArg || isHiddenPage(page);
   const canonical = urlFor(page.route);
   const clean = removeManagedTags(baseHtml);
   const robots = noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
@@ -539,7 +546,7 @@ const renderPage = (page, noindex = false) => {
   const ogUrlTag = noindex ? "" : `\n    <meta property="og:url" content="${canonical}" />`;
   const alternateTags = noindex
     ? ""
-    : (page.alternates || [])
+    : visibleAlternates(page.alternates || [])
         .map((alt) => `\n    <link rel="alternate" hreflang="${alt.lang}" href="${urlFor(alt.path)}" />`)
         .join("");
   const image = page.ogImage || defaultImage;
@@ -680,12 +687,13 @@ for (const lang of ALL_LANGUAGES) {
 }
 const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = pages
+  .filter((page) => !isHiddenPage(page))
   .map((page) => {
     const loc = urlFor(page.route);
     const { priority = "0.5", changefreq = "monthly" } = sitemapMeta[page.route] || {};
     // Language versions are listed in the sitemap too (Google reads hreflang
     // from either place; having both makes the grouping explicit).
-    const links = (page.alternates || [])
+    const links = visibleAlternates(page.alternates || [])
       .map((alt) => `\n    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${urlFor(alt.path)}" />`)
       .join("");
     return `  <url>\n    <loc>${loc}</loc>${links}\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
