@@ -1,4 +1,5 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { isHiddenLang } from "../src/i18n/hiddenLangs.ts";
 import path from "node:path";
 
 // Articles live in content/blog/<slug>/<lang>.md and are written out at build
@@ -158,7 +159,10 @@ const organization = {
 
 const pageShell = ({ ui: sectionUi, lang, title, description, canonical, alternates, ogType, ogImage, schema, body }) => {
   const ui = sectionUi || UI[lang];
-  const alternateTags = alternates
+  // A hidden language (src/i18n/hiddenLangs.ts): the page is still written,
+  // so old links open, but it is noindex, without canonical and hreflang.
+  const hidden = isHiddenLang(lang);
+  const alternateTags = (hidden ? [] : alternates)
     .map((alt) => `\n<link rel="alternate" hreflang="${alt.lang}" href="${alt.href}" />`)
     .join("");
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": schema }).replaceAll("<", "\\u003c");
@@ -169,8 +173,7 @@ const pageShell = ({ ui: sectionUi, lang, title, description, canonical, alterna
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}" />
-<meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href="${canonical}" />${alternateTags}
+<meta name="robots" content="${hidden ? "noindex, nofollow" : "index, follow, max-image-preview:large"}" />${hidden ? "" : `\n<link rel="canonical" href="${canonical}" />`}${alternateTags}
 <meta property="og:site_name" content="AI Byte Consult" />
 <meta property="og:locale" content="${ui.locale}" />
 <meta property="og:type" content="${ogType}" />
@@ -240,14 +243,16 @@ export const buildBlog = async (distDir, { segment = "blog", texts = {}, schemaT
   }
 
   const sitemap = [];
-  const indexGroup = [...new Set(articles.map((a) => a.lang))].map((lang) => ({ lang, href: urlFor(blogBase(lang)) }));
+  const indexLangs = [...new Set(articles.map((a) => a.lang))];
+  // Hidden languages get their pages but are never listed as alternates.
+  const indexGroup = indexLangs.filter((lang) => !isHiddenLang(lang)).map((lang) => ({ lang, href: urlFor(blogBase(lang)) }));
   if (indexGroup.some((alt) => alt.lang === "en")) indexGroup.push({ lang: "x-default", href: urlFor(blogBase("en")) });
 
   for (const article of articles) {
     const { slug, lang, meta, body } = article;
     const ui = uiFor(lang);
     const canonical = urlFor(articleRoute(lang, slug));
-    const siblings = articles.filter((other) => other.slug === slug);
+    const siblings = articles.filter((other) => other.slug === slug && !isHiddenLang(other.lang));
     const alternates = siblings.map((other) => ({ lang: other.lang, href: urlFor(articleRoute(other.lang, slug)) }));
     if (siblings.length > 1) {
       const fallback = siblings.find((other) => other.lang === "en") || siblings[0];
@@ -311,11 +316,11 @@ ${markdownToHtml(body)}
     const directory = path.join(distDir, articleRoute(lang, slug).slice(1));
     await mkdir(directory, { recursive: true });
     await writeFile(path.join(directory, "index.html"), html, "utf8");
-    sitemap.push({ loc: canonical, alternates: siblings.length > 1 ? alternates : [], lastmod: meta.updated || meta.date });
+    if (!isHiddenLang(lang)) sitemap.push({ loc: canonical, alternates: siblings.length > 1 ? alternates : [], lastmod: meta.updated || meta.date });
   }
 
   // One index page per language that has articles, newest first.
-  for (const { lang } of indexGroup.filter((alt) => alt.lang !== "x-default")) {
+  for (const lang of indexLangs) {
     const ui = uiFor(lang);
     const own = articles.filter((a) => a.lang === lang).sort((a, b) => b.meta.date.localeCompare(a.meta.date));
     const canonical = urlFor(blogBase(lang));
@@ -351,7 +356,7 @@ ${markdownToHtml(body)}
     await mkdir(directory, { recursive: true });
     await writeFile(path.join(directory, "index.html"), html, "utf8");
     const newest = own[0]?.meta.updated || own[0]?.meta.date;
-    sitemap.push({ loc: canonical, alternates: indexGroup.length > 1 ? indexGroup : [], lastmod: newest });
+    if (!isHiddenLang(lang)) sitemap.push({ loc: canonical, alternates: indexGroup.length > 1 ? indexGroup : [], lastmod: newest });
   }
 
   return sitemap;
