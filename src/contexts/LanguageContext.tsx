@@ -35,6 +35,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "About the Company",
     "about.p1": "AI Byte Consult Ltd. is an international technology company building its own artificial intelligence from scratch. We have three models: NICS Language, NICS Vision and NICS Trading. They serve science, industry, financial markets and digital solutions around the world.",
     "about.p2": "NICS Language is trained on the Project Gutenberg corpus. NICS Vision is trained on Earth and NASA space imagery to detect minerals and materials. NICS Trading is our trading model: it learns from our own market data and the real outcomes of every trade. NICS Property, a model for real estate and architectural visualization, is in development. We also create professional architectural visualization of apartments and homes, with or without AI. We work for geology, archaeology, medicine, chemistry, space colonization and terraforming research, as well as B2B, B2C, hospitality and design.",
+    "about.p3": "Three of our products are already on Microsoft Store as Windows apps: NICS Trading Ecosystem, AquaTerra World and PRIDE Social Network. We are also developing our own Bitcoin: Bitcoin Qnics (BQN), a hard fork of Bitcoin that keeps every Bitcoin balance 1:1 and adds post-quantum ML-DSA signatures (NIST FIPS 204) and RandomX mining on ordinary computers. The network is in a closed preview; BQN is not traded anywhere.",
+    "about.store": "On Microsoft Store",
+    "about.bqn": "About Bitcoin Qnics",
     "about.status.training": "In training",
     "about.status.dev": "In development",
     
@@ -262,6 +265,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "Über das Unternehmen",
     "about.p1": "AI Byte Consult Ltd. ist ein internationales Technologieunternehmen, das eigene künstliche Intelligenz von Grund auf entwickelt. Wir haben drei Modelle: NICS Language, NICS Vision und NICS Trading. Sie arbeiten für Wissenschaft, Industrie, Finanzmärkte und digitale Lösungen weltweit.",
     "about.p2": "NICS Language ist auf dem Project-Gutenberg-Korpus trainiert. NICS Vision ist auf Erd- und NASA-Weltraumbildern trainiert und erkennt Mineralien und Materialien. NICS Trading ist unser Trading-Modell: Es lernt aus unseren eigenen Marktdaten und dem tatsächlichen Ergebnis jedes Trades. In Entwicklung ist NICS Property, ein Modell für Immobilien und Architekturvisualisierung. Außerdem erstellen wir professionelle Architekturvisualisierungen von Wohnungen und Häusern, mit oder ohne KI. Wir arbeiten für Geologie, Archäologie, Medizin, Chemie, Weltraumkolonisierung und Terraforming sowie für B2B, B2C, Gastgewerbe und Design.",
+    "about.p3": "Drei unserer Produkte sind bereits als Windows-Apps im Microsoft Store: NICS Trading Ecosystem, AquaTerra World und PRIDE Social Network. Außerdem entwickeln wir unseren eigenen Bitcoin: Bitcoin Qnics (BQN), einen Hard Fork von Bitcoin, der jedes Bitcoin-Guthaben 1:1 übernimmt und Post-Quanten-Signaturen ML-DSA (NIST FIPS 204) sowie RandomX-Mining auf normalen Computern hinzufügt. Das Netz läuft als geschlossene Vorschau; BQN wird nirgends gehandelt.",
+    "about.store": "Im Microsoft Store",
+    "about.bqn": "Über Bitcoin Qnics",
     "about.status.training": "Wird trainiert",
     "about.status.dev": "In Entwicklung",
     
@@ -472,6 +478,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "À propos de l'entreprise",
     "about.p1": "AI Byte Consult Ltd. est une entreprise technologique internationale qui crée sa propre intelligence artificielle à partir de zéro. Nous avons trois modèles : NICS Language, NICS Vision et NICS Trading. Ils servent la science, l'industrie, les marchés financiers et les solutions numériques dans le monde entier.",
     "about.p2": "NICS Language est entraîné sur le corpus Project Gutenberg. NICS Vision est entraîné sur des images terrestres et spatiales de la NASA et détecte minéraux et matériaux. NICS Trading est notre modèle de trading : il apprend de nos propres données de marché et du résultat réel de chaque trade. NICS Property, un modèle pour l'immobilier et la visualisation architecturale, est en développement. Nous réalisons aussi des visualisations architecturales professionnelles d'appartements et de maisons, avec ou sans IA. Nous travaillons pour la géologie, l'archéologie, la médecine, la chimie, la colonisation spatiale et la terraformation, ainsi que pour le B2B, le B2C, l'hôtellerie et le design.",
+    "about.p3": "Trois de nos produits sont déjà disponibles sur le Microsoft Store en applications Windows : NICS Trading Ecosystem, AquaTerra World et PRIDE Social Network. Nous développons aussi notre propre Bitcoin : Bitcoin Qnics (BQN), un hard fork de Bitcoin qui conserve chaque solde Bitcoin 1:1 et ajoute des signatures post-quantiques ML-DSA (NIST FIPS 204) et le minage RandomX sur des ordinateurs ordinaires. Le réseau est en aperçu fermé ; BQN ne se négocie nulle part.",
+    "about.store": "Sur le Microsoft Store",
+    "about.bqn": "À propos de Bitcoin Qnics",
     "about.status.training": "En entraînement",
     "about.status.dev": "En développement",
     
@@ -682,6 +691,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "عن الشركة",
     "about.p1": "AI Byte Consult Ltd. شركة تكنولوجيا دولية تبني ذكاءها الاصطناعي الخاص من الصفر. لدينا ثلاثة نماذج: NICS Language وNICS Vision وNICS Trading. تعمل في خدمة العلوم والصناعة والأسواق المالية والحلول الرقمية حول العالم.",
     "about.p2": "تم تدريب NICS Language على مجموعة نصوص Project Gutenberg. وتم تدريب NICS Vision على صور الأرض والفضاء من NASA للتعرف على المعادن والمواد. أما NICS Trading فهو نموذجنا للتداول: يتعلم من بيانات السوق الخاصة بنا ومن النتيجة الفعلية لكل صفقة. ونعمل حالياً على تطوير NICS Property، وهو نموذج للعقارات والتصور المعماري. كما نقدم تصوراً معمارياً احترافياً للشقق والمنازل، بالذكاء الاصطناعي أو بدونه. نعمل لخدمة الجيولوجيا وعلم الآثار والطب والكيمياء واستعمار الفضاء والاستصلاح الكوكبي، إضافة إلى B2B وB2C والضيافة والتصميم.",
+    "about.p3": "ثلاثة من منتجاتنا متاحة بالفعل في Microsoft Store كتطبيقات Windows: NICS Trading Ecosystem وAquaTerra World وPRIDE Social Network. ونطوّر أيضًا البيتكوين الخاص بنا: Bitcoin Qnics (BQN)، وهو تفرّع صلب من بيتكوين يحتفظ بكل رصيد بيتكوين 1:1 ويضيف تواقيع ما بعد الكم ML-DSA (NIST FIPS 204) والتعدين RandomX على الحواسيب العادية. الشبكة في معاينة مغلقة، ولا يجري تداول BQN في أي مكان.",
+    "about.store": "في Microsoft Store",
+    "about.bqn": "عن Bitcoin Qnics",
     "about.status.training": "قيد التدريب",
     "about.status.dev": "قيد التطوير",
     
@@ -892,6 +904,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "关于公司",
     "about.p1": "AI Byte Consult Ltd. 是一家国际科技公司，从零开始打造自己的人工智能。我们有三个模型：NICS Language、NICS Vision 和 NICS Trading，服务于全球的科学、工业、金融市场和数字化解决方案。",
     "about.p2": "NICS Language 在 Project Gutenberg 语料库上训练。NICS Vision 在地球与 NASA 太空影像上训练，用于识别矿物和材料。NICS Trading 是我们的交易模型：它从我们自己的市场数据和每笔交易的真实结果中学习。面向房地产和建筑可视化的 NICS Property 模型正在开发中。我们还提供公寓和住宅的专业建筑可视化，可使用或不使用 AI。我们服务于地质、考古、医学、化学、太空殖民和地球化改造研究，以及 B2B、B2C、酒店和设计行业。",
+    "about.p3": "我们已有三款产品以 Windows 应用形式上架 Microsoft Store：NICS Trading Ecosystem、AquaTerra World 和 PRIDE Social Network。我们还在开发自己的比特币：Bitcoin Qnics (BQN)，这是比特币的硬分叉，所有比特币余额 1:1 保留，并加入后量子 ML-DSA 签名（NIST FIPS 204）和可在普通电脑上进行的 RandomX 挖矿。网络处于封闭预览阶段，BQN 未在任何地方交易。",
+    "about.store": "Microsoft Store 上架",
+    "about.bqn": "了解 Bitcoin Qnics",
     "about.status.training": "训练中",
     "about.status.dev": "开发中",
     
@@ -1102,6 +1117,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "O firmie",
     "about.p1": "AI Byte Consult Ltd. to międzynarodowa firma technologiczna, która tworzy własną sztuczną inteligencję od podstaw. Mamy trzy modele: NICS Language, NICS Vision i NICS Trading. Pracują dla nauki, przemysłu, rynków finansowych i rozwiązań cyfrowych na całym świecie.",
     "about.p2": "NICS Language jest trenowany na korpusie Project Gutenberg. NICS Vision jest trenowany na zdjęciach Ziemi i kosmosu NASA i rozpoznaje minerały oraz materiały. NICS Trading to nasz model tradingowy: uczy się na naszych danych rynkowych i rzeczywistych wynikach każdej transakcji. W przygotowaniu jest NICS Property — model dla nieruchomości i wizualizacji architektonicznej. Tworzymy też profesjonalne wizualizacje architektoniczne mieszkań i domów, z AI lub bez. Pracujemy dla geologii, archeologii, medycyny, chemii, kolonizacji kosmosu i terraformowania, a także dla B2B, B2C, hotelarstwa i designu.",
+    "about.p3": "Trzy nasze produkty są już dostępne w Microsoft Store jako aplikacje Windows: NICS Trading Ecosystem, AquaTerra World i PRIDE Social Network. Rozwijamy też własnego Bitcoina: Bitcoin Qnics (BQN), hard fork Bitcoina, który zachowuje każde saldo Bitcoina 1:1 i dodaje postkwantowe podpisy ML-DSA (NIST FIPS 204) oraz kopanie RandomX na zwykłych komputerach. Sieć działa w zamkniętym podglądzie; BQN nie jest nigdzie notowany.",
+    "about.store": "W Microsoft Store",
+    "about.bqn": "O Bitcoin Qnics",
     "about.status.training": "W trakcie treningu",
     "about.status.dev": "W przygotowaniu",
     
@@ -1312,6 +1330,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "Şirket Hakkında",
     "about.p1": "AI Byte Consult Ltd., kendi yapay zekasını sıfırdan geliştiren uluslararası bir teknoloji şirketidir. Üç modelimiz var: NICS Language, NICS Vision ve NICS Trading. Bilim, sanayi, finansal piyasalar ve dijital çözümler için dünya çapında çalışırlar.",
     "about.p2": "NICS Language, Project Gutenberg derlemi üzerinde eğitildi. NICS Vision, Dünya ve NASA uzay görüntüleri üzerinde eğitildi ve mineralleri ve malzemeleri tanır. NICS Trading bizim alım satım modelimizdir: kendi piyasa verilerimizden ve her işlemin gerçek sonucundan öğrenir. Gayrimenkul ve mimari görselleştirme için bir model olan NICS Property geliştirme aşamasındadır. Ayrıca daireler ve evler için yapay zekalı veya yapay zekasız profesyonel mimari görselleştirme yapıyoruz. Jeoloji, arkeoloji, tıp, kimya, uzay kolonizasyonu ve terraforming araştırmalarının yanı sıra B2B, B2C, konaklama ve tasarım için çalışıyoruz.",
+    "about.p3": "Ürünlerimizden üçü Windows uygulaması olarak Microsoft Store'da: NICS Trading Ecosystem, AquaTerra World ve PRIDE Social Network. Ayrıca kendi Bitcoin'imizi geliştiriyoruz: Bitcoin Qnics (BQN), her Bitcoin bakiyesini 1:1 koruyan, kuantum sonrası ML-DSA imzaları (NIST FIPS 204) ve sıradan bilgisayarlarda RandomX madenciliği ekleyen bir Bitcoin hard fork'u. Ağ kapalı ön izlemede; BQN hiçbir yerde işlem görmüyor.",
+    "about.store": "Microsoft Store'da",
+    "about.bqn": "Bitcoin Qnics hakkında",
     "about.status.training": "Eğitiliyor",
     "about.status.dev": "Geliştiriliyor",
     
@@ -1522,6 +1543,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "L'Azienda",
     "about.p1": "AI Byte Consult Ltd. è un'azienda tecnologica internazionale che crea la propria intelligenza artificiale da zero. Abbiamo tre modelli: NICS Language, NICS Vision e NICS Trading. Lavorano per la scienza, l'industria, i mercati finanziari e le soluzioni digitali in tutto il mondo.",
     "about.p2": "NICS Language è addestrato sul corpus Project Gutenberg. NICS Vision è addestrato su immagini terrestri e spaziali della NASA e riconosce minerali e materiali. NICS Trading è il nostro modello di trading: impara dai nostri dati di mercato e dal risultato reale di ogni operazione. NICS Property, un modello per il settore immobiliare e la visualizzazione architettonica, è in sviluppo. Realizziamo anche visualizzazioni architettoniche professionali di appartamenti e case, con o senza IA. Lavoriamo per geologia, archeologia, medicina, chimica, colonizzazione spaziale e terraformazione, oltre che per B2B, B2C, ospitalità e design.",
+    "about.p3": "Tre dei nostri prodotti sono già sul Microsoft Store come app Windows: NICS Trading Ecosystem, AquaTerra World e PRIDE Social Network. Stiamo anche sviluppando il nostro Bitcoin: Bitcoin Qnics (BQN), un hard fork di Bitcoin che mantiene ogni saldo Bitcoin 1:1 e aggiunge firme post-quantistiche ML-DSA (NIST FIPS 204) e mining RandomX su computer comuni. La rete è in anteprima chiusa; BQN non è scambiato da nessuna parte.",
+    "about.store": "Su Microsoft Store",
+    "about.bqn": "Su Bitcoin Qnics",
     "about.status.training": "In addestramento",
     "about.status.dev": "In sviluppo",
     
@@ -1732,6 +1756,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "За компанията",
     "about.p1": "AI Byte Consult Ltd. е международна технологична компания, която създава собствен изкуствен интелект от нулата. Имаме три модела: NICS Language, NICS Vision и NICS Trading. Те работят за науката, индустрията, финансовите пазари и дигиталните решения по целия свят.",
     "about.p2": "NICS Language е обучен върху корпуса Project Gutenberg. NICS Vision е обучен върху земни и космически снимки на NASA и разпознава минерали и материали. NICS Trading е нашият търговски модел: учи се от нашите пазарни данни и реалния резултат от всяка сделка. В разработка е NICS Property — модел за недвижими имоти и архитектурна визуализация. Правим и професионална архитектурна визуализация на апартаменти и къщи — с AI и без него. Работим за геологията, археологията, медицината, химията, космическата колонизация и тераформирането, както и за B2B, B2C, хотелиерството и дизайна.",
+    "about.p3": "Три от нашите продукти вече са в Microsoft Store като приложения за Windows: NICS Trading Ecosystem, AquaTerra World и PRIDE Social Network. Разработваме и собствен биткойн: Bitcoin Qnics (BQN), хард форк на биткойн, който запазва всеки биткойн баланс 1:1 и добавя постквантови подписи ML-DSA (NIST FIPS 204) и копаене с RandomX на обикновени компютри. Мрежата е в затворен предварителен показ; BQN не се търгува никъде.",
+    "about.store": "В Microsoft Store",
+    "about.bqn": "За Bitcoin Qnics",
     "about.status.training": "Обучава се",
     "about.status.dev": "В разработка",
     
@@ -1943,6 +1970,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "about.title": "О компании",
     "about.p1": "AI Byte Consult Ltd. — международная технологическая компания, которая создаёт собственный искусственный интеллект с нуля. У нас три модели: NICS Language, NICS Vision и NICS Trading. Они работают для науки, промышленности, финансовых рынков и цифровых решений по всему миру.",
     "about.p2": "NICS Language обучена на корпусе Project Gutenberg. NICS Vision обучена на земных и космических снимках NASA и распознаёт минералы и материалы. NICS Trading — наша торговая модель: она учится на наших рыночных данных и реальных итогах каждой сделки. В разработке NICS Property — модель для недвижимости и архитектурной визуализации. Мы также делаем профессиональную архитектурную визуализацию квартир и домов — с применением AI и без него. Мы работаем для геологии, археологии, медицины, химии, космической колонизации и терраформирования, а также для B2B, B2C, индустрии гостеприимства и дизайна.",
+    "about.p3": "Три наших продукта уже есть в Microsoft Store как приложения для Windows: NICS Trading Ecosystem, AquaTerra World и PRIDE Social Network. Ещё мы разрабатываем собственный биткоин: Bitcoin Qnics (BQN), хардфорк биткоина, который сохраняет каждый баланс биткоина 1:1 и добавляет постквантовые подписи ML-DSA (NIST FIPS 204) и майнинг RandomX на обычных компьютерах. Сеть работает в закрытом предварительном показе; BQN нигде не торгуется.",
+    "about.store": "В Microsoft Store",
+    "about.bqn": "О Bitcoin Qnics",
     "about.status.training": "Обучается",
     "about.status.dev": "В разработке",
     
@@ -2150,6 +2180,9 @@ export const translations: Record<Language, Record<string, string>> = {
 
     "about.p1": "AI Byte Consult Ltd. es una empresa tecnológica internacional que crea su propia inteligencia artificial desde cero. Tenemos tres modelos: NICS Language, NICS Vision y NICS Trading. Trabajan para la ciencia, la industria, los mercados financieros y las soluciones digitales en todo el mundo.",
     "about.p2": "NICS Language está entrenado con el corpus de Project Gutenberg. NICS Vision está entrenado con imágenes terrestres y espaciales de la NASA y detecta minerales y materiales. NICS Trading es nuestro modelo de trading: aprende de nuestros propios datos de mercado y del resultado real de cada operación. NICS Property, un modelo para bienes raíces y visualización arquitectónica, está en desarrollo. También creamos visualización arquitectónica profesional de apartamentos y casas, con o sin IA. Trabajamos para la geología, la arqueología, la medicina, la química, la colonización espacial y la terraformación, así como para B2B, B2C, hostelería y diseño.",
+    "about.p3": "Tres de nuestros productos ya están en Microsoft Store como apps de Windows: NICS Trading Ecosystem, AquaTerra World y PRIDE Social Network. También desarrollamos nuestro propio Bitcoin: Bitcoin Qnics (BQN), un hard fork de Bitcoin que conserva cada saldo de Bitcoin 1:1 y añade firmas poscuánticas ML-DSA (NIST FIPS 204) y minería RandomX en ordenadores normales. La red está en vista previa cerrada; BQN no se negocia en ningún sitio.",
+    "about.store": "En Microsoft Store",
+    "about.bqn": "Sobre Bitcoin Qnics",
     "about.status.training": "En entrenamiento",
     "about.status.dev": "En desarrollo",
     "about.title": "Sobre la Empresa",
@@ -2202,6 +2235,9 @@ export const translations: Record<Language, Record<string, string>> = {
 
     "about.p1": "A AI Byte Consult Ltd. é uma empresa de tecnologia internacional que cria a sua própria inteligência artificial do zero. Temos três modelos: NICS Language, NICS Vision e NICS Trading. Eles trabalham para a ciência, a indústria, os mercados financeiros e soluções digitais em todo o mundo.",
     "about.p2": "O NICS Language é treinado com o corpus do Project Gutenberg. O NICS Vision é treinado com imagens terrestres e espaciais da NASA e deteta minerais e materiais. O NICS Trading é o nosso modelo de trading: aprende com os nossos próprios dados de mercado e com o resultado real de cada operação. O NICS Property, um modelo para imobiliário e visualização arquitetónica, está em desenvolvimento. Também criamos visualização arquitetónica profissional de apartamentos e casas, com ou sem IA. Trabalhamos para geologia, arqueologia, medicina, química, colonização espacial e terraformação, bem como para B2B, B2C, hotelaria e design.",
+    "about.p3": "Três dos nossos produtos já estão na Microsoft Store como apps Windows: NICS Trading Ecosystem, AquaTerra World e PRIDE Social Network. Também desenvolvemos o nosso próprio Bitcoin: Bitcoin Qnics (BQN), um hard fork do Bitcoin que mantém cada saldo de Bitcoin 1:1 e acrescenta assinaturas pós-quânticas ML-DSA (NIST FIPS 204) e mineração RandomX em computadores comuns. A rede está em pré-visualização fechada; o BQN não é negociado em lado nenhum.",
+    "about.store": "Na Microsoft Store",
+    "about.bqn": "Sobre o Bitcoin Qnics",
     "about.status.training": "Em treino",
     "about.status.dev": "Em desenvolvimento",
     "about.title": "Sobre a Empresa",

@@ -1,5 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Brain, Eye, Building2, TrendingUp } from "lucide-react";
+import { Brain, Eye, Building2, TrendingUp, ArrowUpRight } from "lucide-react";
+import { MS_STORE_APPS } from "@/i18n/windowsApp";
 
 const About = () => {
   const { t } = useLanguage();
@@ -24,6 +25,33 @@ const About = () => {
             </h2>
             <p className="text-lg md:text-xl text-foreground/80 leading-relaxed">{t("about.p1")}</p>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">{t("about.p2")}</p>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">{t("about.p3")}</p>
+            {/* Store listings checked 2026-12-12 (all three published by AI Byte Consult Ltd.). */}
+            <div className="flex flex-wrap justify-center gap-3">
+              {MS_STORE_APPS.map((a) => (
+                <a
+                  key={a.url}
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-4 py-2 text-sm font-medium text-foreground hover:border-primary/50"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+                    <rect x="2" y="2" width="9.5" height="9.5" fill="#f25022" /><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7fba00" />
+                    <rect x="2" y="12.5" width="9.5" height="9.5" fill="#00a4ef" /><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#ffb900" />
+                  </svg>
+                  {a.name}
+                  <span className="text-xs text-muted-foreground">· {t("about.store")}</span>
+                </a>
+              ))}
+              <a
+                href="#bitcoin-qnics"
+                className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-amber-400/10 px-4 py-2 text-sm font-medium text-foreground hover:bg-amber-400/20"
+              >
+                <span className="h-2 w-2 rounded-full bg-[#f7931a] shadow-[0_0_8px_#f7931a]" />
+                {t("about.bqn")} <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
 
           <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
