@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import HomeMarketTicker from "@/components/HomeMarketTicker";
 import LabModelsStrip from "@/components/LabModelsStrip";
 import BqnArticleBanner from "@/components/BqnArticleBanner";
 import NicsEcosystemPreview from "@/components/NicsEcosystemPreview";
@@ -60,7 +59,6 @@ const Index = () => {
         <OurWorkInAction />
         <HomeStats />
         <LabModelsStrip />
-        <HomeMarketTicker />
         <NicsEcosystemPreview />
         <About />
         <OurEcosystem />
