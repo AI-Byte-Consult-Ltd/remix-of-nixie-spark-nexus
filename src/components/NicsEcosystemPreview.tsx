@@ -2,18 +2,18 @@ import Link from "@/components/SiteLink";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Cpu, Globe2, Layers, Zap } from "lucide-react";
-import NicsLiveDashboard from "./NicsLiveDashboard";
+import EcosystemOrb from "@/components/ecosystem/EcosystemOrb";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const NicsEcosystemPreview = () => {
   const { t } = useLanguage();
   return (
-    <section id="nics-ecosystem" className="py-24 relative bg-background text-foreground overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.08] pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 30%, rgba(34,211,238,0.4), transparent 40%), radial-gradient(circle at 80% 70%, rgba(20,184,166,0.3), transparent 40%)",
-        }}
+    // 2026-12-12 (Alexander): the lab snapshot card repeated the «three models» strip above,
+    // so this block now carries the living NICS orb instead, on a dark band.
+    <section id="nics-ecosystem" className="relative overflow-hidden bg-[#030612] py-20 text-white md:py-24">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(ellipse at 75% 50%, rgba(30,64,175,0.35), transparent 55%)" }}
       />
       <div className="container mx-auto px-4 relative">
         <div className="grid lg:grid-cols-2 gap-10 items-center max-w-6xl mx-auto">
@@ -25,7 +25,7 @@ const NicsEcosystemPreview = () => {
             <h2 className="text-4xl md:text-5xl font-semibold">
               {t("nicsprev.title")} <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">{t("nicsprev.title2")}</span>
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-white/65">
               {t("nicsprev.desc")}
             </p>
 
@@ -36,7 +36,7 @@ const NicsEcosystemPreview = () => {
                 { Icon: Cpu, label: t("nicsprev.f3") },
                 { Icon: Zap, label: t("nicsprev.f4") },
               ].map(({ Icon, label }) => (
-                <div key={label} className="flex items-center gap-2 text-sm text-foreground/80">
+                <div key={label} className="flex items-center gap-2 text-sm text-white/80">
                   <Icon className="w-4 h-4 text-primary" />
                   {label}
                 </div>
@@ -52,8 +52,8 @@ const NicsEcosystemPreview = () => {
             </div>
           </div>
 
-          <div>
-            <NicsLiveDashboard compact />
+          <div className="relative h-[380px] sm:h-[460px] lg:h-[560px]">
+            <EcosystemOrb variant="flare" scale={0.24} className="-inset-x-[25%] -inset-y-[12%]" />
           </div>
         </div>
       </div>
