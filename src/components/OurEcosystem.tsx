@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { withTrailingSlash } from "@/lib/canonicalPath";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Brain,
   Eye,
@@ -11,6 +11,7 @@ import {
   Globe2,
   Users,
   Box,
+  Bitcoin,
   X,
   ArrowRight,
   ExternalLink,
@@ -19,14 +20,19 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ecosystemShort, ecosystemStatusLabels } from "@/i18n/ecosystemModules";
 import { VANTAGE_SITE_URL } from "@/features/nics/externalLinks";
+import { homeCorp } from "@/i18n/homeCorp";
 
-type Status = "Live" | "Alpha" | "Training Active" | "Research Active" | "Coming Soon" | "Paused";
+type Status = "Live" | "Alpha" | "Preview" | "Training Active" | "Research Active" | "Coming Soon" | "Paused";
+
+/** Row of the ecosystem stack: core models, live platforms, in development. */
+type Layer = "core" | "live" | "dev";
 
 interface EcosystemModule {
   id: string;
   name: string;
   icon: typeof Brain;
   status: Status;
+  layer: Layer;
   /** Status in the page language (set in OurEcosystem from src/i18n/ecosystemModules.ts). */
   statusLabel?: string;
   short: string;
@@ -41,6 +47,7 @@ const modules: EcosystemModule[] = [
     id: "llm",
     name: "NICS Language",
     icon: Brain,
+    layer: "core",
     status: "Training Active",
     short:
       "Proprietary multilingual language model trained on Project Gutenberg corpus.",
@@ -54,6 +61,7 @@ const modules: EcosystemModule[] = [
     id: "visual",
     name: "NICS Vision",
     icon: Eye,
+    layer: "core",
     status: "Research Active",
     short:
       "Computer vision model trained on Earth and NASA imagery for minerals, materials and complex scene recognition.",
@@ -67,6 +75,7 @@ const modules: EcosystemModule[] = [
     id: "trading",
     name: "NICS Trading Ecosystem",
     icon: TrendingUp,
+    layer: "core",
     status: "Live",
     short:
       "AI-assisted trading intelligence for Forex, Gold, Crypto and multi-asset market analysis.",
@@ -80,6 +89,7 @@ const modules: EcosystemModule[] = [
     id: "architect",
     name: "NICS Architect",
     icon: Building2,
+    layer: "dev",
     status: "Coming Soon",
     short:
       "3D planning and visualization platform for apartments, houses, interiors and land plots.",
@@ -93,6 +103,7 @@ const modules: EcosystemModule[] = [
     id: "horeca",
     name: "NICS AI HoReCa",
     icon: UtensilsCrossed,
+    layer: "dev",
     status: "Coming Soon",
     short:
       "AI automation platform for restaurants, bars and cafés with voice interaction, smart ordering and POS/CRM integration.",
@@ -106,6 +117,7 @@ const modules: EcosystemModule[] = [
     id: "geologist",
     name: "NICS AI Geologist",
     icon: Mountain,
+    layer: "dev",
     status: "Coming Soon",
     short:
       "AI platform connecting geology, mining, historical archives and exploration data.",
@@ -116,22 +128,38 @@ const modules: EcosystemModule[] = [
     cta: { label: "Discover Geologist AI", href: "#contact" },
   },
   {
+    id: "bqn",
+    name: "Bitcoin Qnics (BQN)",
+    icon: Bitcoin,
+    layer: "live",
+    status: "Preview",
+    short:
+      "Our own Bitcoin hard fork: every Bitcoin balance kept 1:1, post-quantum ML-DSA signatures and RandomX mining on ordinary CPUs. Closed preview, not traded anywhere.",
+    tags: ["Post-Quantum", "ML-DSA", "RandomX"],
+    who: "People who want Bitcoin's rules with quantum-safe addresses, and researchers in post-quantum cryptography.",
+    connection:
+      "The blockchain layer of the ecosystem: our own work on cryptography and electronic cash.",
+    cta: { label: "Read the paper", href: "/blog/bitcoin-qnics-quantum-safe-bitcoin/" },
+  },
+  {
     id: "aquaterra",
     name: "AquaTerra World",
     icon: Globe2,
-    status: "Paused",
+    layer: "live",
+    status: "Live",
     short:
-      "A metaverse project — 640,000 virtual land parcels designed as an interactive, AI-teaching environment. Development is currently paused while we focus on other priorities.",
+      "Our metaverse: 640,000 virtual land parcels as an interactive environment for learning AI. Play in the browser or install the Windows app from Microsoft Store.",
     tags: ["Metaverse", "AI Education", "Virtual Land"],
     who: "Educators and learners looking for an immersive way to teach and learn AI-era skills.",
     connection:
-      "The planned social + learning layer of the ecosystem, once development resumes.",
+      "The social and learning layer of the ecosystem: a live world in the browser and a Windows app on Microsoft Store.",
     cta: { label: "See AquaTerra World", href: "https://aquaterra.aibyteconsult.com/", external: true },
   },
   {
     id: "pride",
     name: "NICS Social (PRIDE Social Network)",
     icon: Users,
+    layer: "live",
     status: "Live",
     short:
       "A social network we built in-house for the LGBTQ+ community — live today, still basic, with a small first group of real users.",
@@ -145,6 +173,7 @@ const modules: EcosystemModule[] = [
     id: "forge",
     name: "Alessandro Studio",
     icon: Box,
+    layer: "live",
     status: "Live",
     short:
       "AI Byte Consult's 3D printing line — real products printed in-house and sold today, plus an AI-generated custom design service in development.",
@@ -159,133 +188,72 @@ const modules: EcosystemModule[] = [
 const statusStyles: Record<Status, string> = {
   Live: "bg-emerald-400/10 text-emerald-300 border-emerald-400/30",
   Alpha: "bg-primary/10 text-primary border-primary/30",
+  Preview: "bg-amber-400/10 text-amber-300 border-amber-400/30",
   "Training Active": "bg-amber-300/10 text-amber-200 border-amber-300/30",
   "Research Active": "bg-cyan-300/10 text-cyan-200 border-cyan-300/30",
   "Coming Soon": "bg-white/5 text-white/60 border-white/15",
   Paused: "bg-white/5 text-white/60 border-white/15",
 };
 
-// Quadratic-bezier path between two points in the shared 0-100 viewBox,
-// bowed sideways so connections read as organic nerve lines, not spokes.
-const curvePath = (x1: number, y1: number, x2: number, y2: number, curve: number) => {
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy) || 1;
-  const cx = mx + (-dy / len) * curve;
-  const cy = my + (dx / len) * curve;
-  return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
-};
-
-function ModuleNode({
-  m,
-  p,
-  index,
-  hovered,
-  onHover,
-  onLeave,
-  onClick,
-}: {
-  m: EcosystemModule;
-  p: { x: number; y: number };
-  index: number;
-  hovered: boolean;
-  onHover: () => void;
-  onLeave: () => void;
-  onClick: () => void;
-}) {
+/** One module of the stack, in the same instrument-panel style as «Our Work in Action». */
+function ModuleTile({ m, index, onClick }: { m: EcosystemModule; index: number; onClick: () => void }) {
   const Icon = m.icon;
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const springX = useSpring(mx, { stiffness: 220, damping: 18, mass: 0.4 });
-  const springY = useSpring(my, { stiffness: 220, damping: 18, mass: 0.4 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - rect.left - rect.width / 2) * 0.12);
-    my.set((e.clientY - rect.top - rect.height / 2) * 0.12);
+  const core = m.layer === "core";
+  const dev = m.layer === "dev";
+  const onMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
-
-  const handleLeave = () => {
-    mx.set(0);
-    my.set(0);
-    onLeave();
-  };
-
   return (
     <motion.button
       type="button"
       onClick={onClick}
-      onMouseEnter={onHover}
-      onMouseLeave={handleLeave}
-      onMouseMove={handleMouseMove}
-      initial={{ opacity: 0, scale: 0.6 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: 0.15 * index }}
-      whileHover={{ scale: 1.06 }}
-      className="absolute -translate-x-1/2 -translate-y-1/2 group text-left"
-      style={{ left: `${p.x}%`, top: `${p.y}%`, x: springX, y: springY }}
+      onMouseMove={onMove}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative h-full w-full rounded-2xl p-px text-left outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+        dev
+          ? "[background:rgba(255,255,255,0.08)]"
+          : "[background:radial-gradient(320px_circle_at_var(--mx,50%)_var(--my,0%),rgba(251,191,36,0.75),rgba(255,255,255,0.10)_45%)]"
+      }`}
     >
-      <motion.div
-        animate={{
-          x: [0, (index % 2 === 0 ? 1 : -1) * (4 + (index % 3)), 0],
-          y: [0, -(5 + (index % 4)), 0],
-        }}
-        transition={{
-          duration: 6 + (index % 4),
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: index * 0.35,
-        }}
-        className="relative"
-      >
-        <div
-          className={`relative w-[190px] rounded-2xl border backdrop-blur-xl px-4 py-3 transition-all duration-300 ${
-            hovered
-              ? "border-amber-300/50 bg-white/[0.06] shadow-[0_0_40px_-10px_rgba(251,191,36,0.5)]"
-              : "border-white/10 bg-white/[0.03] hover:border-white/20"
-          }`}
-        >
-          <div className="flex items-center gap-2.5 mb-1.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400/20 to-amber-600/10 border border-amber-300/20 flex items-center justify-center">
-              <Icon className="w-4 h-4 text-amber-200" />
-            </div>
-            <div className="text-sm font-semibold truncate">{m.name}</div>
+      <div className={`relative h-full overflow-hidden rounded-[15px] ${dev ? "bg-[#0a0a10]/90" : "bg-[#0b0b12]"} ${core ? "p-6 md:p-7" : "p-5"}`}>
+        <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(300px_circle_at_var(--mx,50%)_var(--my,50%),rgba(251,191,36,0.14),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+        {["left-2.5 top-2.5 border-l border-t", "right-2.5 top-2.5 border-r border-t", "left-2.5 bottom-2.5 border-l border-b", "right-2.5 bottom-2.5 border-r border-b"].map((pos) => (
+          <span key={pos} className={`pointer-events-none absolute h-3 w-3 border-white/25 transition-colors duration-500 group-hover:border-amber-300 ${pos}`} />
+        ))}
+        <div className="relative flex items-start justify-between gap-3">
+          <div className={`flex items-center justify-center rounded-xl border border-amber-300/25 bg-gradient-to-br from-amber-400/20 to-amber-600/5 shadow-[0_0_30px_-8px_rgba(251,191,36,0.6)] ${core ? "h-12 w-12" : "h-10 w-10"}`}>
+            <Icon className={`${core ? "h-6 w-6" : "h-5 w-5"} ${dev ? "text-amber-200/60" : "text-amber-200"}`} />
           </div>
-          <div
-            className={`inline-flex items-center gap-1.5 text-[10px] px-2 py-0.5 rounded-full border ${statusStyles[m.status]}`}
-          >
-            <span className="w-1 h-1 rounded-full bg-current animate-pulse" />
+          <span className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] ${statusStyles[m.status]}`}>
+            <span className={`h-1.5 w-1.5 rounded-full bg-current ${m.status === "Coming Soon" || m.status === "Paused" ? "" : "animate-pulse"}`} />
             {m.statusLabel ?? m.status}
-          </div>
-          <AnimatePresence>
-            {hovered && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25 }}
-                className="overflow-hidden"
-              >
-                <p className="text-[11px] text-white/60 leading-relaxed mt-2">{m.short}</p>
-                <div className="flex flex-wrap gap-1 mt-2">
-                  {m.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-300/10 text-amber-200/80 border border-amber-300/20"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          </span>
         </div>
-      </motion.div>
+        <div className={`relative mt-4 font-semibold leading-tight ${core ? "text-xl md:text-2xl" : "text-base"} ${dev ? "text-white/80" : "text-white"}`}>{m.name}</div>
+        <p className={`relative mt-2 leading-relaxed text-white/60 ${core ? "text-sm" : "text-[13px] line-clamp-3"}`}>{m.short}</p>
+        <div className="relative mt-4 flex flex-wrap gap-1.5">
+          {m.tags.map((t) => (
+            <span key={t} className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/55">{t}</span>
+          ))}
+        </div>
+        <ArrowRight className="absolute bottom-5 right-5 h-4 w-4 text-amber-300/0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-amber-300" />
+      </div>
     </motion.button>
+  );
+}
+
+/** Vertical data bus between two layers, with a pulse running down it. */
+function LayerBus() {
+  return (
+    <div className="relative mx-auto h-12 w-px overflow-hidden bg-gradient-to-b from-amber-300/40 to-white/10" aria-hidden="true">
+      <span className="absolute left-1/2 h-3 w-[3px] -translate-x-1/2 rounded-full bg-amber-300 shadow-[0_0_10px_#fbbf24] animate-[eco-bus_1.6s_linear_infinite]" />
+    </div>
   );
 }
 
@@ -302,26 +270,12 @@ const OurEcosystem = () => {
     [language],
   );
   const [active, setActive] = useState<EcosystemModule | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
-
-  // Organic cluster around the core on desktop (percent of container) —
-  // jittered angle/radius per node plus a per-link curve bow, so the map
-  // reads as a living network rather than a perfect mechanical orbit.
-  const positions = useMemo(() => {
-    const n = modules.length;
-    return modules.map((_, i) => {
-      const angle = (i / n) * Math.PI * 2 - Math.PI / 2 + (Math.random() - 0.5) * 0.22;
-      const rx = 35 + Math.random() * 6;
-      const ry = 29 + Math.random() * 6;
-      const curve = (Math.random() - 0.5) * 24;
-      return {
-        x: 50 + Math.cos(angle) * rx,
-        y: 50 + Math.sin(angle) * ry,
-        curve,
-      };
-    });
-  }, []);
+    const layerNames = (homeCorp[language] ?? homeCorp.en).layers;
+  const LAYERS: { id: Layer; label: string; cols: string }[] = [
+    { id: "core", label: layerNames.core, cols: "md:grid-cols-3" },
+    { id: "live", label: layerNames.live, cols: "sm:grid-cols-2 lg:grid-cols-4" },
+    { id: "dev", label: layerNames.dev, cols: "md:grid-cols-3" },
+  ];
 
   // Prevent body scroll when detail panel is open
   useEffect(() => {
@@ -407,157 +361,27 @@ const OurEcosystem = () => {
           </p>
         </motion.div>
 
-        {/* Ecosystem Map — Desktop / Tablet constellation */}
-        <div className="relative hidden md:block max-w-6xl mx-auto">
-          <div className="relative w-full aspect-[16/11]">
-            {/* Connection lines */}
-            <svg
-              ref={svgRef}
-              className="absolute inset-0 w-full h-full pointer-events-none"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="rgba(251,191,36,0.9)" />
-                  <stop offset="100%" stopColor="rgba(251,191,36,0.05)" />
-                </linearGradient>
-              </defs>
-              {positions.map((p, i) => {
-                const isActive = hovered === modules[i].id;
-                const d = curvePath(50, 50, p.x, p.y, p.curve);
-                return (
-                  <motion.path
-                    key={modules[i].id}
-                    id={`eco-link-${modules[i].id}`}
-                    d={d}
-                    fill="none"
-                    stroke="url(#lineGrad)"
-                    strokeWidth={isActive ? 0.35 : 0.15}
-                    initial={{ opacity: 0, pathLength: 0 }}
-                    whileInView={{ opacity: isActive ? 1 : 0.35, pathLength: 1 }}
-                    animate={{ opacity: isActive ? 1 : 0.35 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.2, delay: 0.1 * i }}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                );
-              })}
-              {/* Signal pulses traveling along each link, like impulses through a nerve */}
-              {positions.map((p, i) => (
-                <circle key={`pulse-${modules[i].id}`} r={hovered === modules[i].id ? 0.9 : 0.55} fill="#fbbf24" opacity={0.9}>
-                  <animateMotion
-                    dur={`${3.5 + (i % 4) * 0.6}s`}
-                    begin={`${i * 0.4}s`}
-                    repeatCount="indefinite"
-                  >
-                    <mpath href={`#eco-link-${modules[i].id}`} />
-                  </animateMotion>
-                </circle>
-              ))}
-            </svg>
-
-            {/* Central Core */}
-            <motion.button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById("ecosystem-cta");
-                el?.scrollIntoView({ behavior: "smooth", block: "center" });
-              }}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 group"
-            >
-              <div className="relative w-48 h-48 lg:w-56 lg:h-56 rounded-full flex items-center justify-center">
-                {/* Breathing halos, not orbiting rings */}
-                <motion.div
-                  className="absolute inset-0 rounded-full border border-amber-300/20"
-                  animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.7, 0.35] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.div
-                  className="absolute inset-4 rounded-full border border-white/10"
-                  animate={{ scale: [1, 1.05, 1], opacity: [0.4, 0.75, 0.4] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-                />
-                {/* Glow */}
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-gradient-to-br from-amber-400/25 via-amber-500/10 to-transparent blur-2xl"
-                  animate={{ opacity: [0.7, 1, 0.7] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.div
-                  animate={{ scale: [1, 1.03, 1] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative w-32 h-32 lg:w-36 lg:h-36 rounded-full bg-gradient-to-br from-[#141018] to-[#0a0a10] border border-amber-300/30 shadow-[0_0_60px_-10px_rgba(251,191,36,0.6)] flex flex-col items-center justify-center text-center px-4"
-                >
-                  <div className="text-[10px] tracking-[0.3em] text-amber-300/80 mb-1">
-                    NICS AI
-                  </div>
-                  <div className="text-sm lg:text-base font-semibold leading-tight">
-                    Ecosystem
-                  </div>
-                  <div className="text-[10px] text-white/40 mt-1">
-                    Independent AI Stack
-                  </div>
-                </motion.div>
-              </div>
-            </motion.button>
-
-            {/* Modules */}
-            {localModules.map((m, i) => (
-              <ModuleNode
-                key={m.id}
-                m={m}
-                p={positions[i]}
-                index={i}
-                hovered={hovered === m.id}
-                onHover={() => setHovered(m.id)}
-                onLeave={() => setHovered(null)}
-                onClick={() => setActive(m)}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile stacked list */}
-        <div className="md:hidden space-y-3 max-w-xl mx-auto">
-          <div className="relative rounded-2xl border border-amber-300/30 bg-gradient-to-br from-amber-400/10 to-transparent p-5 text-center">
-            <div className="text-[10px] tracking-[0.3em] text-amber-300/80 mb-1">
-              {t("oureco.core.label")}
-            </div>
-            <div className="text-lg font-semibold">{t("oureco.core.name")}</div>
-            <div className="text-[11px] text-white/50">{t("oureco.core.stack")}</div>
-          </div>
-          {localModules.map((m) => {
-            const Icon = m.icon;
+        {/* Ecosystem stack: core models -> live platforms -> in development */}
+        <div className="relative mx-auto max-w-6xl">
+          {LAYERS.map((L, li) => {
+            const items = localModules.filter((m) => m.layer === L.id);
             return (
-              <button
-                key={m.id}
-                onClick={() => setActive(m)}
-                className="w-full text-left rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl px-4 py-4 hover:border-amber-300/40 transition-colors"
-              >
-                <div className="flex items-center gap-3 mb-1.5">
-                  <div className="w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-300/20 flex items-center justify-center">
-                    <Icon className="w-4 h-4 text-amber-200" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold">{m.name}</div>
-                    <div
-                      className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full border mt-1 ${statusStyles[m.status]}`}
-                    >
-                      <span className="w-1 h-1 rounded-full bg-current animate-pulse" />
-                      {m.statusLabel ?? m.status}
-                    </div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-white/40" />
+              <div key={L.id}>
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="rounded-md border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-amber-200">
+                    L{String(li + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/70">{L.label}</span>
+                  <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-white/35">{String(items.length).padStart(2, "0")}</span>
                 </div>
-                <p className="text-[12px] text-white/60 leading-relaxed">
-                  {m.short}
-                </p>
-              </button>
+                <div className={`grid grid-cols-1 gap-4 ${L.cols}`}>
+                  {items.map((m, i) => (
+                    <ModuleTile key={m.id} m={m} index={i} onClick={() => setActive(m)} />
+                  ))}
+                </div>
+                {li < LAYERS.length - 1 && <LayerBus />}
+              </div>
             );
           })}
         </div>
