@@ -289,3 +289,9 @@
 .nics-light [class*="text-violet-3"] { color: #6d28d9; }
 /* Text on solid colour buttons stays dark. */
 .nics-light .text-black { color: #000; }
+
+/* "Our Work in Action" cards: scan line that runs down a card on hover. */
+@keyframes owia-scan {
+  0% { top: -6rem; }
+  100% { top: 100%; }
+}

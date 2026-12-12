@@ -7,7 +7,49 @@ import realestateAiImg from "@/assets/project-realestate-ai.jpg";
 import alessandroStudioImg from "@/assets/project-alessandro-studio.webp";
 import nicsVideoImg from "@/assets/project-nics-video.webp";
 import aquaterraImg from "@/assets/project-nft-new.jpg";
+
+// Explorer screenshot of the first quantum-safe transfer (same picture as the BQN article).
+const bqnShot = "/blog/bitcoin-qnics/first-quantum-transfer-979646.png";
 import { VANTAGE_SITE_URL } from "@/features/nics/externalLinks";
+import { MS_STORE_APPS } from "@/i18n/windowsApp";
+
+const storeUrl = (name: string) => MS_STORE_APPS.find((a) => a.name === name)!.url;
+
+// Card art for Bitcoin Qnics: a chain of blocks over a post-quantum lattice. The opened
+// card shows the real explorer screenshot of the first quantum-safe transfer.
+const bqnArt = `data:image/svg+xml,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <radialGradient id="q1" cx="72%" cy="30%" r="55%"><stop offset="0%" stop-color="#f7931a" stop-opacity="0.55"/><stop offset="100%" stop-color="#f7931a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="q2" cx="15%" cy="80%" r="50%"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7931a" stop-opacity="0.9"/><stop offset="100%" stop-color="#b45309" stop-opacity="0.5"/></linearGradient>
+    <pattern id="lat" width="56" height="48.5" patternUnits="userSpaceOnUse">
+      <path d="M0 0 L56 0 L28 48.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.8" fill="#ffffff" fill-opacity="0.18"/><circle cx="28" cy="48.5" r="1.8" fill="#ffffff" fill-opacity="0.18"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1100" fill="#06080d"/>
+  <rect width="1600" height="1100" fill="url(#lat)"/>
+  <rect width="1600" height="1100" fill="url(#q1)"/>
+  <rect width="1600" height="1100" fill="url(#q2)"/>
+  <g stroke="#f7931a" stroke-opacity="0.55" stroke-width="3" fill="none">
+    <path d="M560 300 L700 300"/><path d="M880 260 L1000 260"/><path d="M1180 220 L1290 220"/>
+  </g>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="22" fill="#ffffff" fill-opacity="0.75">
+    <rect x="380" y="220" width="180" height="160" rx="18" fill="#0b0f17" stroke="#f7931a" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="404" y="270">979 644</text><rect x="404" y="295" width="132" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/><rect x="404" y="315" width="96" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+    <rect x="700" y="180" width="180" height="160" rx="18" fill="#0b0f17" stroke="#f7931a" stroke-opacity="0.7" stroke-width="2"/>
+    <text x="724" y="230">979 645</text><rect x="724" y="255" width="132" height="8" rx="4" fill="#ffffff" fill-opacity="0.18"/><rect x="724" y="275" width="96" height="8" rx="4" fill="#ffffff" fill-opacity="0.18"/>
+    <rect x="1000" y="120" width="180" height="200" rx="18" fill="url(#blk)" stroke="#fde68a" stroke-opacity="0.9" stroke-width="2.5"/>
+    <text x="1024" y="172" fill="#0b0f17" fill-opacity="0.9" font-weight="700">979 646</text>
+    <text x="1024" y="210" fill="#0b0f17" fill-opacity="0.8" font-size="18">ML-DSA-44</text>
+    <text x="1024" y="240" fill="#0b0f17" fill-opacity="0.8" font-size="18">bc1z…</text>
+    <rect x="1290" y="140" width="180" height="160" rx="18" fill="#0b0f17" stroke="#f7931a" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 8"/>
+    <text x="1314" y="190" fill-opacity="0.45">next</text>
+  </g>
+  <g fill="none" stroke="#fde68a" stroke-opacity="0.35"><circle cx="1090" cy="220" r="150"/><circle cx="1090" cy="220" r="230" stroke-opacity="0.18"/></g>
+</svg>
+`)}`;
 
 const prideImg = `data:image/svg+xml,${encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
@@ -99,24 +141,89 @@ type Case = {
   tags: string[];
   cta: string;
   href?: string;
+  /** Second button in the opened card (e.g. the BQN explorer). */
+  secondary?: { label: string; href: string };
   image: string;
+  /** Focus point of the picture (CSS object-position). */
+  imagePos?: string;
+  /** Picture for the opened card, if different from the card art. */
+  detailImage?: string;
+  status: Status;
   /** "Case" in the page language (set in OurWorkInAction). */
   caseWord?: string;
+  statusWord?: string;
+};
+
+type Status = "live" | "preview" | "paused" | "service";
+
+const STATUS_STYLE: Record<Status, { dot: string; text: string }> = {
+  live: { dot: "bg-emerald-400", text: "text-emerald-300" },
+  preview: { dot: "bg-amber-400", text: "text-amber-300" },
+  paused: { dot: "bg-white/40", text: "text-white/60" },
+  service: { dot: "bg-sky-400", text: "text-sky-300" },
 };
 
 const CASES: Case[] = [
   {
-    id: "nicsvideo",
-    industry: "Content Creation · Automatic Video Editing",
-    name: "NICS Video",
-    problem: "Creators spend hours cutting raw clips into Shorts, Reels, TikToks and long YouTube videos, and still have to design covers by hand.",
-    solution: "Upload your raw footage and NICS Video edits it automatically: a vertical short and a horizontal long video with covers in Russian and English, plus NICS Studio for fine-tuning in the browser.",
-    result: "Ready-to-post videos for TikTok, YouTube and Instagram without sitting in an editor.",
-    metric: { value: 2, suffix: "", label: "Formats from one upload: short + long", static: true },
-    tags: ["Auto Editing", "TikTok · YouTube · Reels", "Auto Covers", "NICS Studio"],
-    cta: "Try NICS Video",
-    href: "/nics-video",
-    image: nicsVideoImg,
+    id: "bitcoinqnics",
+    industry: "Blockchain · Post-Quantum Cryptography",
+    name: "Bitcoin Qnics (BQN)",
+    problem: "Bitcoin signatures rely on elliptic-curve cryptography that a large quantum computer could break, and mining has moved from ordinary computers to industrial hardware.",
+    solution: "Our own Bitcoin fork: every Bitcoin balance kept 1:1, post-quantum ML-DSA signatures (NIST FIPS 204) on bc1z addresses, and RandomX proof-of-work for ordinary CPUs, where ASICs and GPUs give no edge.",
+    result: "A running preview network with a public explorer. The first transfer between two quantum-safe addresses is confirmed in block 979,646. Closed preview: BQN is not traded anywhere.",
+    metric: { value: 1, suffix: ":1", label: "Every Bitcoin balance kept", static: true },
+    tags: ["Post-Quantum", "ML-DSA · FIPS 204", "RandomX CPU Mining", "Preview"],
+    cta: "Read the paper",
+    href: "/blog/bitcoin-qnics-quantum-safe-bitcoin/",
+    secondary: { label: "Open the explorer", href: "https://explorer.aibyteconsult.com/" },
+    status: "preview",
+    image: bqnArt,
+    detailImage: bqnShot,
+  },
+  {
+    id: "nicstrading",
+    industry: "Trading · Market Intelligence",
+    name: "NICS Trading Ecosystem",
+    problem: "Retail traders act on emotion and scattered information instead of a structured process across Forex, Gold and Crypto.",
+    solution: "NICS Trading Ecosystem reads price action, Ichimoku, Fibonacci and volume confluence in real time, then delivers confidence-scored technical analysis with entries, stops and take-profit levels straight to Telegram and MT5 through our Vantage broker integration.",
+    result: "A disciplined, always-on analysis engine with a public, verified track record instead of backtested promises.",
+    metric: { value: 24, suffix: "/7", label: "Market analysis coverage" },
+    tags: ["AI Trading", "Forex · Gold · Crypto", "Telegram + MT5", "Microsoft Store"],
+    cta: "Explore AI Trading",
+    href: VANTAGE_SITE_URL,
+    secondary: { label: "Microsoft Store", href: storeUrl("NICS Trading Ecosystem") },
+    status: "live",
+    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1600&q=80",
+  },
+  {
+    id: "aquaterra",
+    industry: "Metaverse · AI Education",
+    name: "AquaTerra World",
+    problem: "AI education is abstract and hard to engage with through slides and video alone.",
+    solution: "AquaTerra World is our metaverse: 640,000 virtual land parcels as an interactive environment for learning AI, with a city market, careers and a world map. Play in the browser or install the Windows app from Microsoft Store.",
+    result: "A live world you can open in the browser or install from Microsoft Store.",
+    metric: { value: 640000, suffix: "", label: "Virtual land parcels planned" },
+    tags: ["Metaverse", "AI Education", "Virtual Land", "Microsoft Store"],
+    cta: "See AquaTerra World",
+    href: "https://aquaterra.aibyteconsult.com/",
+    secondary: { label: "Microsoft Store", href: storeUrl("AquaTerra World") },
+    status: "live",
+    image: aquaterraImg,
+  },
+  {
+    id: "pride",
+    industry: "Social Network · Community",
+    name: "PRIDE Social Network",
+    problem: "LGBTQ+ communities often lack a dedicated social platform built with their needs in mind.",
+    solution: "We designed and built PRIDE Social Network (pride.aibyteconsult.com) end to end — profiles, feeds and community features, built in-house rather than on a template.",
+    result: "A live platform already in use by an early group of real members, growing organically.",
+    metric: { value: 100, suffix: "%", label: "In-house build, live today" },
+    tags: ["Social Network", "Community", "LGBTQ+", "Microsoft Store"],
+    cta: "Visit PRIDE Social",
+    href: "https://pride.aibyteconsult.com/",
+    secondary: { label: "Microsoft Store", href: storeUrl("PRIDE Social Network") },
+    status: "live",
+    image: prideImg,
   },
   {
     id: "alessandrostudio",
@@ -129,45 +236,8 @@ const CASES: Case[] = [
     tags: ["3D Printing", "Miniatures", "Custom AI Studio", "Collectibles"],
     cta: "Visit Alessandro Studio",
     href: "https://alessandro-studio.eu",
+    status: "live",
     image: alessandroStudioImg,
-  },
-  {
-    id: "nicstrading",
-    industry: "Trading · Market Intelligence",
-    name: "NICS Trading Ecosystem",
-    problem: "Retail traders act on emotion and scattered information instead of a structured process across Forex, Gold and Crypto.",
-    solution: "NICS Trading Ecosystem reads price action, Ichimoku, Fibonacci and volume confluence in real time, then delivers confidence-scored technical analysis with entries, stops and take-profit levels straight to Telegram and MT5 through our Vantage broker integration.",
-    result: "A disciplined, always-on analysis engine with a public, verified track record instead of backtested promises.",
-    metric: { value: 24, suffix: "/7", label: "Market analysis coverage" },
-    tags: ["AI Trading", "Forex · Gold · Crypto", "Telegram + MT5", "Verified Track Record"],
-    cta: "Explore AI Trading",
-    href: VANTAGE_SITE_URL,
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1600&q=80",
-  },
-  {
-    id: "propertypartner",
-    industry: "Real Estate · Developers & Agencies",
-    name: "Property Partner",
-    problem: "Developers, agencies and independent agents lose buyers because they have no proper website and no way to answer property questions outside office hours.",
-    solution: "The full package: a professional real estate website, an AI chat widget on the site, and an AI agent inside WhatsApp/Telegram that answers questions, sends listings and books viewings around the clock.",
-    result: "A real digital presence and continuous contact with buyers, without hiring extra staff.",
-    metric: { value: 24, suffix: "/7", label: "Always-on lead response" },
-    tags: ["AI Agent", "Website", "Real Estate", "WhatsApp/Telegram"],
-    cta: "Build My Property Package",
-    image: realestateAiImg,
-  },
-  {
-    id: "aquaterra",
-    industry: "Metaverse · AI Education",
-    name: "AquaTerra World",
-    problem: "AI education is abstract and hard to engage with through slides and video alone.",
-    solution: "AquaTerra World is our metaverse project — 640,000 virtual land parcels designed as an interactive, AI-teaching environment. Development is currently paused while we focus on other priorities.",
-    result: "A concrete blueprint and reserved virtual territory, ready to resume when development restarts.",
-    metric: { value: 640000, suffix: "", label: "Virtual land parcels planned" },
-    tags: ["Metaverse", "AI Education", "Virtual Land", "Paused"],
-    cta: "See AquaTerra World",
-    href: "https://aquaterra.aibyteconsult.com/",
-    image: aquaterraImg,
   },
   {
     id: "multimedia",
@@ -180,36 +250,58 @@ const CASES: Case[] = [
     tags: ["Music", "Streaming", "Spotify", "Creative"],
     cta: "Read the Story",
     href: "/nics-multimedia",
+    status: "live",
     image: multimediaImg,
   },
   {
-    id: "pride",
-    industry: "Social Network · Community",
-    name: "PRIDE Social Network",
-    problem: "LGBTQ+ communities often lack a dedicated social platform built with their needs in mind.",
-    solution: "We designed and built PRIDE Social Network (pride.aibyteconsult.com) end to end — profiles, feeds and community features, built in-house rather than on a template.",
-    result: "A live platform already in use by an early group of real members, growing organically.",
-    metric: { value: 100, suffix: "%", label: "In-house build, live today" },
-    tags: ["Social Network", "Community", "LGBTQ+", "Live"],
-    cta: "Visit PRIDE Social",
-    href: "https://pride.aibyteconsult.com/",
-    image: prideImg,
+    id: "propertypartner",
+    industry: "Real Estate · Developers & Agencies",
+    name: "Property Partner",
+    problem: "Developers, agencies and independent agents lose buyers because they have no proper website and no way to answer property questions outside office hours.",
+    solution: "The full package: a professional real estate website, an AI chat widget on the site, and an AI agent inside WhatsApp/Telegram that answers questions, sends listings and books viewings around the clock.",
+    result: "A real digital presence and continuous contact with buyers, without hiring extra staff.",
+    metric: { value: 24, suffix: "/7", label: "Always-on lead response" },
+    tags: ["AI Agent", "Website", "Real Estate", "WhatsApp/Telegram"],
+    cta: "Build My Property Package",
+    status: "service",
+    image: realestateAiImg,
+  },
+  {
+    id: "nicsvideo",
+    industry: "Content Creation · Automatic Video Editing",
+    name: "NICS Video",
+    problem: "Creators spend hours cutting raw clips into Shorts, Reels, TikToks and long YouTube videos, and still have to design covers by hand.",
+    solution: "Upload your raw footage and NICS Video edits it automatically: a vertical short and a horizontal long video with covers in Russian and English, plus NICS Studio for fine-tuning in the browser.",
+    result: "Ready-to-post videos for TikTok, YouTube and Instagram without sitting in an editor.",
+    metric: { value: 2, suffix: "", label: "Formats from one upload: short + long", static: true },
+    tags: ["Auto Editing", "TikTok · YouTube · Reels", "Auto Covers", "NICS Studio"],
+    cta: "Try NICS Video",
+    href: "/nics-video",
+    status: "live",
+    image: nicsVideoImg,
   },
 ];
 
 // Card texts in the page language (src/i18n/workCases.ts), English if missing.
 const localizeCases = (lang: string): Case[] => {
   const tx = workCases[lang];
-  if (!tx) return CASES;
   return CASES.map((c) => {
+    let out: Case = c;
+    // The BQN article exists in en / ru / bg.
+    if (c.id === "bitcoinqnics" && (lang === "ru" || lang === "bg")) out = { ...out, href: `/${lang}${c.href}` };
+    if (!tx) return out;
     const w = tx.cases[c.id];
     return {
-      ...c,
+      ...out,
       caseWord: tx.caseWord,
+      statusWord: tx.status?.[c.status],
       ...(w ? { industry: w.industry, solution: w.solution, cta: w.cta, metric: { ...c.metric, label: w.metric } } : {}),
+      ...(w?.secondary && out.secondary ? { secondary: { ...out.secondary, label: w.secondary } } : {}),
     };
   });
 };
+
+const STATUS_EN: Record<Status, string> = { live: "Live", preview: "Preview", paused: "Paused", service: "Service" };
 
 function Counter({ to, suffix }: { to: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -244,136 +336,150 @@ function handleCta(c: Case) {
   else window.location.href = c.href;
 }
 
-function FeaturedCard({ c, index }: { c: Case; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [hover, setHover] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const rotX = useTransform(my, [0, 1], [4, -4]);
-  const rotY = useTransform(mx, [0, 1], [-4, 4]);
-  const imgX = useTransform(mx, [0, 1], [-12, 12]);
-  const imgY = useTransform(my, [0, 1], [-8, 8]);
+/** Mouse position inside the card as CSS variables, for the spotlight and lit border. */
+function useSpotlight() {
+  const ref = useRef<HTMLElement>(null);
+  const onMove = (e: React.MouseEvent) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+  return { ref, onMove };
+}
 
-  function onMove(e: React.MouseEvent) {
-    const r = ref.current?.getBoundingClientRect();
-    if (!r) return;
-    mx.set((e.clientX - r.left) / r.width);
-    my.set((e.clientY - r.top) / r.height);
-  }
+function StatusChip({ c }: { c: Case }) {
+  const st = STATUS_STYLE[c.status];
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-black/40 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] backdrop-blur-md ${st.text}`}>
+      <span className="relative flex h-1.5 w-1.5">
+        {c.status !== "paused" && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${st.dot}`} />}
+        <span className={`relative inline-flex h-1.5 w-1.5 rounded-full ${st.dot}`} />
+      </span>
+      {c.statusWord ?? STATUS_EN[c.status]}
+    </span>
+  );
+}
 
+/** Shared "instrument panel" layers: lit border, grid, corner brackets, scan line, spotlight. */
+function TechLayers() {
   return (
     <>
-      <motion.article
-        ref={ref}
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-10%" }}
-        transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-        onMouseMove={onMove}
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => { setHover(false); mx.set(0.5); my.set(0.5); }}
-        onClick={() => setExpanded(true)}
-        style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 1200 }}
-        className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
-      >
-        <motion.img
+      <div className="pointer-events-none absolute inset-0 opacity-[0.10] mix-blend-screen [background-image:linear-gradient(to_right,rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),hsl(var(--primary)/0.22),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-x-0 -top-24 h-24 bg-gradient-to-b from-transparent via-primary/15 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-[owia-scan_2.4s_linear_infinite]" />
+      {[
+        "left-3 top-3 border-l border-t",
+        "right-3 top-3 border-r border-t",
+        "left-3 bottom-3 border-l border-b",
+        "right-3 bottom-3 border-r border-b",
+      ].map((pos) => (
+        <span key={pos} className={`pointer-events-none absolute h-4 w-4 border-white/30 transition-colors duration-500 group-hover:border-primary ${pos}`} />
+      ))}
+    </>
+  );
+}
+
+function CardShell({ c, index, className, children, onOpen, delay }: { c: Case; index: number; className: string; children: React.ReactNode; onOpen: () => void; delay: number }) {
+  const { ref, onMove } = useSpotlight();
+  return (
+    <motion.article
+      ref={ref as React.RefObject<HTMLElement>}
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10%" }}
+      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      onMouseMove={onMove}
+      onClick={onOpen}
+      onKeyDown={(e) => { if (e.key === "Enter") onOpen(); }}
+      tabIndex={0}
+      aria-label={c.name}
+      className={`group relative cursor-pointer rounded-2xl p-px outline-none [background:radial-gradient(360px_circle_at_var(--mx,50%)_var(--my,0%),hsl(var(--primary)/0.7),rgba(255,255,255,0.10)_45%)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] focus-visible:ring-2 focus-visible:ring-primary ${className}`}
+    >
+      <div className="relative h-full w-full overflow-hidden rounded-[15px] bg-neutral-950">
+        <img
           src={c.image}
           alt={c.name}
-          style={{ x: imgX, y: imgY, scale: hover ? 1.12 : 1.04 }}
-          transition={{ type: "spring", stiffness: 80, damping: 20 }}
-          className="absolute inset-0 h-full w-full object-cover transition-[filter] duration-700 group-hover:brightness-110"
+          style={{ objectPosition: c.imagePos ?? "center" }}
+          className="absolute inset-0 h-full w-full scale-[1.03] object-cover transition-[transform,filter] duration-[1200ms] ease-out group-hover:scale-110 group-hover:brightness-110 group-hover:saturate-125"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-60" />
-
-        {/* Top row */}
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-white/70">{c.industry}</span>
-          <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/70 backdrop-blur">
-            {c.caseWord ?? "Case"} {String(index + 1).padStart(2, "0")}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/20" />
+        <TechLayers />
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-5">
+          <span className="font-mono text-[10px] tracking-[0.2em] text-white/60">
+            {c.caseWord ?? "Case"} <span className="text-primary">{String(index + 1).padStart(2, "0")}</span>
+            <span className="text-white/30"> / {String(CASES.length).padStart(2, "0")}</span>
           </span>
+          <StatusChip c={c} />
         </div>
+        {children}
+      </div>
+    </motion.article>
+  );
+}
 
-        {/* Bottom content */}
+function Metric({ c, className }: { c: Case; className: string }) {
+  return (
+    <div className={`font-semibold text-gradient-gold leading-none ${className}`}>
+      {c.metric.static ? (
+        <span className="tabular-nums">{c.metric.value}{c.metric.suffix}</span>
+      ) : (
+        <Counter to={c.metric.value} suffix={c.metric.suffix} />
+      )}
+    </div>
+  );
+}
+
+function FeaturedCard({ c, index }: { c: Case; index: number }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <>
+      <CardShell c={c} index={index} delay={index * 0.12} onOpen={() => setExpanded(true)} className="aspect-[4/5] sm:aspect-[16/11]">
         <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-          <h3 className="text-2xl md:text-3xl font-semibold text-white leading-tight">{c.name}</h3>
-
-          <div className="mt-4 flex items-end gap-4">
-            <div className="text-4xl md:text-5xl font-semibold text-gradient-gold leading-none">
-              {c.metric.static ? (
-                <span className="tabular-nums">{c.metric.value}{c.metric.suffix}</span>
-              ) : (
-                <Counter to={c.metric.value} suffix={c.metric.suffix} />
-              )}
-            </div>
-            <div className="text-xs text-white/70 pb-1">{c.metric.label}</div>
-          </div>
-
-          <motion.div
-            animate={{ height: hover ? "auto" : 0, opacity: hover ? 1 : 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <p className="mt-4 text-sm text-white/80 leading-relaxed">{c.solution}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {c.tags.slice(0, 3).map((t) => (
-                <span key={t} className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-white/70">
-                  {t}
-                </span>
-              ))}
+          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-primary/90">{c.industry}</div>
+          <h3 className="mt-2 text-2xl md:text-4xl font-semibold leading-tight text-white">{c.name}</h3>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 line-clamp-3 md:line-clamp-none">{c.solution}</p>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-4">
+            <div className="flex items-end gap-3">
+              <Metric c={c} className="text-4xl md:text-5xl" />
+              <div className="max-w-[12rem] pb-1 text-xs text-white/60">{c.metric.label}</div>
             </div>
             <button
               onClick={(e) => { e.stopPropagation(); handleCta(c); }}
-              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-medium text-primary backdrop-blur transition hover:bg-primary hover:text-black"
             >
-              {c.cta} <ArrowRight className="h-4 w-4" />
+              {c.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </button>
-          </motion.div>
+          </div>
         </div>
-      </motion.article>
-
+      </CardShell>
       <ExpandedCase open={expanded} onClose={() => setExpanded(false)} c={c} />
     </>
   );
 }
 
-function CompactCard({ c, index }: { c: Case; index: number }) {
-  const [hover, setHover] = useState(false);
+function CompactCard({ c, index, offset }: { c: Case; index: number; offset: number }) {
   const [expanded, setExpanded] = useState(false);
   return (
     <>
-      <motion.article
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-10%" }}
-        transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-        onClick={() => setExpanded(true)}
-        className="group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-neutral-950"
-      >
-        <motion.img
-          src={c.image}
-          alt={c.name}
-          animate={{ scale: hover ? 1.1 : 1.02 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 h-full w-full object-cover"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
-        <div className="absolute inset-0 p-5 flex flex-col justify-between">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-white/70">{c.industry}</span>
-          <div>
-            <h4 className="text-xl font-semibold text-white">{c.name}</h4>
-            <p className="mt-1 text-xs text-white/70 line-clamp-2">{c.solution}</p>
-            <div className="mt-3 flex items-center gap-2 text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition">
-              {c.cta} <ArrowRight className="h-3.5 w-3.5" />
+      <CardShell c={c} index={index + offset} delay={index * 0.07} onOpen={() => setExpanded(true)} className="aspect-[4/3]">
+        <div className="absolute inset-x-0 bottom-0 p-5">
+          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary/90 line-clamp-1">{c.industry}</div>
+          <h4 className="mt-1.5 text-xl font-semibold text-white">{c.name}</h4>
+          <p className="mt-1 text-xs leading-relaxed text-white/70 line-clamp-2">{c.solution}</p>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <div className="flex items-baseline gap-2">
+              <Metric c={c} className="text-2xl" />
+              <span className="text-[11px] text-white/50 line-clamp-1">{c.metric.label}</span>
             </div>
+            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary opacity-70 transition group-hover:opacity-100">
+              {c.cta} <ArrowRight className="h-3.5 w-3.5" />
+            </span>
           </div>
         </div>
-      </motion.article>
+      </CardShell>
       <ExpandedCase open={expanded} onClose={() => setExpanded(false)} c={c} />
     </>
   );
@@ -406,7 +512,7 @@ function ExpandedCase({ open, onClose, c }: { open: boolean; onClose: () => void
               <X className="h-5 w-5" />
             </button>
             <div className="relative h-64 md:h-80">
-              <img src={c.image} alt={c.name} className="absolute inset-0 h-full w-full object-cover" />
+              <img src={c.detailImage ?? c.image} alt={c.name} style={{ objectPosition: c.detailImage ? "left top" : c.imagePos ?? "center" }} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-transparent" />
               <div className="absolute bottom-0 p-6 md:p-8">
                 <div className="text-[11px] uppercase tracking-[0.25em] text-white/70">{c.industry}</div>
@@ -459,12 +565,24 @@ function ExpandedCase({ open, onClose, c }: { open: boolean; onClose: () => void
                   </span>
                 ))}
               </div>
-              <button
-                onClick={() => handleCta(c)}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-semibold text-white shadow-gold hover:opacity-90"
-              >
-                {c.cta} <ArrowRight className="h-4 w-4" />
-              </button>
+              <div className="flex flex-wrap gap-3">
+                {c.secondary && (
+                  <a
+                    href={c.secondary.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                  >
+                    {c.secondary.label}
+                  </a>
+                )}
+                <button
+                  onClick={() => handleCta(c)}
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-semibold text-white shadow-gold hover:opacity-90"
+                >
+                  {c.cta} <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           </motion.div>
         </motion.div>
@@ -476,8 +594,8 @@ function ExpandedCase({ open, onClose, c }: { open: boolean; onClose: () => void
 const OurWorkInAction = () => {
   const { t, language } = useLanguage();
   const cases = useMemo(() => localizeCases(language), [language]);
-  const FEATURED = cases.slice(0, 3);
-  const REST = cases.slice(3);
+  const FEATURED = cases.slice(0, 2);
+  const REST = cases.slice(2);
   return (
     <section id="projects" className="relative overflow-hidden bg-neutral-950 py-28 text-white">
       {/* Cinematic background */}
@@ -518,7 +636,7 @@ const OurWorkInAction = () => {
         </motion.div>
 
         {/* Featured cards */}
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
+        <div className="mt-16 grid gap-6 lg:grid-cols-2">
           {FEATURED.map((c, i) => (
             <FeaturedCard key={c.id} c={c} index={i} />
           ))}
@@ -527,7 +645,7 @@ const OurWorkInAction = () => {
         {/* Rest */}
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {REST.map((c, i) => (
-            <CompactCard key={c.id} c={c} index={i} />
+            <CompactCard key={c.id} c={c} index={i} offset={FEATURED.length} />
           ))}
         </div>
 

@@ -21,6 +21,13 @@ export const WINDOWS_APP_DOWNLOAD = "/downloads/NICS-Trading-Ecosystem-Setup.exe
 // Microsoft Store listing, published 2026-12-08 (Store ID 9PN9SN8Q9K51).
 export const WINDOWS_APP_STORE_URL = "https://apps.microsoft.com/detail/9PN9SN8Q9K51";
 
+/** Our apps published on Microsoft Store (checked in the Store catalogue 2026-12-12). */
+export const MS_STORE_APPS = [
+  { name: "NICS Trading Ecosystem", url: WINDOWS_APP_STORE_URL },
+  { name: "AquaTerra World", url: "https://apps.microsoft.com/detail/9P7SN42L2RXL" },
+  { name: "PRIDE Social Network", url: "https://apps.microsoft.com/detail/9N336173GV21" },
+] as const;
+
 export const windowsAppPath = (lang: string) =>
   lang !== "en" && (WINDOWS_APP_LANGS as readonly string[]).includes(lang)
     ? `/${lang}/nics-windows-app`
