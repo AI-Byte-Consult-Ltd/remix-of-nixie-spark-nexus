@@ -95,7 +95,12 @@ const markdownToHtml = (markdown) => {
   for (const block of blocks) {
     const lines = block.split("\n");
     const heading = block.match(/^(#{2,3}) (.+)$/);
-    if (heading) {
+    const figure = block.match(/^\[!\[([^\]]+)\]\(([^)\s]+)\)\]\(([^)\s]+)\)$/);
+    if (figure) {
+      // [![caption](image)](link): a clickable picture with its caption.
+      const [, caption, src, href] = figure;
+      html.push(`<figure><a href="${escapeHtml(href)}" rel="noopener" target="_blank"><img src="${escapeHtml(src)}" alt="${escapeHtml(caption)}" loading="lazy" /></a><figcaption>${inline(caption)}</figcaption></figure>`);
+    } else if (heading) {
       const level = heading[1].length;
       html.push(`<h${level}>${inline(heading[2])}</h${level}>`);
     } else if (lines.every((line) => /^- /.test(line))) {
@@ -139,6 +144,9 @@ h3{font-size:19px;margin:28px 0 4px}
 .meta{color:var(--muted);font-size:14px;margin-bottom:24px}
 .lead{font-size:19px;color:var(--muted)}
 aside{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:6px;margin:20px 0}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 .table{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
