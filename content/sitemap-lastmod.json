@@ -53,7 +53,7 @@
   },
   "/bg/nics-video/": {
     "hash": "f9f8adeb86e4a9fe",
-    "date": "2026-11-24"
+    "date": "2026-12-12"
   },
   "/bg/nics-windows-app/": {
     "hash": "1c5422d2c46db2bd",
@@ -124,7 +124,7 @@
     "date": "2026-11-24"
   },
   "/es/nics-video/": {
-    "hash": "65594697c00f5e3f",
+    "hash": "0b16361a987bff62",
     "date": "2026-12-12"
   },
   "/es/nics-windows-app/": {
@@ -148,7 +148,7 @@
     "date": "2026-11-24"
   },
   "/fr/nics-video/": {
-    "hash": "b6c221ce1fd29f12",
+    "hash": "261e7f267ac4f11d",
     "date": "2026-12-12"
   },
   "/fr/trading/": {
@@ -200,8 +200,8 @@
     "date": "2026-11-24"
   },
   "/nics-video/": {
-    "hash": "015287ae3121d597",
-    "date": "2026-11-24"
+    "hash": "da6a085cd48fba71",
+    "date": "2026-12-12"
   },
   "/nics-windows-app/": {
     "hash": "10c5fb4e2b70b2a6",
@@ -217,7 +217,7 @@
   },
   "/pl/nics-video/": {
     "hash": "a7c90ff3d5ca5d43",
-    "date": "2026-11-24"
+    "date": "2026-12-12"
   },
   "/pl/trading/": {
     "hash": "8f6e854c9f34fb0d",
@@ -237,7 +237,7 @@
   },
   "/pt/nics-video/": {
     "hash": "82d53fd805f3555e",
-    "date": "2026-11-24"
+    "date": "2026-12-12"
   },
   "/pt/trading/": {
     "hash": "40fbe830313f4101",
@@ -260,8 +260,8 @@
     "date": "2026-11-24"
   },
   "/tr/nics-video/": {
-    "hash": "f13c2df9a0d9b13f",
-    "date": "2026-11-24"
+    "hash": "6ff4fbebf96cf020",
+    "date": "2026-12-12"
   },
   "/tr/trading/": {
     "hash": "d4024f17c979004e",
