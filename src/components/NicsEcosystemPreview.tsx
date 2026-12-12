@@ -53,7 +53,7 @@ const NicsEcosystemPreview = () => {
           </div>
 
           <div className="relative h-[380px] sm:h-[460px] lg:h-[560px]">
-            <EcosystemOrb variant="flare" scale={0.24} className="-inset-x-[25%] -inset-y-[12%]" />
+            <EcosystemOrb variant="nebula" scale={0.24} className="-inset-x-[25%] -inset-y-[12%]" />
           </div>
         </div>
       </div>

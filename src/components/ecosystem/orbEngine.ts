@@ -15,6 +15,10 @@
  *   "stream"  the field flows past the orb and bends around it (cold blue).
  *   "dipole"  arcs leave one pole and return to the other, a magnetosphere.
  *   "vortex"  the field spirals into the orb, blue with amber sparks.
+ *   "nebula"  closest to the brief: a grainy, uneven, translucent shell of
+ *             thousands of sparkling cyan grains with a frayed edge and dotted
+ *             rings around it, inside silky white-blue strands and blue smoke.
+ *             Monochrome, no gold.
  *   "flare"   the dipole field with a slow twist and amber sparks, and the
  *             orb erupts like a star: plasma loops rise from its rim and
  *             fall back, jets of hot plasma are thrown out into space.
@@ -23,7 +27,7 @@
  * still frame.
  */
 
-export type OrbVariant = "stream" | "dipole" | "vortex" | "flare";
+export type OrbVariant = "stream" | "dipole" | "vortex" | "flare" | "nebula";
 
 type RGB = [number, number, number];
 
@@ -35,6 +39,11 @@ interface Palette {
 }
 
 const PALETTES: Record<OrbVariant, Palette> = {
+  nebula: {
+    core: [[120, 220, 255], [170, 240, 255], [80, 185, 255], [225, 250, 255]],
+    field: [[200, 222, 255], [150, 200, 255], [110, 165, 255]],
+    glow: [30, 110, 255],
+  },
   flare: {
     core: [[110, 210, 255], [170, 235, 255], [140, 160, 255], [230, 248, 255]],
     field: [[90, 170, 255], [140, 130, 255], [110, 230, 255], [255, 180, 80]],
@@ -162,7 +171,7 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
   const fctx = field.getContext("2d")!;
   const cctx = core.getContext("2d")!;
   const pal = PALETTES[opts.variant];
-  const noise = makeNoise({ stream: 11, dipole: 23, vortex: 37, flare: 23 }[opts.variant]);
+  const noise = makeNoise({ stream: 11, dipole: 23, vortex: 37, flare: 23, nebula: 23 }[opts.variant]);
   const lite = !!opts.lite;
   const scale = opts.scale ?? 0.26;
 
@@ -202,8 +211,9 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
   }
 
   // Field tracers.
-  const nTr = lite ? 200 : 440;
-  const TAIL = lite ? 70 : 100;
+  const neb = opts.variant === "nebula";
+  const nTr = neb ? (lite ? 260 : 620) : lite ? 200 : 440;
+  const TAIL = neb ? (lite ? 80 : 110) : lite ? 70 : 100;
   type Tracer = { x: number; y: number; hx: Float32Array; hy: Float32Array; head: number; len: number; age: number; life: number; c: number; w: number };
   const tr: Tracer[] = [];
 
@@ -224,7 +234,7 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
         o.x = Math.random() * W;
         o.y = Math.random() * H;
       }
-    } else if (v === "dipole" || v === "flare") {
+    } else if (v === "dipole" || v === "flare" || v === "nebula") {
       // Leave from near a pole of the orb.
       const a = Math.random() * Math.PI * 2;
       const rr = R * (1.12 + Math.random() * 0.3);
@@ -248,7 +258,7 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
     o.c = Math.floor(Math.random() * pal.field.length);
     if (pal.spark && Math.random() < 0.12) o.c = pal.field.length - 1;
     else if (pal.spark) o.c = Math.floor(Math.random() * (pal.field.length - 1));
-    o.w = 0.4 + Math.random() * 0.9;
+    o.w = neb ? 0.3 + Math.random() * 0.6 : 0.4 + Math.random() * 0.9;
     return o;
   };
 
@@ -307,7 +317,7 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
       const sw = (0.9 * Rf * Rf) / (r2 + Rf * Rf);
       vx += (-dy / r) * sw + n1 * 0.55;
       vy += (dx / r) * sw * 0.6 + n2 * 0.55;
-    } else if (v === "dipole" || v === "flare") {
+    } else if (v === "dipole" || v === "flare" || v === "nebula") {
       // Field of a vertical dipole, tilted slowly: B ~ (3(m·r̂)r̂ - m) / r³
       const tilt = 0.25 * Math.sin(t * 0.13);
       const mx = Math.sin(tilt);
@@ -321,13 +331,14 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
       bx /= bl;
       by /= bl;
       // always flow away from the north pole side
-      vx = bx + n1 * 0.45;
-      vy = by + n2 * 0.45;
-      if (r < Rf) {
+      const nz = v === "nebula" ? 1.0 : 0.45;
+      vx = bx + n1 * nz;
+      vy = by + n2 * nz;
+      if (r < Rf && v !== "nebula") {
         vx += (dx / r) * 0.8;
         vy += (dy / r) * 0.8;
       }
-      if (v === "flare") {
+      if (v === "flare" || v === "nebula") {
         // a slow twist of the field around the orb (from the vortex look)
         const tw = (1.2 * Rf * Rf) / (r2 + Rf * Rf * 0.6);
         vx += (-dy / r) * tw * 0.8;
@@ -502,14 +513,15 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
       if (o.len < TAIL) o.len += 1;
       const rr = Math.hypot(o.x - cx, o.y - cy);
       const out = o.x < -60 || o.x > W + 60 || o.y < -60 || o.y > H + 60;
-      const inside = rr < R * (opts.variant === "vortex" ? 0.85 : opts.variant === "stream" ? 0.95 : 1.06);
+      const inside = rr < R * (opts.variant === "vortex" ? 0.85 : opts.variant === "stream" ? 0.95 : neb ? 1.2 : 1.06);
       if (o.age > o.life || out || inside) spawn(o);
     }
   };
 
   // Slow clouds of haze around the orb.
-  const clouds = Array.from({ length: lite ? 5 : 8 }, (_, i) => ({
-    a: (i / (lite ? 5 : 8)) * Math.PI * 2,
+  const nClouds = neb ? (lite ? 7 : 12) : lite ? 5 : 8;
+  const clouds = Array.from({ length: nClouds }, (_, i) => ({
+    a: (i / nClouds) * Math.PI * 2 + Math.random() * 0.5,
     d: 1.3 + Math.random() * 1.1,
     s: 1.1 + Math.random() * 1.3,
     sp: (Math.random() < 0.5 ? -1 : 1) * (0.03 + Math.random() * 0.05),
@@ -527,9 +539,9 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
       const wob = noise(cl.a * 3, t * 0.07, 5);
       const x = cx + Math.cos(a) * R * cl.d * (1 + 0.25 * wob) * 1.5;
       const y = cy + Math.sin(a) * R * cl.d * (0.75 + 0.2 * wob);
-      const rad = R * cl.s * (1 + 0.08 * p);
-      const c = pal.field[pal.spark ? cl.c % (pal.field.length - 1) : cl.c];
-      const al = (0.05 + 0.04 * (wob + 1)) * (0.8 + 0.4 * p);
+      const rad = R * cl.s * (neb ? 1.5 : 1) * (1 + 0.08 * p);
+      const c = neb ? ([[25, 90, 255], [40, 130, 255], [20, 60, 200]] as RGB[])[cl.c % 3] : pal.field[pal.spark ? cl.c % (pal.field.length - 1) : cl.c];
+      const al = (neb ? 0.05 + 0.08 * (wob + 1) : 0.05 + 0.04 * (wob + 1)) * (0.8 + 0.4 * p);
       const g = fctx.createRadialGradient(x, y, 0, x, y, rad);
       g.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${al.toFixed(3)})`);
       g.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
@@ -546,7 +558,7 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
       const lf = Math.min(1, o.age / 30) * Math.min(1, (o.life - o.age) / 40);
       const rr = Math.hypot(o.x - cx, o.y - cy);
       const near = Math.max(0, 1 - (rr - R) / (R * 2.6)) * Math.min(1, Math.max(0, (rr - R * 1.02) / (R * 0.3)));
-      const base = (0.2 + 0.55 * near) * lf * (0.7 + 0.55 * p);
+      const base = (neb ? 0.14 + 0.5 * near : 0.2 + 0.55 * near) * lf * (0.7 + 0.55 * p);
       if (base < 0.01) continue;
       const c = pal.field[o.c];
       const chunk = Math.ceil(o.len / SEG);
@@ -569,7 +581,173 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
     fctx.globalCompositeOperation = "source-over";
   };
 
+  /* ---------- grainy shell ("nebula" only) ---------- */
+  // kind: 0 shell grain, 1 frayed grain, 2 inner dust, 3 ring dot
+  const G = neb ? (lite ? 4200 : 10000) : 0;
+  const gx = new Float32Array(G), gy = new Float32Array(G), gz = new Float32Array(G);
+  const gr = new Float32Array(G), gs = new Float32Array(G), gph = new Float32Array(G);
+  const gk = new Uint8Array(G), gring = new Uint8Array(G);
+  const rings: Array<{ ux: number; uy: number; uz: number; vx: number; vy: number; vz: number; w: number }> = [];
+  const grainSprites = neb ? [sprite([140, 225, 255], 12), sprite([200, 245, 255], 12), sprite([90, 180, 255], 12)] : [];
+  if (neb) {
+    for (let k = 0; k < 4; k += 1) {
+      // a random plane through the centre for each dotted ring
+      const a = Math.random() * Math.PI, b = Math.random() * Math.PI * 2;
+      const nx = Math.sin(a) * Math.cos(b), ny = Math.cos(a), nz = Math.sin(a) * Math.sin(b);
+      let ux = -nz, uy = 0, uz = nx;
+      const ul = Math.hypot(ux, uy, uz) || 1;
+      ux /= ul; uy /= ul; uz /= ul;
+      const vx = ny * uz - nz * uy, vy = nz * ux - nx * uz, vz = nx * uy - ny * ux;
+      rings.push({ ux, uy, uz, vx, vy, vz, w: (Math.random() < 0.5 ? -1 : 1) * (0.05 + Math.random() * 0.12) });
+    }
+    const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+    let i = 0;
+    const nRing = Math.floor(G * 0.16), nInner = Math.floor(G * 0.12), nFray = Math.floor(G * 0.07);
+    while (i < G - nRing - nInner - nFray) {
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, rr = Math.sqrt(1 - u * u);
+      const x = Math.cos(th) * rr, y = u, z = Math.sin(th) * rr;
+      // uneven density: clumps and thin patches
+      const d = noise(x * 2.2, y * 2.2, z * 2.2) * 0.6 + noise(x * 5, y * 5, z * 5) * 0.4;
+      if (Math.random() > 0.25 + 0.75 * Math.max(0, d + 0.45)) continue;
+      gx[i] = x; gy[i] = y; gz[i] = z;
+      gr[i] = 1 + gauss() * 0.035 + d * 0.05;
+      gs[i] = 0.5 + Math.random() * Math.random() * 1.6;
+      gph[i] = Math.random() * Math.PI * 2;
+      gk[i] = 0;
+      i += 1;
+    }
+    for (let n = 0; n < nFray; n += 1, i += 1) {
+      // ragged edge: grains drifting off the surface, more on the lower side
+      const u = Math.random() < 0.6 ? 0.2 + Math.random() * 0.8 : Math.random() * 2 - 1;
+      const th = Math.random() * Math.PI * 2, rr = Math.sqrt(1 - u * u);
+      gx[i] = Math.cos(th) * rr; gy[i] = u; gz[i] = Math.sin(th) * rr;
+      gr[i] = 1.04 + Math.pow(Math.random(), 2) * 0.35;
+      gs[i] = 0.4 + Math.random() * 0.9;
+      gph[i] = Math.random() * Math.PI * 2;
+      gk[i] = 1;
+    }
+    for (let n = 0; n < nInner; n += 1, i += 1) {
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, rr = Math.sqrt(1 - u * u);
+      gx[i] = Math.cos(th) * rr; gy[i] = u; gz[i] = Math.sin(th) * rr;
+      gr[i] = Math.cbrt(Math.random()) * 0.88;
+      gs[i] = 0.4 + Math.random() * 0.8;
+      gph[i] = Math.random() * Math.PI * 2;
+      gk[i] = 2;
+    }
+    for (let n = 0; i < G; n += 1, i += 1) {
+      const k = n % rings.length;
+      let th = Math.random() * Math.PI * 2;
+      // gaps along each ring
+      while (noise(k * 7, Math.cos(th) * 2, Math.sin(th) * 2) < -0.25) th = Math.random() * Math.PI * 2;
+      gx[i] = th; // angle along the ring
+      gr[i] = 1.06 + k * 0.03 + gauss() * 0.012;
+      gs[i] = 0.4 + Math.random() * 0.7;
+      gph[i] = Math.random() * Math.PI * 2;
+      gk[i] = 3;
+      gring[i] = k;
+    }
+  }
+
+  /*
+   * "Speech": the shell swells and changes shape as if the system were
+   * talking. Phrases of a few seconds with pauses between; inside a phrase,
+   * syllable-rate peaks. Smoothed with a fast attack and slower release.
+   */
+  let vox = 0;
+  const updateVoice = (dt: number) => {
+    const phrase = noise(t * 0.22, 4.2, 1.7);
+    const gate = Math.min(1, Math.max(0, (phrase + 0.05) * 3));
+    const syll = Math.pow(0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 3.6 + noise(t * 0.9, 2, 2) * 4), 2);
+    const target = gate * (0.35 * syll + 0.65 * Math.min(1, Math.abs(noise(t * 5.5, 1.1, 0.3)) * 2.2));
+    const k = target > vox ? Math.min(1, dt * 18) : Math.min(1, dt * 5);
+    vox += (target - vox) * k;
+  };
+
+  const drawNebula = (p: number) => {
+    cctx.clearRect(0, 0, W, H);
+    const breath = 1 + 0.025 * Math.sin(t * 0.9) + 0.02 * p + 0.09 * vox;
+    const Rb = R * breath;
+    cctx.globalCompositeOperation = "lighter";
+    const g = pal.glow;
+    p = Math.max(p * 0.5, vox);
+    const halo = cctx.createRadialGradient(cx, cy, Rb * 0.2, cx, cy, Rb * 2);
+    halo.addColorStop(0, `rgba(${g[0]},${g[1]},${g[2]},${(0.22 + 0.16 * p).toFixed(3)})`);
+    halo.addColorStop(0.5, `rgba(${g[0]},${g[1]},${g[2]},${(0.1 + 0.06 * p).toFixed(3)})`);
+    halo.addColorStop(1, `rgba(${g[0]},${g[1]},${g[2]},0)`);
+    cctx.fillStyle = halo;
+    cctx.fillRect(cx - Rb * 2, cy - Rb * 2, Rb * 4, Rb * 4);
+    // translucent inner cloud
+    const inner = cctx.createRadialGradient(cx - Rb * 0.15, cy - Rb * 0.1, 0, cx, cy, Rb);
+    inner.addColorStop(0, `rgba(120,215,255,${(0.26 + 0.16 * p).toFixed(3)})`);
+    inner.addColorStop(0.75, "rgba(60,170,255,0.12)");
+    inner.addColorStop(1, "rgba(60,150,255,0)");
+    cctx.fillStyle = inner;
+    cctx.beginPath();
+    cctx.arc(cx, cy, Rb, 0, Math.PI * 2);
+    cctx.fill();
+
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const tiltX = 0.32 + 0.06 * Math.sin(t * 0.21);
+    const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+    const wave = ((t % 2.4) / 2.4) * 2.6 - 1.3;
+    const tw = t * 3.1;
+    for (let i = 0; i < G; i += 1) {
+      const k = gk[i];
+      let x: number, y: number, z: number;
+      if (k === 3) {
+        const rg = rings[gring[i]];
+        const th = gx[i] + t * rg.w;
+        const c = Math.cos(th), s2 = Math.sin(th);
+        x = (rg.ux * c + rg.vx * s2) * gr[i];
+        y = (rg.uy * c + rg.vy * s2) * gr[i];
+        z = (rg.uz * c + rg.vz * s2) * gr[i];
+      } else {
+        let rad = gr[i];
+        if (k === 0) rad += noise(gx[i] * 1.3 + t * 0.2, gy[i] * 1.3, gz[i] * 1.3 - t * 0.15) * 0.03 + 0.02 * p;
+        else if (k === 1) rad += 0.04 * Math.sin(t * 0.7 + gph[i]);
+        else rad *= 1 + 0.1 * p;
+        x = gx[i] * rad; y = gy[i] * rad; z = gz[i] * rad;
+      }
+      if (vox > 0.01 && k !== 2) {
+        // talking: lobes of the shell bulge and sink, the pattern drifting
+        const ln = Math.hypot(x, y, z) || 1;
+        const d = noise(x / ln * 1.3 + t * 0.55, y / ln * 1.3 - t * 0.3, z / ln * 1.3 + 9) +
+          0.3 * noise(x / ln * 2.6 - t * 0.9, y / ln * 2.6, z / ln * 2.6 + t * 0.4);
+        const f = 1 + vox * (0.4 * d + 0.06);
+        x *= f; y *= f; z *= f;
+      }
+      const x1 = x * cosY + z * sinY;
+      const z1 = -x * sinY + z * cosY;
+      const y1 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const persp = 1 / (1 - z2 * 0.25);
+      const sx = cx + x1 * Rb * persp;
+      const sy = cy + y1 * Rb * persp;
+      const depth = (z2 + 1) / 2;
+      const twinkle = 0.55 + 0.45 * Math.sin(tw * (0.6 + (gph[i] % 1)) + gph[i] * 7);
+      let a: number;
+      if (k === 0) {
+        const limb = Math.pow(1 - Math.min(1, Math.abs(z2)), 2.5);
+        const band = Math.exp(-((gy[i] - wave) * (gy[i] - wave)) / 0.015);
+        a = (0.1 + 0.35 * depth + 0.5 * limb + 0.5 * band) * twinkle;
+      } else if (k === 1) a = (0.25 + 0.35 * depth) * twinkle;
+      else if (k === 2) a = 0.18 + 0.2 * depth;
+      else a = (0.25 + 0.5 * depth) * twinkle;
+      a *= (0.75 + 0.45 * p) * 1.7;
+      if (a < 0.03) continue;
+      cctx.globalAlpha = Math.min(1, a);
+      const size = (2.6 + 3 * gs[i]) * persp * (0.7 + 0.5 * depth);
+      cctx.drawImage(grainSprites[i % 3], sx - size / 2, sy - size / 2, size, size);
+    }
+    cctx.globalAlpha = 1;
+    cctx.globalCompositeOperation = "source-over";
+  };
+
   const drawCore = (p: number) => {
+    if (neb) {
+      drawNebula(p);
+      return;
+    }
     cctx.clearRect(0, 0, W, H);
     const breath = 1 + 0.045 * Math.sin(t * 0.9) + 0.05 * p;
     const Rb = R * breath;
@@ -637,7 +815,8 @@ export function createOrb(field: HTMLCanvasElement, core: HTMLCanvasElement, opt
     t += dt;
     rotY += dt * 0.18;
     const p = heartbeat(t);
-    drawField(p, dt);
+    if (neb) updateVoice(dt);
+    drawField(neb ? Math.max(p * 0.5, vox) : p, dt);
     drawCore(p);
     drawPlasma(p, dt);
   };
