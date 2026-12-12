@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useMemo } from "react";
 import { motion, useInView, useMotionValue, useTransform, animate, AnimatePresence } from "framer-motion";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, X, Bitcoin, TrendingUp, Globe2, Users, Box, Music, Building2, Clapperboard } from "lucide-react";
+import { homeCorp } from "@/i18n/homeCorp";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { workCases } from "@/i18n/workCases";
 import realestateAiImg from "@/assets/project-realestate-ai.jpg";
@@ -178,6 +179,7 @@ const CASES: Case[] = [
     secondary: { label: "Open the explorer", href: "https://explorer.aibyteconsult.com/" },
     status: "preview",
     image: bqnArt,
+    imagePos: "center 22%",
     detailImage: bqnShot,
   },
   {
@@ -336,89 +338,24 @@ function handleCta(c: Case) {
   else window.location.href = c.href;
 }
 
-/** Mouse position inside the card as CSS variables, for the spotlight and lit border. */
-function useSpotlight() {
-  const ref = useRef<HTMLElement>(null);
-  const onMove = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
-  return { ref, onMove };
-}
+/** Icon and stack row of each project (same scheme as «Our Ecosystem», Alexander 2026-12-12). */
+const PROJECT_META: Record<string, { icon: typeof Bitcoin; layer: "flagship" | "platforms" | "services" }> = {
+  bitcoinqnics: { icon: Bitcoin, layer: "flagship" },
+  nicstrading: { icon: TrendingUp, layer: "flagship" },
+  aquaterra: { icon: Globe2, layer: "platforms" },
+  pride: { icon: Users, layer: "platforms" },
+  alessandrostudio: { icon: Box, layer: "platforms" },
+  multimedia: { icon: Music, layer: "platforms" },
+  propertypartner: { icon: Building2, layer: "services" },
+  nicsvideo: { icon: Clapperboard, layer: "services" },
+};
 
-function StatusChip({ c }: { c: Case }) {
-  const st = STATUS_STYLE[c.status];
-  return (
-    <span className={`inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-black/40 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] backdrop-blur-md ${st.text}`}>
-      <span className="relative flex h-1.5 w-1.5">
-        {c.status !== "paused" && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${st.dot}`} />}
-        <span className={`relative inline-flex h-1.5 w-1.5 rounded-full ${st.dot}`} />
-      </span>
-      {c.statusWord ?? STATUS_EN[c.status]}
-    </span>
-  );
-}
-
-/** Shared "instrument panel" layers: lit border, grid, corner brackets, scan line, spotlight. */
-function TechLayers() {
-  return (
-    <>
-      <div className="pointer-events-none absolute inset-0 opacity-[0.10] mix-blend-screen [background-image:linear-gradient(to_right,rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),hsl(var(--primary)/0.22),transparent_60%)]" />
-      <div className="pointer-events-none absolute inset-x-0 -top-24 h-24 bg-gradient-to-b from-transparent via-primary/15 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-[owia-scan_2.4s_linear_infinite]" />
-      {[
-        "left-3 top-3 border-l border-t",
-        "right-3 top-3 border-r border-t",
-        "left-3 bottom-3 border-l border-b",
-        "right-3 bottom-3 border-r border-b",
-      ].map((pos) => (
-        <span key={pos} className={`pointer-events-none absolute h-4 w-4 border-white/30 transition-colors duration-500 group-hover:border-primary ${pos}`} />
-      ))}
-    </>
-  );
-}
-
-function CardShell({ c, index, className, children, onOpen, delay }: { c: Case; index: number; className: string; children: React.ReactNode; onOpen: () => void; delay: number }) {
-  const { ref, onMove } = useSpotlight();
-  return (
-    <motion.article
-      ref={ref as React.RefObject<HTMLElement>}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
-      onMouseMove={onMove}
-      onClick={onOpen}
-      onKeyDown={(e) => { if (e.key === "Enter") onOpen(); }}
-      tabIndex={0}
-      aria-label={c.name}
-      className={`group relative cursor-pointer rounded-2xl p-px outline-none [background:radial-gradient(360px_circle_at_var(--mx,50%)_var(--my,0%),hsl(var(--primary)/0.7),rgba(255,255,255,0.10)_45%)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] focus-visible:ring-2 focus-visible:ring-primary ${className}`}
-    >
-      <div className="relative h-full w-full overflow-hidden rounded-[15px] bg-neutral-950">
-        <img
-          src={c.image}
-          alt={c.name}
-          style={{ objectPosition: c.imagePos ?? "center" }}
-          className="absolute inset-0 h-full w-full scale-[1.03] object-cover transition-[transform,filter] duration-[1200ms] ease-out group-hover:scale-110 group-hover:brightness-110 group-hover:saturate-125"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/20" />
-        <TechLayers />
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-5">
-          <span className="font-mono text-[10px] tracking-[0.2em] text-white/60">
-            {c.caseWord ?? "Case"} <span className="text-primary">{String(index + 1).padStart(2, "0")}</span>
-            <span className="text-white/30"> / {String(CASES.length).padStart(2, "0")}</span>
-          </span>
-          <StatusChip c={c} />
-        </div>
-        {children}
-      </div>
-    </motion.article>
-  );
-}
+const STATUS_CHIP: Record<Status, string> = {
+  live: "bg-emerald-400/10 text-emerald-300 border-emerald-400/30",
+  preview: "bg-amber-400/10 text-amber-300 border-amber-400/30",
+  paused: "bg-white/5 text-white/60 border-white/15",
+  service: "bg-sky-400/10 text-sky-300 border-sky-400/30",
+};
 
 function Metric({ c, className }: { c: Case; className: string }) {
   return (
@@ -432,56 +369,88 @@ function Metric({ c, className }: { c: Case; className: string }) {
   );
 }
 
-function FeaturedCard({ c, index }: { c: Case; index: number }) {
+/** One project tile: same instrument-panel tile as «Our Ecosystem», plus a cover strip and the metric. */
+function ProjectTile({ c, index, number, flagship }: { c: Case; index: number; number: number; flagship: boolean }) {
   const [expanded, setExpanded] = useState(false);
+  const Icon = PROJECT_META[c.id]?.icon ?? Box;
+  const onMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
   return (
     <>
-      <CardShell c={c} index={index} delay={index * 0.12} onOpen={() => setExpanded(true)} className="aspect-[4/5] sm:aspect-[16/11]">
-        <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-primary/90">{c.industry}</div>
-          <h3 className="mt-2 text-2xl md:text-4xl font-semibold leading-tight text-white">{c.name}</h3>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 line-clamp-3 md:line-clamp-none">{c.solution}</p>
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-4">
-            <div className="flex items-end gap-3">
-              <Metric c={c} className="text-4xl md:text-5xl" />
-              <div className="max-w-[12rem] pb-1 text-xs text-white/60">{c.metric.label}</div>
-            </div>
-            <button
-              onClick={(e) => { e.stopPropagation(); handleCta(c); }}
-              className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-medium text-primary backdrop-blur transition hover:bg-primary hover:text-black"
-            >
-              {c.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
+      <motion.button
+        type="button"
+        onClick={() => setExpanded(true)}
+        onMouseMove={onMove}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.6, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+        className="group relative h-full w-full rounded-2xl p-px text-left outline-none focus-visible:ring-2 focus-visible:ring-amber-300 [background:radial-gradient(320px_circle_at_var(--mx,50%)_var(--my,0%),rgba(251,191,36,0.75),rgba(255,255,255,0.10)_45%)]"
+      >
+        <div className="relative flex h-full flex-col overflow-hidden rounded-[15px] bg-[#0b0b12]">
+          {/* Cover strip */}
+          <div className={`relative overflow-hidden ${flagship ? "h-44 md:h-52" : "h-28"}`}>
+            <img
+              src={c.image}
+              alt=""
+              loading="lazy"
+              style={{ objectPosition: c.imagePos ?? "center" }}
+              className="absolute inset-0 h-full w-full object-cover opacity-70 transition-[transform,opacity] duration-[1200ms] ease-out group-hover:scale-110 group-hover:opacity-90"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0b0b12]/40 to-[#0b0b12]" />
           </div>
+          <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(300px_circle_at_var(--mx,50%)_var(--my,50%),rgba(251,191,36,0.14),transparent_60%)]" />
+          <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+          {["left-2.5 top-2.5 border-l border-t", "right-2.5 top-2.5 border-r border-t", "left-2.5 bottom-2.5 border-l border-b", "right-2.5 bottom-2.5 border-r border-b"].map((pos) => (
+            <span key={pos} className={`pointer-events-none absolute z-10 h-3 w-3 border-white/25 transition-colors duration-500 group-hover:border-amber-300 ${pos}`} />
+          ))}
+          <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-4">
+            <span className="rounded-md border border-white/15 bg-black/50 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-white/70 backdrop-blur">
+              {String(number).padStart(2, "0")} <span className="text-white/35">/ {String(CASES.length).padStart(2, "0")}</span>
+            </span>
+            <span className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] backdrop-blur ${STATUS_CHIP[c.status]}`}>
+              <span className={`h-1.5 w-1.5 rounded-full bg-current ${c.status === "paused" ? "" : "animate-pulse"}`} />
+              {c.statusWord ?? STATUS_EN[c.status]}
+            </span>
+          </div>
+          <div className={`relative -mt-8 flex flex-1 flex-col ${flagship ? "px-6 pb-6 md:px-7 md:pb-7" : "px-5 pb-5"}`}>
+            <div className={`flex items-center justify-center rounded-xl border border-amber-300/25 bg-[#0b0b12] bg-gradient-to-br from-amber-400/20 to-amber-600/5 shadow-[0_0_30px_-8px_rgba(251,191,36,0.6)] ${flagship ? "h-12 w-12" : "h-10 w-10"}`}>
+              <Icon className={`${flagship ? "h-6 w-6" : "h-5 w-5"} text-amber-200`} />
+            </div>
+            <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-300/80 line-clamp-1">{c.industry}</div>
+            <div className={`mt-1.5 font-semibold leading-tight text-white ${flagship ? "text-xl md:text-2xl" : "text-base"}`}>{c.name}</div>
+            <p className={`mt-2 leading-relaxed text-white/60 ${flagship ? "text-sm" : "text-[13px] line-clamp-3"}`}>{c.solution}</p>
+            <div className="mt-auto pt-4">
+              {flagship && (
+                <div className="mb-4 flex items-end gap-3 border-t border-white/10 pt-4">
+                  <Metric c={c} className="text-4xl" />
+                  <span className="pb-1 text-xs text-white/50">{c.metric.label}</span>
+                </div>
+              )}
+              <div className="flex flex-wrap gap-1.5">
+                {c.tags.slice(0, flagship ? 4 : 3).map((tg) => (
+                  <span key={tg} className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/55">{tg}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+          <ArrowRight className="absolute bottom-5 right-5 h-4 w-4 text-amber-300/0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-amber-300" />
         </div>
-      </CardShell>
+      </motion.button>
       <ExpandedCase open={expanded} onClose={() => setExpanded(false)} c={c} />
     </>
   );
 }
 
-function CompactCard({ c, index, offset }: { c: Case; index: number; offset: number }) {
-  const [expanded, setExpanded] = useState(false);
+/** Vertical data bus between two rows, with a pulse running down it (keyframes eco-bus in index.css). */
+function RowBus() {
   return (
-    <>
-      <CardShell c={c} index={index + offset} delay={index * 0.07} onOpen={() => setExpanded(true)} className="aspect-[4/3]">
-        <div className="absolute inset-x-0 bottom-0 p-5">
-          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary/90 line-clamp-1">{c.industry}</div>
-          <h4 className="mt-1.5 text-xl font-semibold text-white">{c.name}</h4>
-          <p className="mt-1 text-xs leading-relaxed text-white/70 line-clamp-2">{c.solution}</p>
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <div className="flex items-baseline gap-2">
-              <Metric c={c} className="text-2xl" />
-              <span className="text-[11px] text-white/50 line-clamp-1">{c.metric.label}</span>
-            </div>
-            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary opacity-70 transition group-hover:opacity-100">
-              {c.cta} <ArrowRight className="h-3.5 w-3.5" />
-            </span>
-          </div>
-        </div>
-      </CardShell>
-      <ExpandedCase open={expanded} onClose={() => setExpanded(false)} c={c} />
-    </>
+    <div className="relative mx-auto h-12 w-px overflow-hidden bg-gradient-to-b from-amber-300/40 to-white/10" aria-hidden="true">
+      <span className="absolute left-1/2 h-3 w-[3px] -translate-x-1/2 rounded-full bg-amber-300 shadow-[0_0_10px_#fbbf24] animate-[eco-bus_1.6s_linear_infinite]" />
+    </div>
   );
 }
 
@@ -594,59 +563,84 @@ function ExpandedCase({ open, onClose, c }: { open: boolean; onClose: () => void
 const OurWorkInAction = () => {
   const { t, language } = useLanguage();
   const cases = useMemo(() => localizeCases(language), [language]);
-  const FEATURED = cases.slice(0, 2);
-  const REST = cases.slice(2);
+  const rowNames = (homeCorp[language] ?? homeCorp.en).work;
+  const ROWS: { id: "flagship" | "platforms" | "services"; label: string; cols: string }[] = [
+    { id: "flagship", label: rowNames.flagship, cols: "md:grid-cols-2" },
+    { id: "platforms", label: rowNames.platforms, cols: "sm:grid-cols-2 lg:grid-cols-4" },
+    { id: "services", label: rowNames.services, cols: "md:grid-cols-2" },
+  ];
   return (
-    <section id="projects" className="relative overflow-hidden bg-neutral-950 py-28 text-white">
-      {/* Cinematic background */}
+    <section id="projects" className="relative overflow-hidden bg-[#07070b] py-24 md:py-32 text-white">
+      {/* Same background as «Our Ecosystem» */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:64px_64px]" />
-        <motion.div
-          animate={{ x: [0, 40, 0], y: [0, -20, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 left-1/4 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[140px]"
+        <div
+          className="absolute inset-0 opacity-70"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 30%, rgba(251,191,36,0.10), transparent 55%), radial-gradient(ellipse at 15% 85%, rgba(59,130,246,0.08), transparent 50%), radial-gradient(ellipse at 85% 15%, rgba(20,184,166,0.08), transparent 50%)",
+          }}
         />
-        <motion.div
-          animate={{ x: [0, -30, 0], y: [0, 30, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-0 right-0 h-[520px] w-[520px] rounded-full bg-amber-500/10 blur-[160px]"
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+            maskImage: "radial-gradient(ellipse at center, black 40%, transparent 75%)",
+            WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 75%)",
+          }}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_0%,rgba(0,0,0,0.5)_100%)]" />
+        {Array.from({ length: 24 }).map((_, i) => (
+          <motion.span
+            key={i}
+            className="absolute h-[3px] w-[3px] rounded-full bg-white/40"
+            style={{ left: `${(i * 41) % 100}%`, top: `${(i * 59) % 100}%` }}
+            animate={{ y: [0, -20, 0], opacity: [0.15, 0.6, 0.15] }}
+            transition={{ duration: 6 + (i % 5), repeat: Infinity, delay: (i % 7) * 0.4, ease: "easeInOut" }}
+          />
+        ))}
       </div>
 
-      <div className="container relative z-10 mx-auto px-4">
-        {/* Header */}
+      <div className="container relative mx-auto px-4">
+        {/* Header, same scheme as «Our Ecosystem» */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto max-w-3xl text-center"
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7 }}
+          className="mb-14 space-y-4 text-center md:mb-20"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[10px] uppercase tracking-[0.3em] text-white/70 backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            {t("owia.badge")}
-          </div>
-          <h2 className="mt-6 text-4xl md:text-6xl font-semibold leading-tight">
-            {t("owia.title1")} <span className="text-gradient-gold">{t("owia.title2")}</span>
+          <div className="text-[11px] font-medium tracking-[0.35em] text-amber-300/80">NICS · PROJECT LAYER</div>
+          <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">
+            {t("owia.title1")}{" "}
+            <span className="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">{t("owia.title2")}</span>
           </h2>
-          <p className="mt-5 text-lg text-white/70">
-            {t("owia.subtitle")}
-          </p>
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-white/60 md:text-lg">{t("owia.subtitle")}</p>
         </motion.div>
 
-        {/* Featured cards */}
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
-          {FEATURED.map((c, i) => (
-            <FeaturedCard key={c.id} c={c} index={i} />
-          ))}
-        </div>
-
-        {/* Rest */}
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {REST.map((c, i) => (
-            <CompactCard key={c.id} c={c} index={i} offset={FEATURED.length} />
-          ))}
+        {/* Project stack: flagship -> live platforms -> products & services */}
+        <div className="relative mx-auto max-w-6xl">
+          {ROWS.map((R, ri) => {
+            const items = cases.filter((c) => PROJECT_META[c.id]?.layer === R.id);
+            return (
+              <div key={R.id}>
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="rounded-md border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-amber-200">
+                    P{String(ri + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/70">{R.label}</span>
+                  <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-white/35">{String(items.length).padStart(2, "0")}</span>
+                </div>
+                <div className={`grid grid-cols-1 gap-4 ${R.cols}`}>
+                  {items.map((c, i) => (
+                    <ProjectTile key={c.id} c={c} index={i} number={cases.indexOf(c) + 1} flagship={R.id === "flagship"} />
+                  ))}
+                </div>
+                {ri < ROWS.length - 1 && <RowBus />}
+              </div>
+            );
+          })}
         </div>
 
         {/* Bottom CTA strip */}
@@ -655,7 +649,7 @@ const OurWorkInAction = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-20 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-neutral-900 via-neutral-950 to-neutral-900 p-10 md:p-14"
+          className="relative mx-auto mt-20 max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-neutral-900 via-neutral-950 to-neutral-900 p-10 md:p-14"
         >
           <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
           <div className="relative grid gap-8 md:grid-cols-2 md:items-center">
