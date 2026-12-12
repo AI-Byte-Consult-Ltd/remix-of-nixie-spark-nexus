@@ -7,7 +7,6 @@ import NicsEcosystemPreview from "@/components/NicsEcosystemPreview";
 import About from "@/components/About";
 import OurEcosystem from "@/components/OurEcosystem";
 import OurWorkInAction from "@/components/OurWorkInAction";
-import NicsTraderPlans from "@/components/NicsTraderPlans";
 import Team from "@/components/Team";
 import Contact from "@/components/Contact";
 import Newsletter from "@/components/Newsletter";
@@ -63,7 +62,6 @@ const Index = () => {
         <About />
         <OurEcosystem />
         <OurWorkInAction />
-        <NicsTraderPlans />
         <Team />
         <Contact />
         <Newsletter />
