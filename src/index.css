@@ -295,3 +295,9 @@
   0% { top: -6rem; }
   100% { top: 100%; }
 }
+
+/* "Our Ecosystem" stack: pulse running down the bus between layers. */
+@keyframes eco-bus {
+  0% { top: -0.75rem; }
+  100% { top: 100%; }
+}
