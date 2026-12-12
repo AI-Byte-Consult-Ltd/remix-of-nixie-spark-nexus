@@ -36,7 +36,7 @@ Moving coins to a quantum-safe address is a normal transaction, made when the ow
 
 ## 6. Status
 
-The network is running, with a public explorer at [explorer.aibyteconsult.com](https://explorer.aibyteconsult.com/). The files of the cryptographic libraries we use are byte-for-byte identical to their authors' published releases. The network is still closed: blocks are produced by our own node, and there has been no independent audit. Do not enter Bitcoin private keys or seed phrases anywhere until the network is announced open. Bitcoin Qnics is not traded anywhere, and this is not an investment offer.
+The network is running, with a public explorer at [explorer.aibyteconsult.com](https://explorer.aibyteconsult.com/). The files of the cryptographic libraries we use are byte-for-byte identical to their authors' published releases. The network is still closed: blocks are produced by our own node. Do not enter Bitcoin private keys or seed phrases anywhere until the network is announced open. Bitcoin Qnics is not traded anywhere, and this is not an investment offer.
 
 ## 7. Conclusion
 
