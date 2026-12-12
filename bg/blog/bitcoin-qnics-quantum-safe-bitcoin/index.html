@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bitcoin Qnics: електронни пари с квантова защита, които се копаят с обикновени компютри | AI Byte Consult</title>
+<meta name="description" content="Bitcoin Qnics (BQN) запазва всеки биткойн баланс 1:1, добавя изходи с постквантови подписи NIST FIPS 204 (ML-DSA) и връща копаенето към обикновените процесори с RandomX. Затворен предварителен показ." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://aibyteconsult.com/bg/blog/bitcoin-qnics-quantum-safe-bitcoin/" />
+<link rel="alternate" hreflang="bg" href="https://aibyteconsult.com/bg/blog/bitcoin-qnics-quantum-safe-bitcoin/" />
+<link rel="alternate" hreflang="en" href="https://aibyteconsult.com/blog/bitcoin-qnics-quantum-safe-bitcoin/" />
+<link rel="alternate" hreflang="x-default" href="https://aibyteconsult.com/blog/bitcoin-qnics-quantum-safe-bitcoin/" />
+<meta property="og:site_name" content="AI Byte Consult" />
+<meta property="og:locale" content="bg_BG" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Bitcoin Qnics: електронни пари с квантова защита, които се копаят с обикновени компютри | AI Byte Consult" />
+<meta property="og:description" content="Bitcoin Qnics (BQN) запазва всеки биткойн баланс 1:1, добавя изходи с постквантови подписи NIST FIPS 204 (ML-DSA) и връща копаенето към обикновените процесори с RandomX. Затворен предварителен показ." />
+<meta property="og:url" content="https://aibyteconsult.com/bg/blog/bitcoin-qnics-quantum-safe-bitcoin/" />
+<meta property="og:image" content="https://aibyteconsult.com/blog/bitcoin-qnics/first-quantum-transfer-979646.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@EarthAuthor" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aibyteconsult.com/#organization","name":"AI Byte Consult Ltd","url":"https://aibyteconsult.com/","logo":"https://aibyteconsult.com/android-chrome-512x512.png"},{"@type":"Article","headline":"Bitcoin Qnics: електронни пари с квантова защита, които се копаят с обикновени компютри","description":"Bitcoin Qnics (BQN) запазва всеки биткойн баланс 1:1, добавя изходи с постквантови подписи NIST FIPS 204 (ML-DSA) и връща копаенето към обикновените процесори с RandomX. Затворен предварителен показ.","inLanguage":"bg","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://aibyteconsult.com/blog/bitcoin-qnics/first-quantum-transfer-979646.png","mainEntityOfPage":"https://aibyteconsult.com/bg/blog/bitcoin-qnics-quantum-safe-bitcoin/","author":{"@id":"https://aibyteconsult.com/#organization"},"publisher":{"@id":"https://aibyteconsult.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Начало","item":"https://aibyteconsult.com/bg/"},{"@type":"ListItem","position":2,"name":"Статии","item":"https://aibyteconsult.com/bg/blog/"},{"@type":"ListItem","position":3,"name":"Bitcoin Qnics: електронни пари с квантова защита, които се копаят с обикновени компютри","item":"https://aibyteconsult.com/bg/blog/bitcoin-qnics-quantum-safe-bitcoin/"}]}]}</script>
+<style>
+:root{--bg:#ffffff;--fg:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#2563eb;--soft:#f1f5f9}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--fg:#e2e8f0;--muted:#94a3b8;--line:#1e293b;--accent:#60a5fa;--soft:#111a2e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+header,footer{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:64px;color:var(--muted);font-size:14px}
+.bar{max-width:760px;margin:0 auto;padding:16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.bar .brand{font-weight:700;color:var(--fg);text-decoration:none;margin-right:auto}
+.bar a{text-decoration:none;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.2;margin:16px 0 8px}
+h2{font-size:24px;line-height:1.3;margin:40px 0 8px}
+h3{font-size:19px;margin:28px 0 4px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:24px}
+.lead{font-size:19px;color:var(--muted)}
+aside{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:6px;margin:20px 0}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.cta{margin:40px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.cta a.button{display:inline-block;margin-top:8px;padding:10px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.list article{padding:20px 0;border-bottom:1px solid var(--line)}
+.list h2{margin:0 0 4px;font-size:21px}
+.list p{margin:4px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><nav class="bar">
+<a class="brand" href="/bg/">AI Byte Consult</a>
+<a href="/bg/nics-video/">NICS Video</a>
+<a href="/bg/trading/">NICS Trading Ecosystem</a>
+<a href="/bg/nics-trading-software/">Софтуер за трейдинг</a>
+<a href="/bg/blog/">Статии</a>
+<a href="/bg/journal/">Дневник</a>
+</nav></header>
+<main>
+<div class="crumbs"><a href="/bg/">Начало</a> › <a href="/bg/blog/">Статии</a></div>
+<article>
+<h1>Bitcoin Qnics: електронни пари с квантова защита, които се копаят с обикновени компютри</h1>
+<div class="meta">Публикувано: <time datetime="2026-12-12">2026-12-12</time> · AI Byte Consult · Прочетете на: <a href="/blog/bitcoin-qnics-quantum-safe-bitcoin/" hreflang="en">English</a></div>
+<p class="lead">Bitcoin Qnics (BQN) запазва всеки биткойн баланс 1:1, добавя изходи с постквантови подписи NIST FIPS 204 (ML-DSA) и връща копаенето към обикновените процесори с RandomX. Затворен предварителен показ.</p>
+<p><em>AI Byte Consult Ltd · NICS AI Ecosystem · 12 декември 2026 · Предварителен показ</em></p>
+<p><strong>Резюме.</strong> Биткойн реши проблема с двойното харчене без доверен посредник, но две от неговите допускания отслабват. Подписите му могат да бъдат подправени от достатъчно мощен квантов компютър, а копаенето се премести от обикновените процесори към специализиран хардуер, притежаван от малцина. Предлагаме продължение на регистъра на биткойн, което запазва всички съществуващи баланси, добавя тип изход с постквантови подписи и връща доказателството за работа към процесорите с общо предназначение. Описаната мрежа вече работи в затворен предварителен режим.</p>
+<h2>1. Въведение</h2>
+<p>Статията за биткойн описва доказателството за работа като „essentially one-CPU-one-vote“ („по същество, един процесор — един глас“). Това беше вярно, докато всеки компютър можеше да се състезава, и престана да е вярно, когато за копаене станаха нужни специални машини. Освен това сигурността на всяка монета се крепи на подписи с елиптични криви, които алгоритъмът на Шор разбива на голям квантов компютър. Нито един от двата проблема не изисква нова валута: и двата се решават, като се запази регистърът, който хората вече притежават.</p>
+<h2>2. Регистър</h2>
+<p>Bitcoin Qnics се отделя от биткойн след блок 979 499. Всички неизхарчени изходи към този блок се запазват непроменени, затова всеки биткойн баланс съществува и тук 1:1, на същите адреси, и се харчи със същите ключове. Първият блок на Bitcoin Qnics е 979 500. Контролни точки при форка пазят тази история от пренаписване.</p>
+<h2>3. Подписи</h2>
+<p>Добавяме нов тип изход, witness версия 2, с адреси, започващи с bc1z. Изходът съдържа SHA-256 хеш на публичен ключ ML-DSA-44, а за харченето му е нужен подпис ML-DSA по стандарта на NIST FIPS 204, създаден да издържи и на квантови компютри. Старите типове изходи не се променят. Първият превод между два такива адреса е потвърден в блок 979 646.</p>
+<figure><a href="https://explorer.aibyteconsult.com/tx/cf83cfb948212ee1cde2bcea5b6348ca27bd8a3d738dba176fee79b1117f70b7" rel="noopener" target="_blank"><img src="/blog/bitcoin-qnics/first-quantum-transfer-979646.png" alt="Първият превод между два квантово защитени адреса, потвърден в блок 979 646" loading="lazy" /></a><figcaption>Първият превод между два квантово защитени адреса, потвърден в блок 979 646</figcaption></figure>
+<h2>4. Доказателство за работа</h2>
+<p>От блок 979 650 блоковете се копаят с RandomX — доказателство за работа, което изпълнява случайни програми и изисква около 2 GB памет, което подхожда на обикновен процесор. Специализираните чипове и видеокартите печелят малко пред обикновения компютър, така че всеки компютър отново е приблизително един глас.</p>
+<h2>5. Преминаване</h2>
+<p>Преместването на монети към квантово защитен адрес е обикновена транзакция, която собственикът прави, когато реши. Няма срок и нито един адрес никога не се замразява: решава собственикът на ключа, а не протоколът.</p>
+<h2>6. Състояние</h2>
+<p>Мрежата работи и има публичен експлорър: <a href="https://explorer.aibyteconsult.com/" rel="noopener" target="_blank">explorer.aibyteconsult.com</a>. Файловете на криптографските библиотеки, които използваме, съвпадат байт по байт с публикуваните версии на техните автори. Мрежата все още е затворена: блоковете се правят от наш собствен възел и все още няма независим одит. Не въвеждайте частни ключове или seed фрази от биткойн никъде, докато не бъде обявено отварянето на мрежата. Bitcoin Qnics не се търгува никъде и това не е инвестиционно предложение.</p>
+<h2>7. Заключение</h2>
+<p>Запазихме регистъра на биткойн и променихме две неща: как се подписват монетите и кой може да ги копае. Резултатът са електронни пари, които обикновен компютър може да защитава, с подписи, предвидени да надживеят появата на квантовите компютри.</p>
+<div class="cta">Всеки блок и превод, споменат тук, може да се провери в публичния BQN Explorer.<br /><a class="button" href="https://explorer.aibyteconsult.com/">Отворете BQN Explorer</a></div>
+</article>
+<p><a href="/bg/blog/">← Всички статии</a></p>
+</main>
+<footer><div class="bar">© 2026 AI Byte Consult Ltd · <a href="mailto:info@aibyteconsult.com">info@aibyteconsult.com</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div></footer>
+</body>
+</html>
