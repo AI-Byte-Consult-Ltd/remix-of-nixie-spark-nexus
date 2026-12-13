@@ -112,7 +112,24 @@ try {
   process.exit(0);
 }
 
-const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" });
+// Fixed English locale, and an empty localStorage before every page: the site
+// stores the last URL language ("language" key), so without this a page
+// without a language prefix (/about/, /estate/, ...) was rendered in the
+// language of the page prerendered just before it (Spanish /about/ with
+// lang="en" and an English canonical, seen in Search Console 13.12.2026).
+const context = await browser.newContext({
+  viewport: { width: 1280, height: 900 },
+  serviceWorkers: "block",
+  locale: "en-US",
+});
+await context.addInitScript(() => {
+  try {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  } catch {
+    // Storage blocked: nothing stored, nothing to clear.
+  }
+});
 // Block everything that is not the local build: live APIs, analytics, fonts, embeds.
 await context.route("**/*", (route) => {
   const url = route.request().url();
@@ -147,6 +164,14 @@ for (const route of routes) {
       copy.querySelectorAll("[data-volatile], script, style, noscript").forEach((node) => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     });
+    // The page must render in the language its file declares (<html lang>,
+    // canonical, hreflang); otherwise keep the static body and say so.
+    const fileLang = original.match(/<html[^>]*\slang="([^"]+)"/)?.[1] ?? "en";
+    const renderedLang = await page.evaluate(() => document.documentElement.lang || "en");
+    if (renderedLang !== fileLang) {
+      skipped.push(`${route} (rendered in "${renderedLang}", file is "${fileLang}")`);
+      continue;
+    }
     const rendered = cleanMarkup(await page.$eval("#root", (el) => el.innerHTML));
     const staticBody = original.match(/<div id="root">([\s\S]*?)<\/div>\s*(?:<script|<\/body>)/)?.[1] ?? "";
     if (!rendered.trim() || wordCount(rendered) < wordCount(staticBody) * MIN_WORDS_GAIN) {

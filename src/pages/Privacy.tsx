@@ -130,7 +130,7 @@ const Privacy = () => {
         "Depending on your location, you may have the right to access, correct, or request deletion of your personal data, to withdraw consent to marketing communications at any time, and to object to certain processing.",
         "You can unsubscribe from the newsletter with the link in any email, stop or leave the Telegram bot at any time, and revoke our Threads app's access to our connected account (not relevant to your own data, since we do not access visitor Meta accounts).",
       ],
-      link: { href: "/delete", label: "Full data deletion instructions" },
+      link: { href: "/delete/", label: "Full data deletion instructions" },
     },
     {
       id: "cookies",
