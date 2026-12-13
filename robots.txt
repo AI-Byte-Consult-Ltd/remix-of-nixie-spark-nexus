@@ -1,19 +1,25 @@
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /cabinet
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /cabinet
 
 User-agent: GPTBot
 Allow: /
+Disallow: /cabinet
 
 User-agent: Googlebot
 Allow: /
+Disallow: /cabinet
 
 User-agent: Bingbot
 Allow: /
+Disallow: /cabinet
 
 User-agent: *
 Allow: /
+Disallow: /cabinet
 
 Sitemap: https://aibyteconsult.com/sitemap.xml
