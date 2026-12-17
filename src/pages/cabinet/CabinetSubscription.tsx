@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { isHalloweenPromo } from "@/lib/halloween";
 import { halloweenText } from "@/components/halloween/halloweenText";
 import type { Language } from "@/contexts/LanguageContext";
+import { androidAppNotice, isAndroidApp } from "@/lib/androidApp";
 
 const CabinetSubscription = () => {
   const { session, language, t, updateSession } = useCabinetOutletContext();
@@ -147,6 +148,12 @@ const CabinetSubscription = () => {
         <h2 className="text-lg font-semibold text-foreground">{t("subscriptionPlansTitle")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("subscriptionPlansLead")}</p>
 
+        {isAndroidApp() ? (
+          <p className="mt-4 rounded-lg border border-border bg-muted/50 p-4 text-sm text-muted-foreground">
+            {androidAppNotice(language)}
+          </p>
+        ) : (
+        <>
         {showPromo && (
           <div className="mt-4 max-w-xs space-y-1">
             <label htmlFor="cabinet-promo" className="text-sm font-medium text-foreground">
@@ -368,6 +375,8 @@ const CabinetSubscription = () => {
             );
           })}
         </div>
+        </>
+        )}
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { androidAppNotice, isAndroidApp } from "@/lib/androidApp";
 import { localizedPlans, plansUi } from "@/i18n/traderPlans";
 import {
   formatPrice,
@@ -26,6 +27,14 @@ const NicsTraderPlans = () => {
   const plans = localizedPlans(language);
   const [period, setPeriod] = useState<Period>("30d");
   const [currency, setCurrency] = useState<Currency>("EUR");
+
+  if (isAndroidApp()) {
+    return (
+      <section id="nics-trader-plans" className="bg-[#050914] py-16 text-white">
+        <p className="mx-auto max-w-2xl px-6 text-center text-sm text-white/70">{androidAppNotice(language)}</p>
+      </section>
+    );
+  }
 
   return (
     <section id="nics-trader-plans" className="relative overflow-hidden bg-[#050914] py-28 text-white">

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aibyteconsult.trading",
+      "sha256_cert_fingerprints": [
+        "85:F7:44:E1:DE:30:B0:9F:13:16:4C:BC:B3:D5:B2:83:6F:10:51:A0:64:5E:7B:DD:9F:F1:7E:FD:B4:0D:8E:11"
+      ]
+    }
+  }
+]
