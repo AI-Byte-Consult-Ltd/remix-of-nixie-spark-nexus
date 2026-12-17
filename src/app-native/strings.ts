@@ -3,6 +3,8 @@
 const en = {
   welcome: "Autonomous AI trading analysis",
   signInLead: "Sign in with your e-mail. We send a 6-digit code, no password needed.",
+  markets: "Gold · Oil · Indices · Forex · Stocks · Crypto",
+  features: ["Fresh technical analysis with entry, stop and targets", "Price alerts and instant notifications", "Every closed trade in a public track record"],
   terms: "Terms",
   privacy: "Privacy",
   subscription: "Subscription",
@@ -45,6 +47,8 @@ export type NativeStrings = typeof en;
 const bg: NativeStrings = {
   welcome: "Автономен AI анализ за трейдинг",
   signInLead: "Влезте с имейл. Изпращаме 6-цифрен код, без парола.",
+  markets: "Злато · Петрол · Индекси · Форекс · Акции · Крипто",
+  features: ["Свеж технически анализ с вход, стоп и цели", "Ценови известия и мигновени уведомления", "Всяка затворена сделка в публична история"],
   terms: "Условия",
   privacy: "Поверителност",
   subscription: "Абонамент",
@@ -85,6 +89,8 @@ const bg: NativeStrings = {
 const es: NativeStrings = {
   welcome: "Análisis de trading autónomo con IA",
   signInLead: "Entra con tu e-mail. Te enviamos un código de 6 dígitos, sin contraseña.",
+  markets: "Oro · Petróleo · Índices · Forex · Acciones · Cripto",
+  features: ["Análisis técnico actual con entrada, stop y objetivos", "Alertas de precio y notificaciones al instante", "Cada operación cerrada en un historial público"],
   terms: "Términos",
   privacy: "Privacidad",
   subscription: "Suscripción",
@@ -125,6 +131,8 @@ const es: NativeStrings = {
 const pt: NativeStrings = {
   welcome: "Análise de trading autônoma com IA",
   signInLead: "Entre com seu e-mail. Enviamos um código de 6 dígitos, sem senha.",
+  markets: "Ouro · Petróleo · Índices · Forex · Ações · Cripto",
+  features: ["Análise técnica atual com entrada, stop e alvos", "Alertas de preço e notificações na hora", "Cada operação fechada num histórico público"],
   terms: "Termos",
   privacy: "Privacidade",
   subscription: "Assinatura",

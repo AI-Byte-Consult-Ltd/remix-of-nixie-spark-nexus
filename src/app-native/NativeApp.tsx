@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BellRing, Bot, CreditCard, Fingerprint, LayoutGrid, Lock, LogOut, Star, Trash2, UserRound } from "lucide-react";
+import { BellRing, CreditCard, LineChart, ShieldCheck, Fingerprint, LayoutGrid, Lock, LogOut, Star, Trash2, UserRound } from "lucide-react";
 import { InAppReview } from "@capacitor-community/in-app-review";
 import { Switch } from "@/components/ui/switch";
 import type { AppPayload } from "@/features/nics/types";
@@ -29,6 +29,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { nativeStrings, type NativeStrings } from "./strings";
 import AlertsScreen, { alertTitle, callAlerts, notifyFiredAlerts } from "./AlertsScreen";
 import { registerPush, unregisterPush } from "./push";
+import { BrandBackground, BrandLogo, BrandTitle, Splash } from "./Brand";
+import brandLogo from "./nics-logo.webp";
 
 const SITE = "https://aibyteconsult.com";
 const APP_LANGUAGES: CabinetLanguage[] = ["en", "bg", "es", "pt"];
@@ -40,38 +42,55 @@ export const openExternal = (url: string) => {
 const Login = ({ language, s }: { language: CabinetLanguage; s: NativeStrings }) => {
   const auth = useCabinetAuth();
   const t = useMemo(() => createCabinetTranslator(language), [language]);
+  const icons = [LineChart, BellRing, ShieldCheck];
   return (
-    <main
-      className="flex min-h-screen flex-col items-center justify-center bg-[#07090f] px-6 text-white"
-      style={{ paddingTop: "var(--safe-area-inset-top, env(safe-area-inset-top, 0px))" }}
-    >
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-300 to-orange-500 shadow-[0_20px_60px_rgba(245,158,11,0.25)]">
-            <Bot className="h-8 w-8 text-[#14100a]" />
+    <BrandBackground>
+      <main
+        className="flex min-h-screen flex-col justify-center px-6 pb-8"
+        style={{ paddingTop: "calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 24px)" }}
+      >
+        <div className="mx-auto w-full max-w-sm">
+          <div className="text-center">
+            <BrandLogo size={84} />
+            <div className="mt-5">
+              <BrandTitle />
+            </div>
+            <p className="mt-2 text-sm text-slate-300">{s.welcome}</p>
+            <p className="mt-1 text-xs tracking-wide text-slate-500">{s.markets}</p>
           </div>
-          <h1 className="mt-4 text-xl font-semibold">NICS Trading Ecosystem</h1>
-          <p className="mt-1 text-sm text-slate-400">{s.welcome}</p>
+          <ul className="mt-7 space-y-2.5">
+            {s.features.map((text, i) => {
+              const Icon = icons[i % icons.length];
+              return (
+                <li key={text} className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.035] px-4 py-3 backdrop-blur">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-400/15 text-amber-300">
+                    <Icon className="h-[18px] w-[18px]" />
+                  </span>
+                  <span className="text-[13px] leading-snug text-slate-200">{text}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <Card className="mt-6 border-white/10 bg-[#0b1020]/80 text-white shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur">
+            <CardContent className="space-y-3 p-5">
+              <p className="text-sm text-slate-300">{s.signInLead}</p>
+              <EmailLogin
+                t={t}
+                language={language}
+                onAccountSession={async (accountSession) => {
+                  await auth.loginEmail(accountSession, language);
+                }}
+              />
+              {auth.loginError && <p className="text-xs text-rose-300">{t("errorNetwork")}</p>}
+            </CardContent>
+          </Card>
+          <div className="mt-5 flex justify-center gap-4 text-xs text-slate-500">
+            <button onClick={() => openExternal(`${SITE}/terms`)}>{s.terms}</button>
+            <button onClick={() => openExternal(`${SITE}/privacy`)}>{s.privacy}</button>
+          </div>
         </div>
-        <Card className="border-white/10 bg-white/[0.04] text-white">
-          <CardContent className="space-y-3 p-5">
-            <p className="text-sm text-slate-300">{s.signInLead}</p>
-            <EmailLogin
-              t={t}
-              language={language}
-              onAccountSession={async (accountSession) => {
-                await auth.loginEmail(accountSession, language);
-              }}
-            />
-            {auth.loginError && <p className="text-xs text-rose-300">{t("errorNetwork")}</p>}
-          </CardContent>
-        </Card>
-        <div className="flex justify-center gap-4 text-xs text-slate-500">
-          <button onClick={() => openExternal(`${SITE}/terms`)}>{s.terms}</button>
-          <button onClick={() => openExternal(`${SITE}/privacy`)}>{s.privacy}</button>
-        </div>
-      </div>
-    </main>
+      </main>
+    </BrandBackground>
   );
 };
 
@@ -134,9 +153,11 @@ const LockScreen = ({ s, onUnlock }: { s: NativeStrings; onUnlock: () => void })
     void tryUnlock();
   }, [tryUnlock]);
   return (
-    <main className="grid min-h-screen place-items-center bg-[#07090f] px-6 text-white">
+    <BrandBackground>
+    <main className="grid min-h-screen place-items-center px-6">
       <div className="space-y-5 text-center">
-        <Lock className="mx-auto h-10 w-10 text-amber-300" />
+        <BrandLogo size={84} />
+        <Lock className="mx-auto h-6 w-6 text-amber-300" />
         <p className="text-sm text-slate-300">{s.unlockTitle}</p>
         <Button onClick={() => void tryUnlock()} className="bg-amber-400 text-black hover:bg-amber-300">
           <Fingerprint className="mr-2 h-4 w-4" />
@@ -144,6 +165,7 @@ const LockScreen = ({ s, onUnlock }: { s: NativeStrings; onUnlock: () => void })
         </Button>
       </div>
     </main>
+    </BrandBackground>
   );
 };
 
@@ -225,6 +247,12 @@ const NativeApp = () => {
   const auth = useCabinetAuth();
   const { isAuthenticated, refresh } = auth;
   const lock = useBiometricLock();
+  // Start screen: at least 1.4 s, so the brand is seen and the first data can load behind it.
+  const [splashDone, setSplashDone] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSplashDone(true), 1400);
+    return () => window.clearTimeout(timer);
+  }, []);
   const reviewChecked = useRef(false);
   const cached = useMemo(() => readCachedPayload(), []);
   const onPayload = useCallback((payload: AppPayload) => {
@@ -258,7 +286,7 @@ const NativeApp = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated]);
 
-  if (auth.isLoading) return <main className="min-h-screen bg-[#07090f]" />;
+  if (auth.isLoading || !splashDone) return <Splash tagline={s.welcome} markets={s.markets} />;
   if (!isAuthenticated || !auth.session) return <Login language={language} s={s} />;
   if (lock.locked) return <LockScreen s={s} onUnlock={lock.unlock} />;
 
@@ -296,6 +324,7 @@ const NativeApp = () => {
       nativeOfflineText={s.offline}
       onShareTrade={(row) => void shareTrade(row)}
       shareTradeLabel={s.share}
+      nativeLogo={brandLogo}
       nativeScreens={screens}
       nativeTabs={["dashboard", "signals", "alerts", "subscription", "more"]}
     />

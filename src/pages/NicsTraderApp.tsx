@@ -234,6 +234,8 @@ export interface NicsTraderAppProps {
   nativeOfflineText?: string;
   onShareTrade?: (row: AppPayload["history"][number]) => void;
   shareTradeLabel?: string;
+  /** Brand logo image for the Google Play app header and loading screen. */
+  nativeLogo?: string;
 }
 
 export interface NativeScreen {
@@ -257,6 +259,7 @@ const NicsTraderApp = ({
   nativeOfflineText,
   onShareTrade,
   shareTradeLabel = "Share",
+  nativeLogo,
 }: NicsTraderAppProps = {}) => {
   const [offline, setOffline] = useState(false);
   const embedded = Boolean(cabinetSession);
@@ -771,9 +774,13 @@ const NicsTraderApp = ({
     return (
       <main className={shellClass}>
         <div className="space-y-4 text-center">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-300 to-orange-500 shadow-[0_20px_60px_rgba(245,158,11,0.25)]">
-            <Bot className="h-8 w-8 text-[#14100a]" />
-          </div>
+          {nativeLogo ? (
+            <img src={nativeLogo} alt="" className="mx-auto h-16 w-16 rounded-3xl bg-white object-cover shadow-[0_0_50px_rgba(251,146,60,0.3)]" />
+          ) : (
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-300 to-orange-500 shadow-[0_20px_60px_rgba(245,158,11,0.25)]">
+              <Bot className="h-8 w-8 text-[#14100a]" />
+            </div>
+          )}
           <Loader2 className="mx-auto h-5 w-5 animate-spin text-amber-300" />
           <p className="max-w-xs text-sm text-slate-400">{t.loading}</p>
         </div>
@@ -942,9 +949,13 @@ const NicsTraderApp = ({
       >
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500">
-              <Bot className="h-5 w-5 text-[#171006]" />
-            </div>
+            {nativeLogo ? (
+              <img src={nativeLogo} alt="" className="h-10 w-10 rounded-2xl bg-white object-cover" />
+            ) : (
+              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500">
+                <Bot className="h-5 w-5 text-[#171006]" />
+              </div>
+            )}
             <div>
               <p className="text-sm font-semibold">NICS Trading Ecosystem</p>
               <p className="text-[11px] text-slate-500">{t.hello}</p>
