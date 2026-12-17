@@ -11,7 +11,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { androidAppNotice, isAndroidApp } from "@/lib/androidApp";
+import { androidAppNotice, androidPlayNotice, isAndroidApp } from "@/lib/androidApp";
+import { isPlayBillingApp } from "@/native/playBilling";
 import { localizedPlans, plansUi } from "@/i18n/traderPlans";
 import {
   formatPrice,
@@ -31,7 +32,16 @@ const NicsTraderPlans = () => {
   if (isAndroidApp()) {
     return (
       <section id="nics-trader-plans" className="bg-[#050914] py-16 text-white">
-        <p className="mx-auto max-w-2xl px-6 text-center text-sm text-white/70">{androidAppNotice(language)}</p>
+        <p className="mx-auto max-w-2xl px-6 text-center text-sm text-white/70">
+          {isPlayBillingApp() ? androidPlayNotice(language) : androidAppNotice(language)}
+        </p>
+        {isPlayBillingApp() && (
+          <div className="mt-6 text-center">
+            <Link to="/cabinet/subscription" className="inline-block rounded-lg bg-orange-500 px-6 py-3 text-sm font-semibold text-white">
+              Google Play
+            </Link>
+          </div>
+        )}
       </section>
     );
   }

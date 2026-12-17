@@ -1,10 +1,14 @@
-// The Google Play app (package com.aibyteconsult.trading) is a Trusted Web
-// Activity: it opens this site at /trading/?source=twa. Google Play rules do
+import { Capacitor } from "@capacitor/core";
+
+// The Google Play app (package com.aibyteconsult.trading) opens this site: version
+// 1.0.0 as a Trusted Web Activity at /trading/?source=twa, version 1.1.0+ as a
+// Capacitor app at /trading/?source=app with Google Play Billing (src/native/playBilling.ts).
+// Google Play rules do
 // not allow an Android app to sell digital subscriptions through any payment
 // other than Google Play Billing, or to send users to pay elsewhere. So inside
-// the app we hide the Revolut / Telegram purchase buttons until Play Billing
-// is connected. The flag is kept for the whole app session (sessionStorage),
-// because later pages no longer carry ?source=twa.
+// the app we always hide the Revolut / Telegram purchase buttons; the Capacitor
+// app shows Google Play purchases in the cabinet instead. The flag is kept for the
+// whole app session (sessionStorage), because later pages no longer carry ?source=.
 const KEY = "nics_android_app";
 const PACKAGE = "com.aibyteconsult.trading";
 
@@ -13,7 +17,10 @@ export const isAndroidApp = (): boolean => {
   try {
     const params = new URLSearchParams(window.location.search);
     const fromApp =
-      params.get("source") === "twa" || document.referrer.startsWith(`android-app://${PACKAGE}`);
+      Capacitor.isNativePlatform() ||
+      params.get("source") === "twa" ||
+      params.get("source") === "app" ||
+      document.referrer.startsWith(`android-app://${PACKAGE}`);
     if (fromApp) sessionStorage.setItem(KEY, "1");
     return fromApp || sessionStorage.getItem(KEY) === "1";
   } catch {
@@ -29,3 +36,13 @@ const NOTICE: Record<string, string> = {
 };
 
 export const androidAppNotice = (language: string): string => NOTICE[language] ?? NOTICE.en;
+
+// Capacitor app (1.1.0+): purchases are in Cabinet -> Subscription, through Google Play.
+const PLAY_NOTICE: Record<string, string> = {
+  ru: "В приложении подписка и доступ на 7, 30 или 90 дней покупаются через Google Play: Кабинет → Подписка.",
+  bg: "В приложението абонаментът и достъпът за 7, 30 или 90 дни се купуват през Google Play: Кабинет → Абонамент.",
+  es: "En la app, la suscripción y el acceso de 7, 30 o 90 días se compran con Google Play: Cuenta → Suscripción.",
+  en: "In the app, the subscription and 7, 30 or 90-day access are bought through Google Play: Cabinet → Subscription.",
+};
+
+export const androidPlayNotice = (language: string): string => PLAY_NOTICE[language] ?? PLAY_NOTICE.en;

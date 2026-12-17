@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, CreditCard, Loader2, ShieldCheck } from "lucide-react";
-import { androidAppNotice, isAndroidApp } from "@/lib/androidApp";
+import { androidAppNotice, androidPlayNotice, isAndroidApp } from "@/lib/androidApp";
+import { isPlayBillingApp } from "@/native/playBilling";
 import SEO from "@/components/SEO";
 import { trackSiteEvent } from "@/lib/siteAnalytics";
 
@@ -245,7 +246,9 @@ const Trial = () => {
   if (isAndroidApp()) {
     return (
       <main className="min-h-screen bg-background px-4 py-10">
-        <p className="mx-auto max-w-md rounded-2xl border border-border bg-card p-6 text-center text-foreground">{androidAppNotice(lang)}</p>
+        <p className="mx-auto max-w-md rounded-2xl border border-border bg-card p-6 text-center text-foreground">
+          {isPlayBillingApp() ? androidPlayNotice(lang) : androidAppNotice(lang)}
+        </p>
       </main>
     );
   }
