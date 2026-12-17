@@ -20,6 +20,7 @@ const config: CapacitorConfig = {
     CapacitorHttp: { enabled: true },
     SplashScreen: { launchShowDuration: 0, launchAutoHide: true, backgroundColor: "#07090f", showSpinner: false },
     SystemBars: { insetsHandling: "css", style: "DARK" },
+    PushNotifications: { presentationOptions: ["badge", "sound", "alert"] },
   },
 };
 

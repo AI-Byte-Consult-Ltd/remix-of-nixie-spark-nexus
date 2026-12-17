@@ -55,7 +55,7 @@ export const updateWidget = (payload: AppPayload) => {
   const week = payload.performance?.periods?.["7d"];
   const line1 = latest
     ? `${latest.direction} ${latest.label || latest.symbol} · entry ${latest.entryLow}–${latest.entryHigh}`
-    : `No active signal · ${payload.activeSignals.length} open`;
+    : "No open trade right now";
   const line2 = week
     ? `7 days: ${week.closedSignals} closed · ${signedR(week.totalR)} · win ${Number(week.winRatePercent || 0).toFixed(0)}%`
     : "";

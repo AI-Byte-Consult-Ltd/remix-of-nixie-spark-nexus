@@ -28,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { nativeStrings, type NativeStrings } from "./strings";
 import AlertsScreen, { alertTitle, callAlerts, notifyFiredAlerts } from "./AlertsScreen";
+import { registerPush, unregisterPush } from "./push";
 
 const SITE = "https://aibyteconsult.com";
 const APP_LANGUAGES: CabinetLanguage[] = ["en", "bg", "es", "pt"];
@@ -243,8 +244,14 @@ const NativeApp = () => {
   }, [auth.session, s.alertTexts]);
   const signOut = useCallback(() => {
     clearCachedPayload();
+    if (auth.session) void unregisterPush(auth.session);
     auth.logout();
   }, [auth]);
+
+  useEffect(() => {
+    if (isAuthenticated && auth.session) void registerPush(auth.session, language);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, auth.session]);
 
   useEffect(() => {
     if (isAuthenticated) void refresh(language);

@@ -32,3 +32,4 @@ dist-ssr
 *.sw?
 public/ort/
 dist-app
+native/android/app/google-services.json
