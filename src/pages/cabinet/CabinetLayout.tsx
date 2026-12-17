@@ -7,7 +7,7 @@ import { CabinetLanguageSwitch } from "@/features/cabinet/CabinetLanguageSwitch"
 import { CabinetSidebar } from "@/features/cabinet/CabinetSidebar";
 import { CABINET_LANGUAGES, createCabinetTranslator } from "@/features/cabinet/i18n";
 import { callCabinetApi, CabinetApiError } from "@/features/cabinet/api";
-import { isTelegramLinked, useCabinetAuth } from "@/features/cabinet/useCabinetAuth";
+import { hasCabinetUser, isTelegramLinked, useCabinetAuth } from "@/features/cabinet/useCabinetAuth";
 import { LinkTelegramNotice } from "@/features/cabinet/LinkTelegramNotice";
 import { useCabinetQuery } from "@/features/cabinet/useCabinetQuery";
 import type { CabinetLanguage, DashboardResponseData } from "@/features/cabinet/types";
@@ -57,7 +57,7 @@ const CabinetLayout = () => {
   useHtmlDarkClass(theme);
   const desktop = useMemo(() => isDesktopApp(), []);
   const license = useDesktopLicense(
-    desktop && isAuthenticated && isTelegramLinked(auth.user),
+    desktop && isAuthenticated && hasCabinetUser(auth.user),
     auth.session,
   );
 
@@ -116,8 +116,9 @@ const CabinetLayout = () => {
   };
 
   const telegramLinked = isTelegramLinked(auth.user);
-  // Everything but the sign-in methods page needs the Telegram bot user.
-  const showLinkNotice = !telegramLinked && location.pathname !== "/cabinet/account";
+  // Telegram is optional: only a session without any cabinet user (id 0,
+  // minted before 2026-12-17 and not yet refreshed) gets the notice.
+  const showLinkNotice = !hasCabinetUser(auth.user) && location.pathname !== "/cabinet/account";
 
   return (
     <>

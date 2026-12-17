@@ -33,8 +33,9 @@ const T: Record<Lang, Record<string, string>> = {
     buy: "Buy",
     loading: "Loading Google Play prices…",
     unavailable: "Google Play purchases are not available on this device right now. Try again later.",
+    // Only an old session from before 2026-12-17 can get this; Telegram is not needed.
     linkTelegram:
-      "To buy access, first link your Telegram in the cabinet (Account → Sign-in methods): signals are delivered to your Telegram account.",
+      "Your sign-in is out of date. Sign out and sign in again (e-mail or Google is enough), then buy.",
     done: "Payment confirmed. Access is open until {date}.",
     pending: "Google Play is still processing the payment. Access opens once it is paid.",
     error:
@@ -54,8 +55,9 @@ const T: Record<Lang, Record<string, string>> = {
     buy: "Купить",
     loading: "Загружаем цены Google Play…",
     unavailable: "Покупки Google Play сейчас недоступны на этом устройстве. Попробуйте позже.",
+    // Only an old session from before 2026-12-17 can get this; Telegram is not needed.
     linkTelegram:
-      "Чтобы купить доступ, сначала привяжите Telegram в кабинете (Аккаунт → Способы входа): сигналы приходят в ваш Telegram.",
+      "Вход устарел. Выйдите и войдите снова (достаточно e-mail или Google), затем купите.",
     done: "Оплата подтверждена. Доступ открыт до {date}.",
     pending: "Google Play ещё обрабатывает оплату. Доступ откроется, когда она пройдёт.",
     error:
@@ -75,8 +77,9 @@ const T: Record<Lang, Record<string, string>> = {
     buy: "Купи",
     loading: "Зареждаме цените от Google Play…",
     unavailable: "Покупките през Google Play не са достъпни на това устройство в момента. Опитайте по-късно.",
+    // Only an old session from before 2026-12-17 can get this; Telegram is not needed.
     linkTelegram:
-      "За да купите достъп, първо свържете Telegram в кабинета (Акаунт → Начини за вход): сигналите идват във вашия Telegram.",
+      "Входът е остарял. Излезте и влезте отново (достатъчни са имейл или Google), след това купете.",
     done: "Плащането е потвърдено. Достъпът е отворен до {date}.",
     pending: "Google Play още обработва плащането. Достъпът ще се отвори, когато мине.",
     error:
@@ -96,8 +99,9 @@ const T: Record<Lang, Record<string, string>> = {
     buy: "Comprar",
     loading: "Cargando precios de Google Play…",
     unavailable: "Las compras de Google Play no están disponibles ahora en este dispositivo. Inténtalo más tarde.",
+    // Only an old session from before 2026-12-17 can get this; Telegram is not needed.
     linkTelegram:
-      "Para comprar acceso, primero vincula tu Telegram en la cuenta (Cuenta → Métodos de acceso): las señales llegan a tu Telegram.",
+      "Tu sesión está desactualizada. Cierra sesión y vuelve a entrar (basta con e-mail o Google), luego compra.",
     done: "Pago confirmado. El acceso está abierto hasta el {date}.",
     pending: "Google Play aún está procesando el pago. El acceso se abrirá cuando se complete.",
     error:
