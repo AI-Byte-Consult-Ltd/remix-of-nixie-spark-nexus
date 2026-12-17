@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { PHASED_BASE_PATHS, isPhase1 } from "@/i18n/phasedSeo";
 import { isHiddenLang, visibleAlternates } from "@/i18n/hiddenLangs";
+import { isAndroidApp } from "@/lib/androidApp";
 import { subPageTranslations } from "./subPageTranslations";
 import { componentTranslations } from "./componentTranslations";
 
@@ -2357,14 +2358,17 @@ export const getLocalizedSeoMeta = (basePath: string, language: Language) => {
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     const fromPath = detectLanguageFromPath();
-    if (fromPath) return fromPath;
+    // The Google Play app has no hidden language at all (Alexander,
+    // 2026-12-17: "нет русского языка - он не нужен"), not even on /ru/ pages.
+    if (fromPath && !(isHiddenLang(fromPath) && isAndroidApp())) return fromPath;
     const saved = localStorage.getItem("language");
     // A hidden language (src/i18n/hiddenLangs.ts) is used only on its own
     // /<lang>/ pages, never carried over to the rest of the site.
     return saved && !isHiddenLang(saved) ? (saved as Language) : "en";
   });
 
-  const setLanguage = (lang: Language) => {
+  const setLanguage = (requested: Language) => {
+    const lang: Language = isHiddenLang(requested) && isAndroidApp() ? "en" : requested;
     setLanguageState(lang);
     localStorage.setItem("language", lang);
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";

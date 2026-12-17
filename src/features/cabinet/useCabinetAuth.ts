@@ -48,6 +48,11 @@ const writeStoredSession = (value: StoredSession | null, notify = true) => {
 export const isTelegramLinked = (user: CabinetUser | null) =>
   Boolean(user && user.telegramLinked !== false && user.id > 0);
 
+// Since 2026-12-17 an e-mail/Google account without Telegram has its own
+// cabinet user (id > 0), so the whole cabinet works without Telegram. Only an
+// old session minted before that (id 0) still needs the 'me' refresh.
+export const hasCabinetUser = (user: CabinetUser | null) => Boolean(user && user.id > 0);
+
 export interface UseCabinetAuthResult {
   session: string | null;
   user: CabinetUser | null;
