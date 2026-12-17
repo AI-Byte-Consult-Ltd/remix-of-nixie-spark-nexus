@@ -22,6 +22,8 @@ import { isHalloweenPromo } from "@/lib/halloween";
 import { halloweenText } from "@/components/halloween/halloweenText";
 import type { Language } from "@/contexts/LanguageContext";
 import { androidAppNotice, isAndroidApp } from "@/lib/androidApp";
+import { isPlayBillingApp } from "@/native/playBilling";
+import PlayStorePurchases from "./PlayStorePurchases";
 
 const CabinetSubscription = () => {
   const { session, language, t, updateSession } = useCabinetOutletContext();
@@ -135,11 +137,13 @@ const CabinetSubscription = () => {
                 {new Date(data.subscription.expiresAt).toLocaleDateString()}
               </p>
             )}
-            <Button asChild variant="outline">
-              <a href={TELEGRAM_BOT_URL} target="_blank" rel="noopener noreferrer">
-                {t("subscriptionRenew")}
-              </a>
-            </Button>
+            {!isAndroidApp() && (
+              <Button asChild variant="outline">
+                <a href={TELEGRAM_BOT_URL} target="_blank" rel="noopener noreferrer">
+                  {t("subscriptionRenew")}
+                </a>
+              </Button>
+            )}
           </CardContent>
         </Card>
       )}
@@ -148,7 +152,9 @@ const CabinetSubscription = () => {
         <h2 className="text-lg font-semibold text-foreground">{t("subscriptionPlansTitle")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("subscriptionPlansLead")}</p>
 
-        {isAndroidApp() ? (
+        {isPlayBillingApp() ? (
+          <PlayStorePurchases session={session} language={language} />
+        ) : isAndroidApp() ? (
           <p className="mt-4 rounded-lg border border-border bg-muted/50 p-4 text-sm text-muted-foreground">
             {androidAppNotice(language)}
           </p>
