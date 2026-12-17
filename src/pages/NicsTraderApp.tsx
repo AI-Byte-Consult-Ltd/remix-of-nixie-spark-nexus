@@ -1,4 +1,5 @@
-import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { LucideIcon } from "lucide-react";
 import {
   Activity,
   BarChart3,
@@ -23,6 +24,7 @@ import {
   RefreshCw,
   Settings2,
   ShieldCheck,
+  Share2,
   Signal,
   Sparkles,
   Server,
@@ -216,6 +218,29 @@ export interface NicsTraderAppProps {
   cabinetScreen?: string;
   onCabinetNavigate?: (screen: Screen) => void;
   onCabinetSessionInvalid?: () => void;
+  /*
+   * The Google Play app (src/app-native): same data path as the cabinet
+   * (cabinet session), but full-screen app chrome: header with the status-bar
+   * inset, a short bottom tab bar and the app's own extra screens
+   * (subscription, alerts, account...). The rest sits behind "More".
+   */
+  nativeApp?: boolean;
+  nativeScreens?: NativeScreen[];
+  nativeTabs?: string[];
+  // Every dashboard the app receives (offline cache, widget, notifications).
+  onNativePayload?: (payload: AppPayload) => void;
+  // Last saved dashboard, shown when the network call fails (offline).
+  nativeCachedPayload?: AppPayload | null;
+  nativeOfflineText?: string;
+  onShareTrade?: (row: AppPayload["history"][number]) => void;
+  shareTradeLabel?: string;
+}
+
+export interface NativeScreen {
+  key: string;
+  icon: LucideIcon;
+  label: string;
+  render: (go: (key: string) => void) => ReactNode;
 }
 
 const NicsTraderApp = ({
@@ -224,8 +249,20 @@ const NicsTraderApp = ({
   cabinetScreen,
   onCabinetNavigate,
   onCabinetSessionInvalid,
+  nativeApp = false,
+  nativeScreens = [],
+  nativeTabs = [],
+  onNativePayload,
+  nativeCachedPayload,
+  nativeOfflineText,
+  onShareTrade,
+  shareTradeLabel = "Share",
 }: NicsTraderAppProps = {}) => {
+  const [offline, setOffline] = useState(false);
   const embedded = Boolean(cabinetSession);
+  // Cabinet chrome (top tab strip inside the cabinet page) vs app chrome.
+  const cabinetChrome = embedded && !nativeApp;
+  const [nativeScreen, setNativeScreen] = useState<string | null>(null);
   const telegram = embedded ? undefined : window.Telegram?.WebApp;
   const telegramLanguage = embedded
     ? cabinetLanguage?.slice(0, 2)
@@ -349,9 +386,17 @@ const NicsTraderApp = ({
       );
       if (!result.data) throw new NicsApiError("REQUEST_FAILED");
       applyPayload(result.data);
+      setOffline(false);
+      onNativePayload?.(result.data);
     } catch (requestError) {
       const code = requestError instanceof NicsApiError ? requestError.code : "";
       if (embedded && code.startsWith("SESSION_")) onCabinetSessionInvalid?.();
+      if (nativeApp && nativeCachedPayload && !code.startsWith("SESSION_")) {
+        // App offline: the last saved dashboard, marked as such.
+        applyPayload(nativeCachedPayload);
+        setOffline(true);
+        return;
+      }
       setError(code === "TELEGRAM_REQUIRED" ? "telegram" : "network");
     } finally {
       setLoading(false);
@@ -682,6 +727,7 @@ const NicsTraderApp = ({
   };
 
   const openScreen = (next: Screen) => {
+    setNativeScreen(null);
     setScreen(next);
     onCabinetNavigate?.(next);
     telegram?.HapticFeedback?.impactOccurred("light");
@@ -717,7 +763,7 @@ const NicsTraderApp = ({
     openTelegramUrl("https://t.me/nics_ai_bot?start=payout");
   };
 
-  const shellClass = embedded
+  const shellClass = cabinetChrome
     ? "grid min-h-[60vh] place-items-center rounded-3xl bg-[#07090f] px-6 text-white"
     : "grid min-h-screen place-items-center bg-[#07090f] px-6 text-white";
 
@@ -765,7 +811,8 @@ const NicsTraderApp = ({
     { key: "requested", icon: Inbox, label: t.requested },
     { key: "calendar", icon: CalendarDays, label: t.calendar },
     { key: "risk", icon: Calculator, label: t.risk },
-    { key: "referral", icon: Users, label: t.referrals },
+    // Referral payouts and sharing go through the Telegram bot: not in the app.
+    ...(nativeApp ? [] : [{ key: "referral" as Screen, icon: Users, label: t.referrals }]),
     { key: "rewards", icon: Gift, label: t.rewards },
     { key: "performance", icon: BarChart3, label: t.performance },
     { key: "history", icon: History, label: t.history },
@@ -839,21 +886,60 @@ const NicsTraderApp = ({
     </button>
   ));
 
+  // App tab bar: the keys in nativeTabs, from the trader screens or the app's
+  // own screens. Everything else is on the "more" screen (an app screen).
+  const openNative = (key: string) => {
+    const own = nativeScreens.find((item) => item.key === key);
+    if (own) {
+      setNativeScreen(key);
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (isTraderScreen(key)) openScreen(key);
+    window.scrollTo(0, 0);
+  };
+  const allNativeItems = [
+    ...navItems.map((item) => ({ ...item, native: false })),
+    ...nativeScreens.map((item) => ({ key: item.key, icon: item.icon, label: item.label, native: true })),
+  ];
+  const isActive = (key: string) => (nativeScreen ? nativeScreen === key : screen === key);
+  const nativeTabButtons = nativeTabs
+    .map((key) => allNativeItems.find((item) => item.key === key))
+    .filter((item): item is (typeof allNativeItems)[number] => Boolean(item))
+    .map(({ key, icon: Icon, label }) => (
+      <button
+        key={key}
+        onClick={() => openNative(key)}
+        className={cn(
+          "flex min-w-[60px] flex-1 flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] transition",
+          isActive(key) ? "bg-amber-300/10 text-amber-300" : "text-slate-500",
+        )}
+      >
+        <Icon className="h-5 w-5" />
+        <span className="max-w-full truncate">{label}</span>
+      </button>
+    ));
+  const nativeMoreItems = allNativeItems.filter((item) => !nativeTabs.includes(item.key));
+  const activeNative = nativeScreens.find((item) => item.key === nativeScreen);
+
   return (
     <main
       className={cn(
         "bg-[#07090f] text-white",
         theme === "light" && "nics-light",
-        embedded ? "overflow-hidden rounded-3xl pb-4" : "min-h-screen pb-24",
+        cabinetChrome ? "overflow-hidden rounded-3xl pb-4" : "min-h-screen pb-24",
       )}
     >
-      {embedded && (
+      {cabinetChrome && (
         <nav className="border-b border-white/10 px-2 pt-2">
           <div className="flex gap-1 overflow-x-auto pb-2">{navButtons}</div>
         </nav>
       )}
-      {!embedded && (
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#07090f]/90 backdrop-blur-xl">
+      {!cabinetChrome && (
+      <header
+        className="sticky top-0 z-30 border-b border-white/10 bg-[#07090f]/90 backdrop-blur-xl"
+        style={nativeApp ? { paddingTop: "var(--safe-area-inset-top, env(safe-area-inset-top, 0px))" } : undefined}
+      >
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
             <div className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500">
@@ -870,7 +956,7 @@ const NicsTraderApp = ({
             <Badge className="bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/10">
               {data.access.label}
             </Badge>
-            <p className="mt-1 text-[10px] text-slate-600">{t.secure}</p>
+            {!nativeApp && <p className="mt-1 text-[10px] text-slate-600">{t.secure}</p>}
           </div>
           </div>
         </div>
@@ -878,6 +964,29 @@ const NicsTraderApp = ({
       )}
 
       <div className="mx-auto max-w-5xl space-y-5 px-4 py-5">
+        {offline && nativeOfflineText && (
+          <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] px-4 py-3 text-xs text-amber-100">
+            {nativeOfflineText}
+          </div>
+        )}
+        {activeNative?.key === "more" && (
+          <section className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+            {nativeMoreItems
+              .filter((item) => item.key !== "more")
+              .map(({ key, icon: Icon, label }) => (
+                <button
+                  key={key}
+                  onClick={() => openNative(key)}
+                  className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-2 py-4 text-xs text-slate-300 transition hover:border-amber-300/40"
+                >
+                  <Icon className="h-5 w-5 text-amber-300" />
+                  <span className="text-center leading-4">{label}</span>
+                </button>
+              ))}
+          </section>
+        )}
+        {activeNative && activeNative.key !== "more" && activeNative.render(openNative)}
+        {!activeNative && (<>
         {error === "network" && (
           <div className="flex items-center justify-between gap-4 rounded-2xl border border-rose-400/20 bg-rose-400/[0.07] px-4 py-3">
             <p className="text-xs leading-5 text-rose-100">{t.unavailable}</p>
@@ -1221,6 +1330,16 @@ const NicsTraderApp = ({
                     <p className="mt-3 flex items-center gap-2 text-[11px] text-slate-500">
                       <Clock3 className="h-3 w-3" />
                       {t.closedAt}: {formatDate(row.closedAt, language, true)}
+                      {onShareTrade && (
+                        <button
+                          type="button"
+                          onClick={() => onShareTrade(row)}
+                          className="ml-auto flex items-center gap-1 rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-amber-200"
+                        >
+                          <Share2 className="h-3 w-3" />
+                          {shareTradeLabel}
+                        </button>
+                      )}
                     </p>
                   </CardContent>
                 </Card>
@@ -1463,12 +1582,16 @@ const NicsTraderApp = ({
           </section>
         )}
 
+        </>)}
         <RiskDisclaimer t={t} />
       </div>
 
-      {!embedded && (
-        <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#090b11]/95 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-3xl gap-1 overflow-x-auto px-2">{navButtons}</div>
+      {!cabinetChrome && (
+        <nav
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#090b11]/95 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-xl"
+          style={nativeApp ? { paddingBottom: "max(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)), 8px)" } : undefined}
+        >
+          <div className="mx-auto flex max-w-3xl gap-1 overflow-x-auto px-2">{nativeApp ? nativeTabButtons : navButtons}</div>
         </nav>
       )}
     </main>

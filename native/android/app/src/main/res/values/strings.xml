@@ -4,4 +4,6 @@
     <string name="title_activity_main">NICS Trading</string>
     <string name="package_name">com.aibyteconsult.trading</string>
     <string name="custom_url_scheme">com.aibyteconsult.trading</string>
+    <string name="widget_empty">Open the app to load signals</string>
+    <string name="widget_description">Latest signal and 7-day result</string>
 </resources>

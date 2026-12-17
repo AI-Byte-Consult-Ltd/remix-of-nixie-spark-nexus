@@ -18,13 +18,19 @@
     "deploy": "gh-pages -d dist --dotfiles",
     "postdeploy": "node scripts/indexnow.mjs",
     "publish-all": "git add . && git commit -m 'update: site changes' && git push origin main && npm run build && npm run deploy",
-    "predev": "node scripts/copy-ort.mjs"
+    "predev": "node scripts/copy-ort.mjs",
+    "app:build": "vite build --config vite.app.config.ts && node scripts/prepare-native-app.mjs && cap sync android"
   },
   "dependencies": {
+    "@capacitor-community/in-app-review": "^8.0.0",
     "@capacitor/android": "^8.7.1",
     "@capacitor/app": "^8.1.2",
     "@capacitor/browser": "^8.0.5",
     "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3",
+    "@capgo/capacitor-native-biometric": "^8.9.3",
     "@capgo/native-purchases": "^8.11.2",
     "@google/model-viewer": "^4.3.1",
     "@hookform/resolvers": "^3.10.0",
