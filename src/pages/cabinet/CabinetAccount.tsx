@@ -10,6 +10,14 @@ import {
 import { isTelegramLinked } from "@/features/cabinet/useCabinetAuth";
 import { useCabinetOutletContext } from "./CabinetLayout";
 
+const DELETE_LABEL: Record<string, string> = {
+  ru: "Удалить аккаунт и данные",
+  bg: "Изтриване на акаунта и данните",
+  es: "Eliminar la cuenta y los datos",
+  de: "Konto und Daten löschen",
+  en: "Delete account and data",
+};
+
 // Sign-in methods of this account; adding one links it to the same user.
 const CabinetAccount = () => {
   const { t, language, auth } = useCabinetOutletContext();
@@ -107,6 +115,11 @@ const CabinetAccount = () => {
           {message.text}
         </p>
       )}
+
+      {/* Google Play requires an in-app path to delete the account. */}
+      <a href="/delete/" className="inline-block text-xs text-muted-foreground underline underline-offset-2 hover:text-rose-600">
+        {DELETE_LABEL[language] ?? DELETE_LABEL.en}
+      </a>
     </section>
   );
 };
