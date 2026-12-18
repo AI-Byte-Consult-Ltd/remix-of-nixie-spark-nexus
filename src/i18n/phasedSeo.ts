@@ -20,6 +20,7 @@ export const PHASED_BASE_PATHS = [
   "/nics-trading-software",
   "/nics-ecosystem",
   "/about",
+  "/app-publishing",
 ];
 
 const SITE_URL = "https://aibyteconsult.com";

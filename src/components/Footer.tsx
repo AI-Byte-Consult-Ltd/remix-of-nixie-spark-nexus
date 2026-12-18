@@ -22,6 +22,10 @@ const SOFTWARE_LABEL: Record<string, string> = {
   en: "AI Trading Software", ru: "Программа для трейдинга с ИИ", bg: "Софтуер за трейдинг с ИИ", de: "KI-Trading-Software", es: "Software de trading con IA",
 };
 
+const APPS_LABEL: Record<string, string> = {
+  en: "Your app on Google Play", ru: "Приложение в Google Play", bg: "Приложение в Google Play", de: "Ihre App bei Google Play", es: "Tu app en Google Play",
+};
+
 const ABOUT_LABEL: Record<string, string> = {
   en: "About us", ru: "О компании", bg: "За нас", de: "Über uns", es: "Sobre nosotros", pt: "Sobre nós",
   fr: "À propos", it: "Chi siamo", pl: "O nas", tr: "Hakkımızda", ar: "من نحن", zh: "关于我们",
@@ -74,6 +78,7 @@ const Footer = () => {
                 <li><Link to={phasedPath("/nics-trading-software", language)} className="text-muted-foreground hover:text-primary transition-colors">{SOFTWARE_LABEL[language] ?? SOFTWARE_LABEL.en}</Link></li>
                 <li><Link to={windowsAppPath(language)} className="text-muted-foreground hover:text-primary transition-colors">NICS Trading Ecosystem for Windows</Link></li>
                 <li><Link to="/nics-video" className="text-muted-foreground hover:text-primary transition-colors">NICS Video</Link></li>
+                <li><Link to={phasedPath("/app-publishing", language)} className="text-muted-foreground hover:text-primary transition-colors">{APPS_LABEL[language] ?? APPS_LABEL.en}</Link></li>
                 <li><a href={TRADING_LAB_URL} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">NICS Trading Lab (YouTube)</a></li>
                 <li><a href="https://pride.aibyteconsult.com/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">NICS Social</a></li>
                 <li><a href="https://aquaterra.aibyteconsult.com/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">AquaTerra World</a></li>
