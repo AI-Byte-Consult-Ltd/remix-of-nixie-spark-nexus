@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useMemo } from "react";
 import { motion, useInView, useMotionValue, useTransform, animate, AnimatePresence } from "framer-motion";
-import { ArrowRight, X, Bitcoin, TrendingUp, Globe2, Users, Box, Music, Building2, Clapperboard } from "lucide-react";
+import { ArrowRight, X, Bitcoin, TrendingUp, Globe2, Users, Box, Music, Building2, Clapperboard, Smartphone } from "lucide-react";
 import { homeCorp } from "@/i18n/homeCorp";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { workCases } from "@/i18n/workCases";
@@ -13,6 +13,9 @@ import aquaterraImg from "@/assets/project-nft-new.jpg";
 const bqnShot = "/blog/bitcoin-qnics/first-quantum-transfer-979646.png";
 import { VANTAGE_SITE_URL } from "@/features/nics/externalLinks";
 import { MS_STORE_APPS } from "@/i18n/windowsApp";
+import { APP_PACKAGE_PRICES, GOOGLE_PLAY_PROOF_URL } from "@/i18n/appPublishing";
+import { phasedPath } from "@/i18n/phasedSeo";
+import { withTrailingSlash } from "@/lib/canonicalPath";
 
 const storeUrl = (name: string) => MS_STORE_APPS.find((a) => a.name === name)!.url;
 
@@ -128,6 +131,38 @@ const multimediaImg = `data:image/svg+xml,${encodeURIComponent(`
     <rect x="780" y="880" width="34" height="140" rx="17"/>
     <rect x="860" y="910" width="34" height="80" rx="17"/>
   </g>
+</svg>
+`)}`;
+
+// Card art for the app publishing service: a phone with the store triangle over a soft grid.
+const appsArt = `data:image/svg+xml,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <radialGradient id="a1" cx="70%" cy="35%" r="55%"><stop offset="0%" stop-color="#22c55e" stop-opacity="0.40"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="a2" cx="20%" cy="75%" r="50%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+    <pattern id="ag" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity="0.06"/></pattern>
+  </defs>
+  <rect width="1600" height="1100" fill="#06080d"/>
+  <rect width="1600" height="1100" fill="url(#ag)"/>
+  <rect width="1600" height="1100" fill="url(#a1)"/>
+  <rect width="1600" height="1100" fill="url(#a2)"/>
+  <rect x="980" y="120" width="330" height="640" rx="48" fill="#0b0f17" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4"/>
+  <rect x="1005" y="170" width="280" height="520" rx="20" fill="#111827"/>
+  <g transform="translate(1085 330) scale(5)">
+    <path d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z" fill="#00d7fe"/>
+    <path d="m16.7 8.7-3.3 3.3-9.8-9.7c.3-.2.8-.2 1.2 0l11.9 6.4Z" fill="#00f076"/>
+    <path d="m16.7 15.3-11.9 6.4c-.4.2-.9.2-1.2 0l9.8-9.7 3.3 3.3Z" fill="#ff3a44"/>
+    <path d="m20.4 13.3-3.7 2-3.3-3.3 3.3-3.3 3.7 2c1 .6 1 2 0 2.6Z" fill="#ffd500"/>
+  </g>
+  <rect x="1060" y="520" width="170" height="16" rx="8" fill="#ffffff" fill-opacity="0.25"/>
+  <rect x="1090" y="552" width="110" height="12" rx="6" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="1060" y="600" width="170" height="44" rx="22" fill="#22c55e" fill-opacity="0.85"/>
+  <g transform="translate(560 300)" opacity="0.9">
+    <rect width="300" height="220" rx="18" fill="#0b0f17" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
+    <rect x="30" y="40" width="110" height="70" fill="#f25022"/><rect x="160" y="40" width="110" height="70" fill="#7fba00"/>
+    <rect x="30" y="120" width="110" height="70" fill="#00a4ef"/><rect x="160" y="120" width="110" height="70" fill="#ffb900"/>
+  </g>
+  <path d="M860 410 C 920 410, 930 420, 975 420" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="3" fill="none" stroke-dasharray="10 10"/>
 </svg>
 `)}`;
 
@@ -256,6 +291,21 @@ const CASES: Case[] = [
     image: multimediaImg,
   },
   {
+    id: "apppublishing",
+    industry: "Service · Google Play · Microsoft Store",
+    name: "Your App on Google Play",
+    problem: "Your customers live on their phones, but your business exists only as a website. Publishing in the stores means signing keys, store forms, policies, testing and review, and one mistake means rejection.",
+    solution: `We turn your website or web app into an Android app and publish it on Google Play under your own company account, with Microsoft Store for Windows on request. From €${APP_PACKAGE_PRICES.start}: 10 working days including 3 days of testing on real devices. Express launch in 5 working days.`,
+    result: "Your app in the store under your name, tested before review, with the keys and the project handed over to you. We publish our own apps the same way.",
+    metric: { value: 10, suffix: "", label: "Working days to launch, testing included", static: true },
+    tags: [`From €${APP_PACKAGE_PRICES.start}`, "Google Play", "Microsoft Store", "Android · Windows"],
+    cta: "See packages and prices",
+    href: "/app-publishing",
+    secondary: { label: "Our app on Google Play", href: GOOGLE_PLAY_PROOF_URL },
+    status: "service",
+    image: appsArt,
+  },
+  {
     id: "propertypartner",
     industry: "Real Estate · Developers & Agencies",
     name: "Property Partner",
@@ -291,6 +341,7 @@ const localizeCases = (lang: string): Case[] => {
     let out: Case = c;
     // The BQN article exists in en / ru / bg.
     if (c.id === "bitcoinqnics" && (lang === "ru" || lang === "bg")) out = { ...out, href: `/${lang}${c.href}` };
+    if (c.id === "apppublishing") out = { ...out, href: phasedPath("/app-publishing", lang) };
     if (!tx) return out;
     const w = tx.cases[c.id];
     return {
@@ -298,6 +349,8 @@ const localizeCases = (lang: string): Case[] => {
       caseWord: tx.caseWord,
       statusWord: tx.status?.[c.status],
       ...(w ? { industry: w.industry, solution: w.solution, cta: w.cta, metric: { ...c.metric, label: w.metric } } : {}),
+      ...(w?.name ? { name: w.name } : {}),
+      ...(w?.tags ? { tags: w.tags } : {}),
       ...(w?.secondary && out.secondary ? { secondary: { ...out.secondary, label: w.secondary } } : {}),
     };
   });
@@ -335,7 +388,7 @@ function handleCta(c: Case) {
     return;
   }
   if (c.href.startsWith("http")) window.open(c.href, "_blank", "noopener,noreferrer");
-  else window.location.href = c.href;
+  else window.location.href = withTrailingSlash(c.href);
 }
 
 /** Icon and stack row of each project (same scheme as «Our Ecosystem», Alexander 2026-12-12). */
@@ -346,6 +399,7 @@ const PROJECT_META: Record<string, { icon: typeof Bitcoin; layer: "flagship" | "
   pride: { icon: Users, layer: "platforms" },
   alessandrostudio: { icon: Box, layer: "platforms" },
   multimedia: { icon: Music, layer: "platforms" },
+  apppublishing: { icon: Smartphone, layer: "services" },
   propertypartner: { icon: Building2, layer: "services" },
   nicsvideo: { icon: Clapperboard, layer: "services" },
 };
@@ -567,7 +621,7 @@ const OurWorkInAction = () => {
   const ROWS: { id: "flagship" | "platforms" | "services"; label: string; cols: string }[] = [
     { id: "flagship", label: rowNames.flagship, cols: "md:grid-cols-2" },
     { id: "platforms", label: rowNames.platforms, cols: "sm:grid-cols-2 lg:grid-cols-4" },
-    { id: "services", label: rowNames.services, cols: "md:grid-cols-2" },
+    { id: "services", label: rowNames.services, cols: "md:grid-cols-3" },
   ];
   return (
     <section id="projects" className="relative overflow-hidden bg-[#07070b] py-24 md:py-32 text-white">

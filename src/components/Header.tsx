@@ -14,7 +14,7 @@ import { withTrailingSlash } from "@/lib/canonicalPath";
 import logoImg from "@/assets/logo.jpeg";
 import { isHalloween } from "@/lib/halloween";
 import { isNewYear } from "@/lib/newYear";
-import { JOURNAL_LABEL, journalPath } from "@/i18n/phasedSeo";
+import { JOURNAL_LABEL, journalPath, phasedPath, PHASED_BASE_PATHS } from "@/i18n/phasedSeo";
 import { isHiddenLang } from "@/i18n/hiddenLangs";
 
 const allLanguages: {code: Language;flag: string;name: string;}[] = [
@@ -38,6 +38,7 @@ const languages = allLanguages.filter((l) => !isHiddenLang(l.code));
 const nicsServices = [
 { href: "/trading", label: "NICS Trading Ecosystem", external: false },
 { href: "/nics-video", label: "NICS Video", external: false },
+{ href: "/app-publishing", label: "Apps for Google Play", external: false },
 { href: "https://estate.aibyteconsult.com", label: "NICS Real Estate", external: true },
 { href: "/nics-ecosystem", label: "NICS AI Ecosystem", external: false },
 { href: "/nics-multimedia", label: "NICS Multimedia", external: false }];
@@ -146,7 +147,7 @@ const Header = () => {
                         {service.label}
                       </a> :
 
-                  <Link to={service.href} className="w-full">
+                  <Link to={PHASED_BASE_PATHS.includes(service.href) ? phasedPath(service.href, language) : service.href} className="w-full">
                         {service.label}
                       </Link>
                   }
@@ -260,7 +261,7 @@ const Header = () => {
 
             <Link
               key={service.href}
-              to={service.href}
+              to={PHASED_BASE_PATHS.includes(service.href) ? phasedPath(service.href, language) : service.href}
               onClick={() => setIsMenuOpen(false)}
               className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-xl transition-colors">
               

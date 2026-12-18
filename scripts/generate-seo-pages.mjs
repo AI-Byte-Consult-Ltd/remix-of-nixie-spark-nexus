@@ -8,6 +8,7 @@ import { isHiddenLang, isHiddenLangPath, visibleAlternates } from "../src/i18n/h
 import { tradingSoftwareTexts } from "../src/i18n/tradingSoftware.ts";
 import { ecosystemTexts } from "../src/i18n/ecosystem.ts";
 import { aboutTexts } from "../src/i18n/aboutPage.ts";
+import { appPublishingTexts, APP_PACKAGE_PRICES } from "../src/i18n/appPublishing.ts";
 
 const distDir = path.resolve("dist");
 const basePath = path.join(distDir, "index.html");
@@ -372,8 +373,33 @@ const aboutPages = phasedPages("/about", (lang, url) => {
   };
 });
 
+// Service: apps for clients on Google Play / Microsoft Store (2026-12-18).
+const appPublishingPages = phasedPages("/app-publishing", (lang, url) => {
+  const tx = appPublishingTexts[lang];
+  return {
+    title: tx.seoTitle,
+    description: tx.seoDescription,
+    ogImage: `${siteUrl}/android-chrome-512x512.png`,
+    schema: withSiteNodes([
+      {
+        "@type": "Service",
+        name: tx.seoTitle.split(" | ")[0],
+        serviceType: "Mobile app publishing on Google Play and Microsoft Store",
+        url,
+        inLanguage: lang,
+        description: tx.seoDescription,
+        provider: { "@id": `${siteUrl}/#organization` },
+        areaServed: "Worldwide",
+        offers: tx.packages.map((p) => ({ "@type": "Offer", name: p.name, price: String(APP_PACKAGE_PRICES[p.id]), priceCurrency: "EUR" })),
+      },
+      faqNode(tx.faq),
+    ]),
+  };
+});
+
 const pages = [
   ...localizedPages,
+  ...appPublishingPages,
   ...windowsPages,
   ...softwarePages,
   ...ecosystemPages,
@@ -486,6 +512,7 @@ const NAV = [
   { base: "/nics-trading-software", label: "AI trading software", langs: [...PHASE1_LANGS] },
   { base: "/nics-ecosystem", label: "NICS AI Ecosystem", langs: [...PHASE1_LANGS] },
   { base: "/about", label: "About", langs: [...PHASE1_LANGS] },
+  { base: "/app-publishing", label: "Apps on Google Play", langs: [...PHASE1_LANGS] },
   { base: "/blog", label: "Articles", langs: ["en", "ru", "bg"] },
   { base: "/journal", label: "Dev Journal", langs: ["en", "ru", "bg"] },
 ];
@@ -665,6 +692,7 @@ const sitemapMeta = {
   "/nics-studio": { priority: "0.6", changefreq: "monthly" },
   "/nics-windows-app": { priority: "0.9", changefreq: "weekly" },
   "/nics-trading-software": { priority: "0.9", changefreq: "weekly" },
+  "/app-publishing": { priority: "0.85", changefreq: "monthly" },
   "/subtitles": { priority: "0.7", changefreq: "monthly" },
   "/ru/subtitles": { priority: "0.7", changefreq: "monthly" },
   "/bg/subtitles": { priority: "0.6", changefreq: "monthly" },
@@ -683,6 +711,7 @@ for (const lang of ALL_LANGUAGES) {
     sitemapMeta[localePath(lang, "/nics-trading-software")] = { priority: "0.85", changefreq: "weekly" };
     sitemapMeta[localePath(lang, "/nics-ecosystem")] = { priority: "0.8", changefreq: "monthly" };
     sitemapMeta[localePath(lang, "/about")] = { priority: "0.75", changefreq: "monthly" };
+    sitemapMeta[localePath(lang, "/app-publishing")] = { priority: "0.8", changefreq: "monthly" };
   }
 }
 const today = new Date().toISOString().slice(0, 10);
