@@ -185,7 +185,7 @@ const AppPublishing = () => {
               <h2 className="text-3xl font-semibold md:text-4xl">{tx.packagesTitle}</h2>
               <p className="mt-3 text-muted-foreground">{tx.packagesSubtitle}</p>
             </div>
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {tx.packages.map((p) => (
                 <div
                   key={p.id}
