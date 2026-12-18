@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "631b4c3ebb14fe6d",
+    "hash": "3fecab164169f61f",
     "date": "2026-12-18"
   },
   "/about/": {
@@ -8,11 +8,11 @@
     "date": "2026-12-18"
   },
   "/app-publishing/": {
-    "hash": "18fa7513a1ed7450",
+    "hash": "0647750ffc2fffbf",
     "date": "2026-12-18"
   },
   "/ar/": {
-    "hash": "e578ba7d8fe86fad",
+    "hash": "5ea84081fb9d18fc",
     "date": "2026-12-18"
   },
   "/ar/nics-studio/": {
@@ -28,7 +28,7 @@
     "date": "2026-12-18"
   },
   "/bg/": {
-    "hash": "2bde402bd3d2a066",
+    "hash": "a7afbda5805e9617",
     "date": "2026-12-18"
   },
   "/bg/about/": {
@@ -36,7 +36,7 @@
     "date": "2026-12-18"
   },
   "/bg/app-publishing/": {
-    "hash": "18185d5353d00afb",
+    "hash": "0d5c9bbca5b4a72d",
     "date": "2026-12-18"
   },
   "/bg/journal/": {
@@ -76,7 +76,7 @@
     "date": "2026-12-18"
   },
   "/de/": {
-    "hash": "173f1081969194ea",
+    "hash": "2780519d5a534770",
     "date": "2026-12-18"
   },
   "/de/about/": {
@@ -84,7 +84,7 @@
     "date": "2026-12-18"
   },
   "/de/app-publishing/": {
-    "hash": "b00c552e022f309a",
+    "hash": "223efcd9f9a4753a",
     "date": "2026-12-18"
   },
   "/de/nics-ecosystem/": {
@@ -116,7 +116,7 @@
     "date": "2026-12-18"
   },
   "/es/": {
-    "hash": "4f5c332b0d594905",
+    "hash": "40ece2eb2536192f",
     "date": "2026-12-18"
   },
   "/es/about/": {
@@ -124,7 +124,7 @@
     "date": "2026-12-18"
   },
   "/es/app-publishing/": {
-    "hash": "44bae86f335a2e94",
+    "hash": "8442288669fa320c",
     "date": "2026-12-18"
   },
   "/es/nics-ecosystem/": {
@@ -156,7 +156,7 @@
     "date": "2026-12-18"
   },
   "/fr/": {
-    "hash": "72a8d960bd4bf814",
+    "hash": "2b90d287ef592a56",
     "date": "2026-12-18"
   },
   "/fr/nics-studio/": {
@@ -172,7 +172,7 @@
     "date": "2026-12-18"
   },
   "/it/": {
-    "hash": "a593151315daa54d",
+    "hash": "f6be2d57edfa5a6f",
     "date": "2026-12-18"
   },
   "/it/nics-studio/": {
@@ -224,7 +224,7 @@
     "date": "2026-12-18"
   },
   "/pl/": {
-    "hash": "0c56bd98e9b8cb87",
+    "hash": "11687284d2af4b6c",
     "date": "2026-12-18"
   },
   "/pl/nics-studio/": {
@@ -244,7 +244,7 @@
     "date": "2026-12-18"
   },
   "/pt/": {
-    "hash": "c88f98b8654ef94d",
+    "hash": "0dbbf37dc80c8055",
     "date": "2026-12-18"
   },
   "/pt/nics-studio/": {
@@ -268,7 +268,7 @@
     "date": "2026-12-18"
   },
   "/tr/": {
-    "hash": "36b0950b63ab338b",
+    "hash": "96c9e35a2593345d",
     "date": "2026-12-18"
   },
   "/tr/nics-studio/": {
@@ -288,7 +288,7 @@
     "date": "2026-12-18"
   },
   "/zh/": {
-    "hash": "1e4b6d7f865943e1",
+    "hash": "a00f50992bb1b67c",
     "date": "2026-12-18"
   },
   "/zh/nics-studio/": {

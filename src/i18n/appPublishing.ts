@@ -24,7 +24,8 @@ export const APP_PUBLISHING_BASE = "/app-publishing";
 export const GOOGLE_PLAY_PROOF_URL = "https://play.google.com/store/apps/details?id=com.aibyteconsult.trading";
 
 /** Package prices in EUR; the same numbers go into the home page card and schema. */
-export const APP_PACKAGE_PRICES = { start: 490, stores: 890, native: 2400 } as const;
+/** quick = «website → app» fast package, his card 2026-12-18 16:06Z: 3 working days, 100 % upfront. */
+export const APP_PACKAGE_PRICES = { quick: 249, start: 490, stores: 890, native: 2400 } as const;
 /** Weekly maintenance in EUR per week, billed weekly, mandatory while the app is published from our account. */
 export const APP_SUPPORT_PRICE = 19;
 
@@ -77,7 +78,7 @@ export interface AppPublishingTexts {
 
 const en: AppPublishingTexts = {
   seoTitle: "Publish Your App on Google Play & Microsoft Store | AI Byte Consult",
-  seoDescription: "We turn your website or web app into an Android app and publish it on Google Play (and Microsoft Store) from our verified developer account. From €490, 10 working days including 3 days of testing, then weekly maintenance from €19. Express option available.",
+  seoDescription: "We turn your website or web app into an Android app and publish it on Google Play (and Microsoft Store) from our verified developer account. From €249 in 3 working days; full packages from €490 with 3 days of testing, then weekly maintenance from €19. Express option available.",
   badge: "Service · Google Play · Microsoft Store",
   title: "Your app on Google Play, built, published and looked after",
   subtitle: "We turn your website, online shop or web service into a real Android app, prepare the store listing and publish it from our verified AI Byte Consult developer account, with Microsoft Store for Windows on request. No developer fee, no verification and no 14-day closed test on your side. After launch the app stays under weekly maintenance.",
@@ -94,6 +95,20 @@ const en: AppPublishingTexts = {
   packagesSubtitle: "Fixed price and fixed timeline after a short brief. Testing is included in every package.",
   popularLabel: "Most chosen",
   packages: [
+    {
+      id: "quick",
+      name: "Website → App",
+      term: "3 working days",
+      desc: "Your working website as an Android app on Google Play, with your logo and name. The fastest way into the store.",
+      items: [
+        "Android app made from your working website, with your logo, name and colours",
+        "Store listing: icon, screenshots and a short description in one language",
+        "1 working day of testing on real Android phones",
+        "Published from our verified developer account, submission and review support",
+        "Weekly maintenance from launch day",
+        "100% payment upfront, work starts the same day",
+      ],
+    },
     {
       id: "start",
       name: "Google Play Start",
@@ -171,7 +186,7 @@ const en: AppPublishingTexts = {
 
 const ru: AppPublishingTexts = {
   seoTitle: "Публикация приложения в Google Play и Microsoft Store | AI Byte Consult",
-  seoDescription: "Превращаем ваш сайт или веб-сервис в Android-приложение и публикуем в Google Play (и Microsoft Store) с нашего проверенного аккаунта разработчика. От 490 €, 10 рабочих дней с тестированием 3 дня, затем еженедельное обслуживание от 19 €. Есть экспресс-вариант.",
+  seoDescription: "Превращаем ваш сайт или веб-сервис в Android-приложение и публикуем в Google Play (и Microsoft Store) с нашего проверенного аккаунта разработчика. От 249 € за 3 рабочих дня; полные пакеты от 490 € с тестированием 3 дня, затем еженедельное обслуживание от 19 €. Есть экспресс-вариант.",
   badge: "Услуга · Google Play · Microsoft Store",
   title: "Ваше приложение в Google Play: делаем, публикуем и обслуживаем",
   subtitle: "Превращаем ваш сайт, интернет-магазин или веб-сервис в настоящее Android-приложение, готовим страницу в магазине и публикуем с нашего проверенного аккаунта разработчика AI Byte Consult, Microsoft Store для Windows по запросу. С вашей стороны не нужны ни взнос, ни проверка компании, ни 14-дневный закрытый тест. После запуска приложение остаётся на еженедельном обслуживании.",
@@ -188,6 +203,20 @@ const ru: AppPublishingTexts = {
   packagesSubtitle: "Фиксированная цена и сроки после короткого брифа. Тестирование входит в каждый пакет.",
   popularLabel: "Выбирают чаще",
   packages: [
+    {
+      id: "quick",
+      name: "Сайт → приложение",
+      term: "3 рабочих дня",
+      desc: "Ваш работающий сайт как Android-приложение в Google Play, с вашим логотипом и названием. Самый быстрый путь в магазин.",
+      items: [
+        "Android-приложение из вашего работающего сайта, с вашим логотипом, названием и цветами",
+        "Страница в магазине: иконка, скриншоты и короткое описание на одном языке",
+        "1 рабочий день тестирования на реальных Android-телефонах",
+        "Публикация с нашего проверенного аккаунта, отправка и сопровождение проверки",
+        "Еженедельное обслуживание с дня запуска",
+        "Оплата 100 % вперёд, работу начинаем в тот же день",
+      ],
+    },
     {
       id: "start",
       name: "Google Play Старт",
@@ -265,7 +294,7 @@ const ru: AppPublishingTexts = {
 
 const bg: AppPublishingTexts = {
   seoTitle: "Публикуване на приложение в Google Play и Microsoft Store | AI Byte Consult",
-  seoDescription: "Превръщаме вашия сайт или уеб услуга в Android приложение и го публикуваме в Google Play (и Microsoft Store) от нашия проверен акаунт за разработчици. От 490 €, 10 работни дни с 3 дни тестване, след това седмична поддръжка от 19 €. Има експресен вариант.",
+  seoDescription: "Превръщаме вашия сайт или уеб услуга в Android приложение и го публикуваме в Google Play (и Microsoft Store) от нашия проверен акаунт за разработчици. От 249 € за 3 работни дни; пълни пакети от 490 € с 3 дни тестване, след това седмична поддръжка от 19 €. Има експресен вариант.",
   badge: "Услуга · Google Play · Microsoft Store",
   title: "Вашето приложение в Google Play: създаваме, публикуваме и поддържаме",
   subtitle: "Превръщаме вашия сайт, онлайн магазин или уеб услуга в истинско Android приложение, подготвяме страницата в магазина и го публикуваме от нашия проверен акаунт за разработчици AI Byte Consult, Microsoft Store за Windows при заявка. От ваша страна не са нужни такса, проверка на фирмата или 14-дневен затворен тест. След стартирането приложението остава на седмична поддръжка.",
@@ -282,6 +311,20 @@ const bg: AppPublishingTexts = {
   packagesSubtitle: "Фиксирана цена и срок след кратък бриф. Тестването е включено във всеки пакет.",
   popularLabel: "Най-избиран",
   packages: [
+    {
+      id: "quick",
+      name: "Сайт → приложение",
+      term: "3 работни дни",
+      desc: "Вашият работещ сайт като Android приложение в Google Play, с вашето лого и име. Най-бързият път до магазина.",
+      items: [
+        "Android приложение от вашия работещ сайт, с вашето лого, име и цветове",
+        "Страница в магазина: икона, екранни снимки и кратко описание на един език",
+        "1 работен ден тестване на реални Android телефони",
+        "Публикуване от нашия проверен акаунт, изпращане и съдействие при прегледа",
+        "Седмична поддръжка от деня на стартиране",
+        "100 % плащане предварително, започваме още същия ден",
+      ],
+    },
     {
       id: "start",
       name: "Google Play Старт",
@@ -359,7 +402,7 @@ const bg: AppPublishingTexts = {
 
 const de: AppPublishingTexts = {
   seoTitle: "App im Google Play Store & Microsoft Store veröffentlichen | AI Byte Consult",
-  seoDescription: "Wir machen aus Ihrer Website oder Web-App eine Android-App und veröffentlichen sie bei Google Play (und im Microsoft Store) über unser verifiziertes Entwicklerkonto. Ab 490 €, 10 Arbeitstage inklusive 3 Testtagen, danach wöchentliche Betreuung ab 19 €. Express möglich.",
+  seoDescription: "Wir machen aus Ihrer Website oder Web-App eine Android-App und veröffentlichen sie bei Google Play (und im Microsoft Store) über unser verifiziertes Entwicklerkonto. Ab 249 € in 3 Arbeitstagen; volle Pakete ab 490 € mit 3 Testtagen, danach wöchentliche Betreuung ab 19 €. Express möglich.",
   badge: "Service · Google Play · Microsoft Store",
   title: "Ihre App bei Google Play: gebaut, veröffentlicht und betreut",
   subtitle: "Wir machen aus Ihrer Website, Ihrem Onlineshop oder Webdienst eine echte Android-App, erstellen den Store-Eintrag und veröffentlichen sie über unser verifiziertes Entwicklerkonto von AI Byte Consult, Microsoft Store für Windows auf Wunsch. Für Sie keine Gebühr, keine Verifizierung und kein 14-tägiger geschlossener Test. Nach dem Start bleibt die App in wöchentlicher Betreuung.",
@@ -376,6 +419,20 @@ const de: AppPublishingTexts = {
   packagesSubtitle: "Festpreis und fester Termin nach einem kurzen Briefing. Tests sind in jedem Paket enthalten.",
   popularLabel: "Am häufigsten gewählt",
   packages: [
+    {
+      id: "quick",
+      name: "Website → App",
+      term: "3 Arbeitstage",
+      desc: "Ihre funktionierende Website als Android-App bei Google Play, mit Ihrem Logo und Namen. Der schnellste Weg in den Store.",
+      items: [
+        "Android-App aus Ihrer funktionierenden Website, mit Ihrem Logo, Namen und Farben",
+        "Store-Eintrag: Icon, Screenshots und kurze Beschreibung in einer Sprache",
+        "1 Arbeitstag Tests auf echten Android-Smartphones",
+        "Veröffentlichung über unser verifiziertes Konto, Einreichung und Begleitung der Prüfung",
+        "Wöchentliche Betreuung ab dem Starttag",
+        "100 % Vorauszahlung, Start am selben Tag",
+      ],
+    },
     {
       id: "start",
       name: "Google Play Start",
@@ -453,7 +510,7 @@ const de: AppPublishingTexts = {
 
 const es: AppPublishingTexts = {
   seoTitle: "Publica tu app en Google Play y Microsoft Store | AI Byte Consult",
-  seoDescription: "Convertimos tu web o aplicación web en una app Android y la publicamos en Google Play (y Microsoft Store) desde nuestra cuenta de desarrollador verificada. Desde 490 €, 10 días laborables con 3 días de pruebas, y después mantenimiento semanal desde 19 €. Opción exprés disponible.",
+  seoDescription: "Convertimos tu web o aplicación web en una app Android y la publicamos en Google Play (y Microsoft Store) desde nuestra cuenta de desarrollador verificada. Desde 249 € en 3 días laborables; paquetes completos desde 490 € con 3 días de pruebas, y después mantenimiento semanal desde 19 €. Opción exprés disponible.",
   badge: "Servicio · Google Play · Microsoft Store",
   title: "Tu app en Google Play: la creamos, la publicamos y la cuidamos",
   subtitle: "Convertimos tu web, tienda online o servicio web en una app Android real, preparamos la ficha de la tienda y la publicamos desde nuestra cuenta de desarrollador verificada de AI Byte Consult, con Microsoft Store para Windows bajo petición. Sin cuota, sin verificación y sin prueba cerrada de 14 días por tu parte. Tras el lanzamiento la app queda con mantenimiento semanal.",
@@ -470,6 +527,20 @@ const es: AppPublishingTexts = {
   packagesSubtitle: "Precio y plazo cerrados tras un breve briefing. Las pruebas van incluidas en cada paquete.",
   popularLabel: "El más elegido",
   packages: [
+    {
+      id: "quick",
+      name: "Web → App",
+      term: "3 días laborables",
+      desc: "Tu web en funcionamiento como app Android en Google Play, con tu logo y tu nombre. El camino más rápido a la tienda.",
+      items: [
+        "App Android creada a partir de tu web en funcionamiento, con tu logo, nombre y colores",
+        "Ficha de la tienda: icono, capturas y una descripción breve en un idioma",
+        "1 día laborable de pruebas en móviles Android reales",
+        "Publicación desde nuestra cuenta verificada, envío y acompañamiento de la revisión",
+        "Mantenimiento semanal desde el día del lanzamiento",
+        "Pago 100 % por adelantado, empezamos el mismo día",
+      ],
+    },
     {
       id: "start",
       name: "Google Play Inicio",
