@@ -34,7 +34,8 @@ const ProductLink = ({ p, className }: { p: HeroProduct; className: string }) =>
       {p.label}
     </>
   );
-  if (p.href.startsWith("#")) {
+  // Anchors and static article pages (scripts/blog.mjs) are plain links, not SPA routes.
+  if (p.href.startsWith("#") || p.href.startsWith("/blog/")) {
     return (
       <a href={p.href} className={className}>
         {inner}

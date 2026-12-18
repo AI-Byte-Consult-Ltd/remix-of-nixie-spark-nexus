@@ -3,7 +3,7 @@ import { Brain, Eye, Building2, TrendingUp, ArrowUpRight } from "lucide-react";
 import { MS_STORE_APPS } from "@/i18n/windowsApp";
 
 const About = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const highlights = [
     // Same model names as the lab block at the top of the homepage. NICS Property is
@@ -45,7 +45,7 @@ const About = () => {
                 </a>
               ))}
               <a
-                href="#bitcoin-qnics"
+                href={language === "ru" || language === "bg" ? `/${language}/blog/bitcoin-qnics-quantum-safe-bitcoin/` : "/blog/bitcoin-qnics-quantum-safe-bitcoin/"}
                 className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-amber-400/10 px-4 py-2 text-sm font-medium text-foreground hover:bg-amber-400/20"
               >
                 <span className="h-2 w-2 rounded-full bg-[#f7931a] shadow-[0_0_8px_#f7931a]" />

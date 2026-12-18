@@ -123,29 +123,35 @@ const AppPublishing = () => {
               </div>
             </div>
 
-            {/* Price teaser */}
-            <div className="rounded-3xl border border-border/60 bg-card/70 p-7 shadow-lg backdrop-blur">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow">
-                  <PlayMark className="h-7 w-7" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold">{tx.packages[0].name}</div>
-                  <div className="text-xs text-muted-foreground">{tx.packages[0].term}</div>
-                </div>
-              </div>
-              <div className="mt-6 text-5xl font-semibold text-gradient-gold">{formatEur(APP_PACKAGE_PRICES.start, lang)}</div>
-              <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-                {tx.packages[0].items.slice(0, 4).map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span>{item}</span>
-                  </li>
+            {/* Price teaser: all three packages */}
+            <div className="rounded-3xl border border-border/60 bg-card/70 p-6 shadow-lg backdrop-blur">
+              <div className="space-y-3">
+                {tx.packages.map((p) => (
+                  <a
+                    key={p.id}
+                    href="#packages"
+                    className={`flex items-center justify-between gap-4 rounded-2xl border p-4 transition-colors hover:border-primary/50 ${p.popular ? "border-primary/50 bg-primary/5" : "border-border/60"}`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow">
+                        <PlayMark className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold">{p.name}</div>
+                        <div className="text-xs text-muted-foreground">{p.term}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      {p.pricePrefix && <span className="mr-1 text-xs text-muted-foreground">{p.pricePrefix}</span>}
+                      <span className="text-2xl font-semibold text-gradient-gold">{formatEur(APP_PACKAGE_PRICES[p.id], lang)}</span>
+                      <div className="text-[11px] text-muted-foreground">{tx.plusWeekly.replace("{price}", formatEur(APP_SUPPORT_PRICE, lang))}</div>
+                    </div>
+                  </a>
                 ))}
-              </ul>
-              <div className="mt-6 flex items-center gap-2 rounded-xl bg-amber-400/10 px-3 py-2 text-xs text-foreground">
+              </div>
+              <div className="mt-4 flex items-center gap-2 rounded-xl bg-amber-400/10 px-3 py-2 text-xs text-foreground">
                 <Zap className="h-4 w-4 text-amber-500" />
-                {tx.expressTitle}
+                {tx.banner.express}
               </div>
             </div>
           </div>
@@ -196,6 +202,7 @@ const AppPublishing = () => {
                     {p.pricePrefix && <span className="text-sm text-muted-foreground">{p.pricePrefix}</span>}
                     <span className="text-4xl font-semibold">{formatEur(APP_PACKAGE_PRICES[p.id], lang)}</span>
                   </div>
+                  <div className="mt-1 text-xs text-muted-foreground">{tx.plusWeekly.replace("{price}", formatEur(APP_SUPPORT_PRICE, lang))}</div>
                   <div className="mt-1 text-sm font-medium text-primary">{p.term}</div>
                   <ul className="mt-6 flex-1 space-y-3 text-sm">
                     {p.items.map((item) => (
@@ -215,24 +222,33 @@ const AppPublishing = () => {
             </div>
 
             <div className="mt-8 grid gap-6 md:grid-cols-2">
-              <div className="rounded-2xl border border-amber-400/40 bg-amber-400/5 p-6">
-                <div className="flex items-center gap-2 text-lg font-semibold">
-                  <Rocket className="h-5 w-5 text-amber-500" />
-                  {tx.expressTitle}
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tx.expressText}</p>
-              </div>
-              <div className="rounded-2xl border border-border/60 bg-card/70 p-6">
+              <div className="rounded-2xl border border-primary/50 bg-primary/5 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-lg font-semibold">
                     <Wrench className="h-5 w-5 text-primary" />
                     {tx.supportTitle}
                   </div>
                   <div className="text-lg font-semibold">
-                    {formatEur(APP_SUPPORT_PRICE, lang)} <span className="text-sm font-normal text-muted-foreground">{tx.perMonth}</span>
+                    {formatEur(APP_SUPPORT_PRICE, lang)} <span className="text-sm font-normal text-muted-foreground">{tx.perWeek}</span>
                   </div>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tx.supportText}</p>
+                <span className="mt-2 inline-block rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-primary">{tx.maintenanceIncluded}</span>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{tx.supportText}</p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {tx.maintenanceItems.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-muted-foreground">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-amber-400/40 bg-amber-400/5 p-6">
+                <div className="flex items-center gap-2 text-lg font-semibold">
+                  <Rocket className="h-5 w-5 text-amber-500" />
+                  {tx.expressTitle}
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tx.expressText}</p>
               </div>
             </div>
             <p className="mt-6 max-w-4xl text-xs leading-relaxed text-muted-foreground">{tx.priceNote}</p>

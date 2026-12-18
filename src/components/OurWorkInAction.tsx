@@ -13,7 +13,7 @@ import aquaterraImg from "@/assets/project-nft-new.jpg";
 const bqnShot = "/blog/bitcoin-qnics/first-quantum-transfer-979646.png";
 import { VANTAGE_SITE_URL } from "@/features/nics/externalLinks";
 import { MS_STORE_APPS } from "@/i18n/windowsApp";
-import { APP_PACKAGE_PRICES, GOOGLE_PLAY_PROOF_URL } from "@/i18n/appPublishing";
+import { APP_PACKAGE_PRICES, APP_SUPPORT_PRICE, GOOGLE_PLAY_PROOF_URL } from "@/i18n/appPublishing";
 import { phasedPath } from "@/i18n/phasedSeo";
 import { withTrailingSlash } from "@/lib/canonicalPath";
 
@@ -295,8 +295,8 @@ const CASES: Case[] = [
     industry: "Service · Google Play · Microsoft Store",
     name: "Your App on Google Play",
     problem: "Your customers live on their phones, but your business exists only as a website. Publishing in the stores means signing keys, store forms, policies, testing and review, and one mistake means rejection.",
-    solution: `We turn your website or web app into an Android app and publish it on Google Play under your own company account, with Microsoft Store for Windows on request. From €${APP_PACKAGE_PRICES.start}: 10 working days including 3 days of testing on real devices. Express launch in 5 working days.`,
-    result: "Your app in the store under your name, tested before review, with the keys and the project handed over to you. We publish our own apps the same way.",
+    solution: `We turn your website or web app into an Android app and publish it on Google Play from our verified developer account, with Microsoft Store for Windows on request. From €${APP_PACKAGE_PRICES.start}: 10 working days including 3 days of testing on real devices, then weekly maintenance from €${APP_SUPPORT_PRICE}. Express launch in 5 working days.`,
+    result: "Your app in the store with your name and icon, tested before review and looked after every week so it stays live. We publish our own apps the same way.",
     metric: { value: 10, suffix: "", label: "Working days to launch, testing included", static: true },
     tags: [`From €${APP_PACKAGE_PRICES.start}`, "Google Play", "Microsoft Store", "Android · Windows"],
     cta: "See packages and prices",

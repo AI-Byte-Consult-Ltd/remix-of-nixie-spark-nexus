@@ -46,8 +46,9 @@ export type HeroProduct = { label: string; href: string; external?: boolean; col
 // Header services menu, add it here too.
 export const HERO_PRODUCTS: HeroProduct[] = [
   { label: "NICS Trading Ecosystem", href: "/trading", color: "#f5b83d" },
-  // Our own Bitcoin instead of NICS Video (Alexander, 2026-12-12); jumps to the BQN block under the hero.
-  { label: "Bitcoin Qnics", href: "#bitcoin-qnics", color: "#f7931a" },
+  // Our own Bitcoin instead of NICS Video (Alexander, 2026-12-12). Since 2026-12-18 the BQN block
+  // under the hero gave its place to the app publishing service, so this opens the Bitcoin Qnics paper.
+  { label: "Bitcoin Qnics", href: "/blog/bitcoin-qnics-quantum-safe-bitcoin/", color: "#f7931a" },
   { label: "NICS Real Estate", href: "https://estate.aibyteconsult.com", external: true, color: "#4ade80" },
   { label: "NICS Multimedia", href: "/nics-multimedia", color: "#a78bfa" },
   { label: "NICS AI Lab", href: "https://github.com/AI-Byte-Consult-Ltd/nics-ai-lab", external: true, color: "#6cc6ff" },

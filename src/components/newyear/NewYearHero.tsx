@@ -1,10 +1,10 @@
-import HeroFly from "@/components/trading/HeroFly";
 import { isNewYear } from "@/lib/newYear";
 
 // New Year layer for the home hero (Alexander, 2026-10-31): Santa's sleigh
 // pulled by flying reindeer, falling snowflakes and candy canes and the wasp
 // in a Santa outfit (HeroFly). Static figures (snowmen, standing Santa, gift
 // boxes) removed at Alexander's request 2026-11-12; only moving things stay.
+// The wasp (HeroFly) left the home page 2026-12-18 at his word: it stays on /trading only.
 // Renders nothing outside the dates in src/lib/newYear.ts. All decoration is
 // aria-hidden and pointer-events none.
 
@@ -175,7 +175,6 @@ const NewYearHero = () => {
           <Sleigh />
         </div>
       </div>
-      <HeroFly />
     </>
   );
 };
