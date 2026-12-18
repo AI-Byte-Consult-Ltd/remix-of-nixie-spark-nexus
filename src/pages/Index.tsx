@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import LabModelsStrip from "@/components/LabModelsStrip";
-import BqnArticleBanner from "@/components/BqnArticleBanner";
+import AppPublishingBanner from "@/components/AppPublishingBanner";
 import NicsEcosystemPreview from "@/components/NicsEcosystemPreview";
 import About from "@/components/About";
 import OurEcosystem from "@/components/OurEcosystem";
@@ -55,7 +55,8 @@ const Index = () => {
       <main className="min-h-screen">
         <Header />
         <Hero />
-        <BqnArticleBanner />
+        {/* Was the Bitcoin Qnics article banner until 2026-12-18 (Alexander moved BQN to its paper page). */}
+        <AppPublishingBanner />
         <OurWorkInAction />
         <HomeStats />
         <LabModelsStrip />
