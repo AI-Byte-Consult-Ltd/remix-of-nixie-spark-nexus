@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bitcoin Qnics: your words in the opening blocks</title>
+<meta name="description" content="Satoshi wrote a newspaper headline into Bitcoin's first block. On 3 January 2027 the Bitcoin Qnics network opens, and your words can go into one of its first blocks, forever. From 49 €.">
+<meta property="og:title" content="Bitcoin Qnics: your words in the opening blocks">
+<meta property="og:description" content="3 January 2027, 18:15 UTC. Up to 80 characters of yours in a block of the network's first day, written for good. From 49 €.">
+<meta property="og:image" content="https://aibyteconsult.com/blog/bitcoin-qnics/first-quantum-transfer-979646.png">
+<link rel="icon" href="/bitcoin-qnics/message/logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1530;--card:#122047;--line:#24356a;--text:#eef2ff;--muted:#a9b4d6;--gold:#ffc23a;--gold2:#f29a00;--ink:#1a1200;--cyan:#6fe3ff;--bad:#ff8a7a}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1b2d63 0,var(--bg) 60%);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;gap:12px}
+header img{width:42px;height:42px;border-radius:10px}
+header b{font-size:18px}
+.lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.lang button.on{background:var(--card);color:var(--text)}
+h1{font-size:34px;line-height:1.15;margin:34px 0 12px}
+.lead{font-size:19px;color:#d7defa;margin:0 0 22px}
+.genesis{font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:#070e22;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--cyan);word-break:break-word}
+.genesis small{display:block;color:var(--muted);font-family:inherit;margin-bottom:6px}
+.count{display:flex;gap:10px;margin:22px 0 8px}
+.count div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.count b{display:block;font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.when{color:var(--muted);font-size:14px;text-align:center;margin:0 0 26px}
+h2{font-size:22px;margin:34px 0 10px}
+ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0}
+.tiers{display:grid;gap:12px;margin:16px 0}
+.tier{display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer}
+.tier input{position:absolute;opacity:0;pointer-events:none}
+.tier.on{border-color:var(--gold)}
+.tier .top{display:flex;align-items:baseline;gap:10px}
+.tier .top b{font-size:18px}
+.tier .top .p{margin-left:auto;font-size:24px;font-weight:800;color:var(--gold);white-space:nowrap}
+.tier p{margin:6px 0 0;color:#d7defa;font-size:15px}
+.tier .left{font-size:13px;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.warn{border-color:#5a3b1a;background:#1e1a12}
+label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0d1938;color:var(--text);font:inherit}
+textarea#t{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;min-height:64px;resize:vertical}
+.cnt{text-align:right;font-size:13px;color:var(--muted);margin-top:4px}
+.cnt.err{color:var(--bad)}
+.hp{position:absolute;left:-5000px}
+button.go{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+button.go:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-size:15px;min-height:1em}
+.msg.err{color:var(--bad)}
+.msg.ok{color:#7fd6a4}
+.fine{font-size:14px;color:var(--muted)}
+a{color:var(--gold)}
+footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="/bitcoin-qnics/message/logo.svg" alt=""><b>Bitcoin Qnics</b>
+<div class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div></header>
+
+<div data-lang="en">
+<h1>Your words in the network's first blocks. Forever.</h1>
+<p class="lead">On 3 January 2009 Satoshi Nakamoto put one line of text into Bitcoin's very first block. It is still there, copied on every Bitcoin node in the world. On 3 January 2027 at 18:15 UTC the Bitcoin Qnics network opens to everyone, and the first blocks of the open network can carry your line: a name, a date, a promise, a message to someone.</p>
+</div>
+<div data-lang="ru">
+<h1>Ваши слова в первых блоках сети. Навсегда.</h1>
+<p class="lead">3 января 2009 года Сатоши Накамото вписал одну строку текста в самый первый блок Биткоина. Она до сих пор там, на каждой ноде Биткоина в мире. 3 января 2027 года в 20:15 по Софии сеть Bitcoin Qnics открывается для всех, и первые блоки открытой сети могут нести вашу строку: имя, дату, обещание, послание кому-то.</p>
+</div>
+
+<div class="genesis"><small data-lang="en">Bitcoin, block 0, 3 January 2009:</small><small data-lang="ru">Биткоин, блок 0, 3 января 2009:</small>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</div>
+
+<div class="count"><div><b id="cd">–</b><span data-lang="en">days</span><span data-lang="ru">дней</span></div><div><b id="ch">–</b><span data-lang="en">hours</span><span data-lang="ru">часов</span></div><div><b id="cm">–</b><span data-lang="en">minutes</span><span data-lang="ru">минут</span></div></div>
+<p class="when" data-lang="en">until the opening: 3 January 2027, 18:15 UTC, the minute of Bitcoin's genesis block</p>
+<p class="when" data-lang="ru">до открытия: 3 января 2027, 20:15 по Софии (18:15 UTC), минута первого блока Биткоина</p>
+
+<div data-lang="en">
+<h2>How it works</h2>
+<ul>
+<li>The opening block carries a real newspaper headline of that day, as Satoshi did.</li>
+<li>The blocks right after it carry the lines of the people on this page. Each block holds one line of up to 80 Latin characters, in the coinbase of the block, the same place as Satoshi's headline.</li>
+<li>When your block is found, we email you its number and link in the <a href="https://explorer.aibyteconsult.com/">explorer</a>. The line is then copied on every Bitcoin Qnics node and can never be changed or removed.</li>
+</ul>
+</div>
+<div data-lang="ru">
+<h2>Как это устроено</h2>
+<ul>
+<li>Блок открытия несёт настоящий заголовок газеты этого дня, как у Сатоши.</li>
+<li>Блоки сразу после него несут строки людей с этой страницы. В каждом блоке одна строка до 80 латинских символов, в coinbase блока, там же, где заголовок Сатоши.</li>
+<li>Когда ваш блок найден, мы пришлём вам его номер и ссылку в <a href="https://explorer.aibyteconsult.com/">обозревателе</a>. Дальше строка хранится на каждой ноде Bitcoin Qnics, и изменить или удалить её нельзя.</li>
+</ul>
+</div>
+
+<div class="card" id="order">
+<form id="f" novalidate>
+<div class="tiers" id="tiers">
+<label class="tier" data-k="bid"><input type="radio" name="kind" value="bid">
+<div class="top"><b data-lang="en">The block after the opening block</b><b data-lang="ru">Блок сразу после блока открытия</b><span class="p" id="p-bid">150 €+</span></div>
+<p data-lang="en">The first block our miner finds after the opening block: the first words of a person in the open network, right next to the newspaper headline. One block, auction.</p>
+<p data-lang="ru">Первый блок, который наш майнер найдёт после блока открытия: первые слова человека в открытой сети, рядом с заголовком газеты. Один блок, аукцион.</p>
+<div class="left" id="l-bid"></div></label>
+<label class="tier" data-k="first"><input type="radio" name="kind" value="first">
+<div class="top"><b data-lang="en">One of the first 10 blocks</b><b data-lang="ru">Один из первых 10 блоков</b><span class="p">99 €</span></div>
+<p data-lang="en">Your line in one of the first ten blocks our miner finds after the opening block.</p>
+<p data-lang="ru">Ваша строка в одном из первых десяти блоков, которые наш майнер найдёт после блока открытия.</p>
+<div class="left" id="l-first"></div></label>
+<label class="tier" data-k="day"><input type="radio" name="kind" value="day" checked>
+<div class="top"><b data-lang="en">A block of the first day</b><b data-lang="ru">Блок первых суток</b><span class="p">49 €</span></div>
+<p data-lang="en">Your line in a block our miner finds during the network's first day, after the 99 € places.</p>
+<p data-lang="ru">Ваша строка в блоке, который наш майнер найдёт в первые сутки сети, после мест за 99 €.</p>
+<div class="left" id="l-day"></div></label>
+</div>
+
+<label for="t"><span data-lang="en">Your line (Latin letters, digits and punctuation, up to 80)</span><span data-lang="ru">Ваша строка (латиница, цифры и знаки, до 80)</span></label>
+<textarea id="t" name="text" maxlength="80" spellcheck="false" placeholder="Anna and Max, 03/Jan/2027, together in every block"></textarea>
+<div class="cnt" id="cnt">0 / 80</div>
+<div id="bidbox" style="display:none">
+<label for="b"><span data-lang="en">Your bid, €</span><span data-lang="ru">Ваша ставка, €</span></label>
+<input id="b" name="bid" type="number" inputmode="numeric" min="150" step="10" value="150">
+</div>
+<label for="n"><span data-lang="en">Your name</span><span data-lang="ru">Ваше имя</span></label>
+<input id="n" name="name" maxlength="80" autocomplete="name" required>
+<label for="e"><span data-lang="en">Email (the block link comes here)</span><span data-lang="ru">Почта (сюда придёт ссылка на блок)</span></label>
+<input id="e" name="contact" type="email" maxlength="120" autocomplete="email" required>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go" type="submit" id="go"></button>
+<div class="msg" id="msg" role="status"></div>
+</form>
+<p class="fine" data-lang="en">For a block place you go to a secure Revolut payment page with the amount filled in. An auction bid is not paid now: the auction closes on 3 January 2027 at 12:00 UTC, and the highest bidder gets a payment link by email.</p>
+<p class="fine" data-lang="ru">За место в блоке откроется защищённая страница оплаты Revolut с уже указанной суммой. Ставку на аукционе сейчас не оплачивают: аукцион закрывается 3 января 2027 в 14:00 по Софии, и победитель получит ссылку на оплату по почте.</p>
+</div>
+
+<div class="card warn">
+<div data-lang="en"><b>What we accept.</b> We read every line before it goes into the queue. No links, ads, insults, calls to violence, other people's personal data, keys or seed phrases. If we cannot accept your line, we write to you and you can change it or get your money back.</div>
+<div data-lang="ru"><b>Что мы принимаем.</b> Мы читаем каждую строку, прежде чем поставить её в очередь. Без ссылок, рекламы, оскорблений, призывов к насилию, чужих личных данных, ключей и seed-фраз. Если строку принять нельзя, мы напишем вам, и вы сможете её изменить или получить деньги назад.</div>
+</div>
+
+<div data-lang="en">
+<h2>Honestly</h2>
+<p class="fine">You pay for a line of text in a block, not for coins: you get no Bitcoin Qnics, and Bitcoin Qnics is not traded anywhere. We promise nothing about any value of the coin or of the block. Bitcoin Qnics is mined on ordinary CPUs, and after the opening anyone can find blocks, so the exact block number is not known in advance: your line goes into a block found by our own miner, in the order of payment. If your line is not in a block by 5 January 2027 18:15 UTC, you get your money back in full. A line in a block is public and permanent: write only what you are happy to see there in twenty years.</p>
+</div>
+<div data-lang="ru">
+<h2>Честно</h2>
+<p class="fine">Вы платите за строку текста в блоке, а не за монеты: Bitcoin Qnics вы не получаете, и Bitcoin Qnics нигде не торгуется. Мы ничего не обещаем ни о цене монеты, ни о цене блока. Bitcoin Qnics майнится на обычных процессорах, и после открытия блоки может находить любой, поэтому точный номер блока заранее неизвестен: ваша строка попадёт в блок, найденный нашим собственным майнером, в порядке оплаты. Если до 5 января 2027 18:15 UTC строка не попадёт в блок, вернём деньги полностью. Строка в блоке публичная и вечная: пишите только то, что будете рады увидеть там и через двадцать лет.</p>
+</div>
+
+<p class="fine"><span data-lang="en">See the network live:</span><span data-lang="ru">Сеть вживую:</span> <a href="https://explorer.aibyteconsult.com/">explorer.aibyteconsult.com</a> · <a href="/bitcoin-qnics/miner/">Mine from block one</a> · <a href="/blog/bitcoin-qnics-quantum-safe-bitcoin/">Article</a></p>
+<footer>AI Byte Consult Ltd, Bulgaria · Alexander Lunin</footer>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search).get('lang');
+var nl=(navigator.language||'').toLowerCase();
+var lang=(q==='ru'||q==='en')?q:(nl.indexOf('ru')===0||nl.indexOf('bg')===0?'ru':'en');
+var S={top:0,min:150,soldFirst:0,soldDay:0};
+var M={en:{name:'Please write your name.',contact:'Please check your email address.',text_short:'Please write your line.',text_long:'The line is longer than 80 characters.',text_ascii:'Please use only Latin letters, digits and punctuation.',text_link:'Links and contacts cannot go into the line.',text_rules:'We cannot accept this line. Please write another one.',bid_low:'Your bid is below the current minimum.',auction_closed:'The auction is closed.',sold_out:'All places of this kind are taken. Please choose another.',payment:'Payment page is not available right now, please try again in a minute.',net:'Connection problem, please try again.',wait:'One moment…',bidok:'Your bid is in. We sent the details to your email.',btn:{bid:'Place my bid',first:'Write my line, 99 €',day:'Write my line, 49 €'},left:function(n,p){return n<=0?'All '+p+' places are taken':n+' of '+p+' places left'},top:function(t,m){return t?'Highest bid now '+t+' €, next bid from '+m+' €. Closes 3 Jan 2027, 12:00 UTC.':'No bids yet, starting at '+m+' €. Closes 3 Jan 2027, 12:00 UTC.'}},
+ru:{name:'Напишите, пожалуйста, имя.',contact:'Проверьте, пожалуйста, адрес почты.',text_short:'Напишите, пожалуйста, вашу строку.',text_long:'Строка длиннее 80 символов.',text_ascii:'Только латинские буквы, цифры и знаки препинания.',text_link:'Ссылки и контакты в строку не принимаем.',text_rules:'Такую строку мы принять не можем. Напишите, пожалуйста, другую.',bid_low:'Ставка ниже текущего минимума.',auction_closed:'Аукцион закрыт.',sold_out:'Все места этого вида заняты. Выберите другое.',payment:'Страница оплаты сейчас недоступна, попробуйте через минуту.',net:'Ошибка связи, попробуйте ещё раз.',wait:'Секунду…',bidok:'Ставка принята. Подробности мы отправили вам на почту.',btn:{bid:'Сделать ставку',first:'Вписать строку, 99 €',day:'Вписать строку, 49 €'},left:function(n,p){return n<=0?'Все '+p+' мест заняты':'Осталось '+n+' из '+p},top:function(t,m){return t?'Сейчас лучшая ставка '+t+' €, следующая от '+m+' €. Закрытие 3 января 2027, 14:00 по Софии.':'Ставок пока нет, старт '+m+' €. Закрытие 3 января 2027, 14:00 по Софии.'}}};
+var f=document.getElementById('f'),msg=document.getElementById('msg'),t=document.getElementById('t'),cnt=document.getElementById('cnt'),go=document.getElementById('go'),bid=document.getElementById('b');
+function kind(){return (f.querySelector('input[name=kind]:checked')||{}).value||'day'}
+function paint(){var m=M[lang],k=kind();
+document.querySelectorAll('.tier').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-k')===k)});
+document.getElementById('bidbox').style.display=k==='bid'?'':'none';
+go.textContent=m.btn[k];
+document.getElementById('l-first').textContent=m.left(10-S.soldFirst,10);
+document.getElementById('l-day').textContent=m.left(100-S.soldDay,100);
+document.getElementById('l-bid').textContent=m.top(S.top,S.min);
+document.getElementById('p-bid').textContent=(S.top?S.top:S.min)+' €'+(S.top?'':'+');
+bid.min=S.min;if(Number(bid.value)<S.min)bid.value=S.min}
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(function(el){el.style.display=el.getAttribute('data-lang')===l?'':'none'});document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});paint()}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
+f.querySelectorAll('input[name=kind]').forEach(function(r){r.addEventListener('change',paint)});
+function count(){var v=t.value,ok=/^[\x20-\x7e]*$/.test(v);cnt.textContent=v.length+' / 80';cnt.className='cnt'+((!ok||v.length>80)?' err':'')}
+t.addEventListener('input',count);count();
+setLang(lang);
+var T=Date.UTC(2027,0,3,18,15,0);
+function tick(){var s=Math.max(0,Math.floor((T-Date.now())/1000));document.getElementById('cd').textContent=Math.floor(s/86400);document.getElementById('ch').textContent=Math.floor(s%86400/3600);document.getElementById('cm').textContent=Math.floor(s%3600/60)}
+tick();setInterval(tick,20000);
+var API='https://n8n.aibyteconsult.com/webhook/';
+function status(){fetch(API+'bqn-message-status').then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;S.soldFirst=j.first.sold;S.soldDay=j.day.sold;S.top=j.auction.top;S.min=j.auction.top?j.auction.top+j.auction.step:j.auction.min;paint()}).catch(function(){})}
+status();
+f.addEventListener('submit',function(ev){ev.preventDefault();var m=M[lang],k=kind();
+var d={kind:k,text:t.value,bid:Number(bid.value),name:f.name.value,contact:f.contact.value,website:f.website.value,lang:lang};
+go.disabled=true;msg.className='msg';msg.textContent=m.wait;
+fetch(API+'bqn-message-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+if(j&&j.ok&&j.kind==='bid'){go.disabled=false;msg.className='msg ok';msg.textContent=m.bidok+' ('+j.ref+')';status();return}
+if(j&&j.ok&&/^https:\/\/checkout\.revolut\.com\//.test(j.payUrl)){location.href=j.payUrl;return}
+go.disabled=false;msg.className='msg err';msg.textContent=m[(j&&j.error)]||m.net;if(j&&j.error==='bid_low')status()}).catch(function(){go.disabled=false;msg.className='msg err';msg.textContent=m.net})});
+})();
+</script>
+</body>
+</html>
