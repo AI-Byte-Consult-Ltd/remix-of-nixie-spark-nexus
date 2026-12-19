@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bitcoin Qnics: be mining at block one</title>
+<meta name="description" content="Personal setup of a Bitcoin Qnics node and CPU miner on your PC, ready for the network opening on 3 January 2027, 18:15 UTC. 49 €.">
+<meta property="og:title" content="Bitcoin Qnics: be mining at block one">
+<meta property="og:description" content="3 January 2027, 18:15 UTC. One CPU, one vote. We set up your node and miner personally. 49 €.">
+<meta property="og:image" content="https://aibyteconsult.com/blog/bitcoin-qnics/first-quantum-transfer-979646.png">
+<link rel="icon" href="/bitcoin-qnics/miner/logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1530;--card:#122047;--line:#24356a;--text:#eef2ff;--muted:#a9b4d6;--gold:#ffc23a;--gold2:#f29a00;--ink:#1a1200;--good:#7fd6a4;--bad:#ff8a7a}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1b2d63 0,var(--bg) 60%);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;gap:12px}
+header img{width:42px;height:42px;border-radius:10px}
+header b{font-size:18px}
+.lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.lang button.on{background:var(--card);color:var(--text)}
+h1{font-size:34px;line-height:1.15;margin:34px 0 12px}
+.lead{font-size:19px;color:#d7defa;margin:0 0 22px}
+.count{display:flex;gap:10px;margin:22px 0 8px}
+.count div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.count b{display:block;font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.when{color:var(--muted);font-size:14px;text-align:center;margin:0 0 26px}
+blockquote{margin:24px 0;padding:14px 18px;border-left:3px solid var(--gold);background:rgba(255,194,58,.06);border-radius:0 12px 12px 0;color:#e9ecf9}
+blockquote small{display:block;color:var(--muted);margin-top:6px}
+h2{font-size:22px;margin:34px 0 10px}
+ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.price{font-size:40px;font-weight:800;color:var(--gold)}
+.price small{font-size:16px;color:var(--muted);font-weight:400}
+.warn{border-color:#5a3b1a;background:#1e1a12}
+label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0d1938;color:var(--text);font:inherit}
+textarea{min-height:70px;resize:vertical}
+.hp{position:absolute;left:-5000px}
+button.go{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+button.go:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-size:15px;min-height:1em}
+.msg.err{color:var(--bad)}
+.fine{font-size:14px;color:var(--muted)}
+a{color:var(--gold)}
+footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="/bitcoin-qnics/miner/logo.svg" alt=""><b>Bitcoin Qnics</b>
+<div class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div></header>
+
+<div data-lang="en">
+<h1>Be mining at block one.</h1>
+<p class="lead">On 3 January 2027 at 18:15 UTC, the very minute Bitcoin's genesis block was mined 18 years earlier, the Bitcoin Qnics network opens to everyone. Mining runs on ordinary CPUs: ASICs and GPUs give no edge. Your computer, one vote. We will make sure it is already mining when that minute comes.</p>
+</div>
+<div data-lang="ru">
+<h1>Майните с первого блока.</h1>
+<p class="lead">3 января 2027 года в 20:15 по Софии, в ту же минуту, когда 18 лет назад был добыт первый блок Биткоина, сеть Bitcoin Qnics открывается для всех. Майнинг идёт на обычных процессорах: ASIC и видеокарты не дают преимущества. Ваш компьютер, один голос. Мы позаботимся, чтобы в эту минуту он уже майнил.</p>
+</div>
+
+<div class="count" id="count"><div><b id="cd">–</b><span data-lang="en">days</span><span data-lang="ru">дней</span></div><div><b id="ch">–</b><span data-lang="en">hours</span><span data-lang="ru">часов</span></div><div><b id="cm">–</b><span data-lang="en">minutes</span><span data-lang="ru">минут</span></div></div>
+<p class="when" data-lang="en">until the opening: 3 January 2027, 18:15 UTC</p>
+<p class="when" data-lang="ru">до открытия: 3 января 2027, 20:15 по Софии (18:15 UTC)</p>
+
+<blockquote>“Proof-of-work is essentially one-CPU-one-vote.”<small>Satoshi Nakamoto, Bitcoin white paper, 2008</small></blockquote>
+
+<div data-lang="en">
+<h2>Why start now</h2>
+<p>Bitcoin Qnics shares Bitcoin's full history up to block 979 499. Every BTC address has its coins on Bitcoin Qnics 1:1, and new quantum-safe addresses (ML-DSA-44, NIST FIPS 204) protect what you move to them. Before your node can mine, it has to download and check that whole history: hundreds of gigabytes and several days on a home connection. Whoever starts late watches the first blocks from the side.</p>
+<h2>What you get for 49 €</h2>
+<ul>
+<li>A personal step-by-step setup of the Bitcoin Qnics node and CPU miner on your Windows or Linux PC, written for your machine.</li>
+<li>Help through the history sync, so your node is ready before 3 January.</li>
+<li>A test run of your miner before the opening, and your node connected to the network at the opening minute.</li>
+<li>Answers by email from us until your miner is running, through 10 January 2027.</li>
+<li>Your money back in full if we cannot get the node running on your PC.</li>
+</ul>
+<p>We help each person ourselves, so there are 21 places.</p>
+</div>
+<div data-lang="ru">
+<h2>Почему начинать сейчас</h2>
+<p>Bitcoin Qnics разделяет всю историю Биткоина до блока 979 499. На каждом BTC-адресе в Bitcoin Qnics лежат те же монеты 1:1, а новые квантово-устойчивые адреса (ML-DSA-44, NIST FIPS 204) защищают то, что вы на них переведёте. Прежде чем нода начнёт майнить, она должна скачать и проверить всю эту историю: сотни гигабайт и несколько дней на домашнем интернете. Кто начнёт поздно, будет смотреть на первые блоки со стороны.</p>
+<h2>Что вы получаете за 49 €</h2>
+<ul>
+<li>Личную пошаговую настройку ноды и CPU-майнера Bitcoin Qnics на вашем ПК с Windows или Linux, под ваш компьютер.</li>
+<li>Помощь с синхронизацией истории, чтобы нода была готова до 3 января.</li>
+<li>Пробный запуск майнера до открытия и подключение ноды к сети в минуту открытия.</li>
+<li>Ответы от нас по почте, пока майнер не заработает, до 10 января 2027.</li>
+<li>Полный возврат денег, если запустить ноду на вашем ПК не получится.</li>
+</ul>
+<p>Мы помогаем каждому сами, поэтому мест 21.</p>
+</div>
+
+<div class="card warn">
+<div data-lang="en"><b>Your keys stay yours.</b> We never ask for Bitcoin keys, seed phrases or passwords, and you never send them to anyone: not to us, not to a website, not in a private message. Enter BTC keys only in the Bitcoin Qnics wallet served by your own node on your own computer. Best of all, first move your BTC to a new Bitcoin wallet, then use the old keys for Bitcoin Qnics.</div>
+<div data-lang="ru"><b>Ваши ключи остаются вашими.</b> Мы никогда не просим ключи, seed-фразы и пароли от Биткоина, и вы никому их не отправляете: ни нам, ни сайтам, ни в личных сообщениях. Вводите BTC-ключи только в кошелёк Bitcoin Qnics, который открывает ваша собственная нода на вашем компьютере. А лучше сначала переведите BTC на новый биткоин-кошелёк и уже потом используйте старые ключи для Bitcoin Qnics.</div>
+</div>
+
+<div data-lang="en">
+<h2>Honestly</h2>
+<p class="fine">The Bitcoin Qnics software is free and open source, and anyone can install it with the public guide. You pay for our time and personal help, not for coins. Bitcoin Qnics is not traded anywhere, and we promise nothing about any coin value or mining result: what your CPU finds depends on your computer and on how many people mine. You need Windows 10/11 64-bit or Linux x86-64, at least 1 TB of free disk, a stable connection and a PC that stays on (not asleep) at the opening.</p>
+</div>
+<div data-lang="ru">
+<h2>Честно</h2>
+<p class="fine">Программа Bitcoin Qnics бесплатная и открытая, поставить её сам может любой по публичной инструкции. Вы платите за наше время и личную помощь, а не за монеты. Bitcoin Qnics нигде не торгуется, и мы ничего не обещаем ни о цене монеты, ни о результате майнинга: сколько найдёт ваш процессор, зависит от компьютера и от того, сколько людей майнит. Нужны Windows 10/11 64-бит или Linux x86-64, не меньше 1 ТБ свободного места на диске, стабильный интернет и компьютер, который в минуту открытия включён и не спит.</p>
+</div>
+
+<div class="card" id="order">
+<div class="price">49 € <small data-lang="en">one time, paid by card or Revolut</small><small data-lang="ru">один раз, картой или через Revolut</small></div>
+<form id="f" novalidate>
+<label for="n"><span data-lang="en">Your name</span><span data-lang="ru">Ваше имя</span></label>
+<input id="n" name="name" maxlength="80" autocomplete="name" required>
+<label for="e"><span data-lang="en">Email (your guide comes here)</span><span data-lang="ru">Почта (сюда придёт инструкция)</span></label>
+<input id="e" name="contact" type="email" maxlength="120" autocomplete="email" required>
+<label for="o"><span data-lang="en">Your computer</span><span data-lang="ru">Ваш компьютер</span></label>
+<select id="o" name="os"><option value="windows">Windows 10 / 11</option><option value="linux">Linux</option></select>
+<label for="c"><span data-lang="en">Anything we should know (optional)</span><span data-lang="ru">Что нам стоит знать (по желанию)</span></label>
+<textarea id="c" name="note" maxlength="500"></textarea>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go" type="submit"><span data-lang="en">Reserve my place, 49 €</span><span data-lang="ru">Занять место, 49 €</span></button>
+<div class="msg" id="msg" role="status"></div>
+</form>
+<p class="fine" data-lang="en">After the button you go to a secure Revolut payment page with the amount filled in. Your request number is in the payment note and in an email to you.</p>
+<p class="fine" data-lang="ru">После кнопки откроется защищённая страница оплаты Revolut с уже указанной суммой. Номер заявки будет в назначении платежа и в письме вам.</p>
+</div>
+
+<p class="fine"><span data-lang="en">See the network live:</span><span data-lang="ru">Сеть вживую:</span> <a href="https://explorer.aibyteconsult.com/">explorer.aibyteconsult.com</a> · <a href="https://bitcointalk.org/index.php?topic=5602698">BitcoinTalk</a> · <a href="/blog/bitcoin-qnics-quantum-safe-bitcoin/">Article</a></p>
+<footer>AI Byte Consult Ltd, Bulgaria · Alexander Lunin</footer>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search).get('lang');
+var lang=(q==='ru'||q==='en')?q:((navigator.language||'').toLowerCase().indexOf('ru')===0||(navigator.language||'').toLowerCase().indexOf('bg')===0?'ru':'en');
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(function(el){el.style.display=el.getAttribute('data-lang')===l?'':'none'});document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)})}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
+setLang(lang);
+var T=Date.UTC(2027,0,3,18,15,0);
+function tick(){var s=Math.max(0,Math.floor((T-Date.now())/1000));document.getElementById('cd').textContent=Math.floor(s/86400);document.getElementById('ch').textContent=Math.floor(s%86400/3600);document.getElementById('cm').textContent=Math.floor(s%3600/60)}
+tick();setInterval(tick,20000);
+var M={en:{name:'Please write your name.',contact:'Please check your email address.',sold_out:'All 21 places are taken. Thank you!',payment:'Payment page is not available right now, please try again in a minute.',net:'Connection problem, please try again.',wait:'Creating your payment page…'},ru:{name:'Напишите, пожалуйста, имя.',contact:'Проверьте, пожалуйста, адрес почты.',sold_out:'Все 21 место заняты. Спасибо!',payment:'Страница оплаты сейчас недоступна, попробуйте через минуту.',net:'Ошибка связи, попробуйте ещё раз.',wait:'Создаём страницу оплаты…'}};
+var f=document.getElementById('f'),msg=document.getElementById('msg');
+f.addEventListener('submit',function(ev){ev.preventDefault();var btn=f.querySelector('button.go');var m=M[lang];
+var d={name:f.name.value,contact:f.contact.value,os:f.os.value,note:f.note.value,website:f.website.value,lang:lang};
+btn.disabled=true;msg.className='msg';msg.textContent=m.wait;
+fetch('https://n8n.aibyteconsult.com/webhook/bqn-miner-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&/^https:\/\/checkout\.revolut\.com\//.test(j.payUrl)){location.href=j.payUrl}else{btn.disabled=false;msg.className='msg err';msg.textContent=m[(j&&j.error)]||m.net}}).catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent=m.net})});
+})();
+</script>
+</body>
+</html>
