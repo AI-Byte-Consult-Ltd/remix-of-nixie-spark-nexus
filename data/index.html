@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NICS Datasets: real retail CFD spreads and 4,971 labelled trade setups</title>
+<meta name="description" content="Spread Atlas: real bid/ask spreads of 44 CFD instruments by weekday and hour, 2.5 million minute samples. Setup Outcomes: 4,971 algorithmic setups with MFE, MAE and realised R. Free sample.">
+<meta property="og:title" content="NICS Datasets: backtest with the spreads you will really pay">
+<meta property="og:description" content="44 instruments, 2.5 million minute spread samples, 4,971 labelled setups with outcomes. Free sample, research licence from 49 €.">
+<link rel="canonical" href="https://aibyteconsult.com/data/">
+<style>
+:root{--bg:#0b1530;--card:#122047;--line:#24356a;--text:#eef2ff;--muted:#a9b4d6;--gold:#ffc23a;--gold2:#f29a00;--ink:#1a1200;--bad:#ff8a7a}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1b2d63 0,var(--bg) 60%);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:22px 18px 60px}
+header b{font-size:18px}
+h1{font-size:34px;line-height:1.15;margin:30px 0 12px}
+.lead{font-size:19px;color:#d7defa;margin:0 0 22px}
+h2{font-size:22px;margin:34px 0 10px}
+ul{padding-left:20px;margin:8px 0} li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+td.x{color:var(--gold);font-weight:700}
+.price{font-size:30px;font-weight:800;color:var(--gold)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer}
+.opt input{width:auto;margin-top:5px}
+.opt b{display:block}
+.opt span{color:var(--muted);font-size:15px}
+label.f{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+input[type=email],input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0d1938;color:var(--text);font:inherit}
+.hp{position:absolute;left:-5000px}
+button.go,a.btn{display:block;text-align:center;text-decoration:none;margin-top:18px;width:100%;min-height:56px;line-height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+a.btn.sec{background:none;border:1px solid var(--gold);color:var(--gold)}
+button.go:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-size:15px;min-height:1em} .msg.err{color:var(--bad)}
+.fine{font-size:14px;color:var(--muted)}
+a{color:var(--gold)}
+code{background:#0d1938;padding:1px 5px;border-radius:5px;font-size:14px}
+footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><b>NICS Datasets</b> · <span class="fine">AI Byte Consult Ltd</span></header>
+
+<h1>Backtest with the spreads you will really pay.</h1>
+<p class="lead">The MT5 Strategy Tester runs on a fixed or "current" spread. Real retail spreads widen many times at rollover, at the Sunday open and around news, and that is exactly where scalpers and grid EAs lose their edge. We recorded the real bid/ask of a live retail MT5 CFD account every minute for 44 instruments, so you can test against it.</p>
+
+<div class="card">
+<b>From the data: worst hour vs normal hour (spread p90 ÷ median)</b>
+<table>
+<tr><th>Instrument</th><th>Normal spread</th><th>Worst hour (UTC)</th><th>Widening</th></tr>
+<tr><td>Gold 24/7</td><td>0.21</td><td>Sun 15:00 · p90 3.26</td><td class="x">×15.5</td></tr>
+<tr><td>CAC 40</td><td>1.1</td><td>Thu 16:00 · p90 13.9</td><td class="x">×12.6</td></tr>
+<tr><td>USD/CHF</td><td>2.6 pip</td><td>Fri 17:00 · p90 29.6 pip</td><td class="x">×11.4</td></tr>
+<tr><td>GBP/JPY</td><td>3.3 pip</td><td>Wed 17:00 · p90 33 pip</td><td class="x">×10.0</td></tr>
+<tr><td>Tesla</td><td>0.14</td><td>Fri 20:00 · p90 1.27</td><td class="x">×9.1</td></tr>
+</table>
+<p class="fine">Some extreme hours rest on few events; the file gives minutes_sampled for every cell so you can judge.</p>
+</div>
+
+<h2>Dataset A: Retail CFD Spread Atlas</h2>
+<ul>
+<li>44 instruments: 9 FX pairs, gold, 24/7 gold, silver, platinum, palladium, copper, Brent, WTI, US500, US100, US30, US2000, GER40, FRA40, JP225, HK50, BTC, ETH, SOL and 17 US stocks.</li>
+<li>2.5 million one-minute bid/ask samples, 31 Jul to 18 Dec 2026, recorded by our own MT5 data bridge.</li>
+<li>Per instrument × UTC weekday × UTC hour: mean, median, p90, p99 and max spread, sample count, mean mid price (for bps).</li>
+<li>Use it to build a time-of-week spread model for your tester, to set "no-trade" windows, or to check whether a strategy survives real costs.</li>
+</ul>
+
+<h2>Dataset B: 4,971 labelled setups with outcomes</h2>
+<ul>
+<li>Every STRONG/RELAXED setup our NICS scanner produced on 42 instruments, 23 Jul to 18 Dec 2026, followed to the end on real broker prices.</li>
+<li>Entry zone, original stop, four targets, setup type (breakout, momentum, mean reversion, pullback, level), regime, higher-timeframe trend, session, spread at signal.</li>
+<li>Outcome: stop, time exit, breakeven, all targets, reversed or expired; targets hit; MFE and MAE in R; realised R.</li>
+<li><b>Honest note:</b> this is not a profitable signal service. Realised result is +62 R over 4,971 setups, about +0.01 R each before costs. Its value is labelled data for meta-labelling, stop and target research, MFE/MAE studies and regime classifiers.</li>
+</ul>
+
+<h2>Not included</h2>
+<p>No raw tick or OHLC price series, no third-party data, no personal or account data. Only what we measured and generated ourselves.</p>
+
+<div class="card">
+<b>Free sample first</b>
+<p>Spread Atlas for gold 24/7 and EUR/USD, the first 200 setups, the README and the licence text.</p>
+<a class="btn sec" href="/data/NICS_datasets_FREE_SAMPLE.zip" download>Download free sample (18 KB)</a>
+</div>
+
+<div class="card">
+<form id="f" novalidate>
+<b>Research licence</b>
+<label class="opt"><input type="radio" name="p" value="A" checked><div><b>A · Spread Atlas · 49 €</b><span>CSV, 4,182 rows</span></div></label>
+<label class="opt"><input type="radio" name="p" value="B"><div><b>B · Setup Outcomes · 99 €</b><span>CSV, 4,971 rows, 28 columns</span></div></label>
+<label class="opt"><input type="radio" name="p" value="AB"><div><b>A + B · 129 €</b><span>both files</span></div></label>
+<label class="f" for="e">Email for delivery</label>
+<input id="e" type="email" name="email" required maxlength="120" autocomplete="email">
+<label class="f" for="c">Company or name (for the invoice, optional)</label>
+<input id="c" type="text" name="company" maxlength="120">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go" type="submit">Continue to payment</button>
+<div class="msg" id="msg" role="status"></div>
+</form>
+<p class="fine">You go to a secure Revolut payment page with the amount filled in. Files arrive by email within 12 hours of payment. One organisation, internal use, perpetual; you may publish results and ship EAs or models built with it, but not the files. Full refund within 14 days if the files do not match this description.</p>
+<p class="fine">Need another cut (other dates, 1-minute spread series for one symbol, custom labels)? Write to <a href="mailto:info@aibyteconsult.com">info@aibyteconsult.com</a>.</p>
+</div>
+
+<p class="fine">Provided as-is for research. Not investment advice. Spreads reflect one retail broker in one period; other brokers differ. Not affiliated with or endorsed by any broker or exchange.</p>
+<footer>AI Byte Consult Ltd, Bulgaria · Alexander Lunin</footer>
+</div>
+<script>
+(function(){
+var f=document.getElementById('f'),msg=document.getElementById('msg');
+f.addEventListener('submit',function(ev){ev.preventDefault();var btn=f.querySelector('button.go');
+var email=f.email.value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.className='msg err';msg.textContent='Please check your email address.';return}
+var d={product:f.p.value,email:email,company:f.company.value,website:f.website.value};
+btn.disabled=true;msg.className='msg';msg.textContent='Creating your payment page…';
+fetch('https://n8n.aibyteconsult.com/webhook/nics-dataset-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&/^https:\/\/checkout\.revolut\.com\//.test(j.checkout_url)){location.href=j.checkout_url}else{btn.disabled=false;msg.className='msg err';msg.textContent='Payment page is not available right now, please try again in a minute.'}}).catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent='Connection problem, please try again.'})});
+})();
+</script>
+</body>
+</html>
