@@ -37,6 +37,7 @@ const languages = allLanguages.filter((l) => !isHiddenLang(l.code));
 
 const nicsServices = [
 { href: "/trading", label: "NICS Trading Ecosystem", external: false },
+{ href: "/nics-games", label: "NICS Games", external: false },
 { href: "/nics-video", label: "NICS Video", external: false },
 { href: "/app-publishing", label: "Apps for Google Play", external: false },
 { href: "https://estate.aibyteconsult.com", label: "NICS Real Estate", external: true },

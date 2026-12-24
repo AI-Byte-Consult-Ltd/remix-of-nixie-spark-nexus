@@ -18,6 +18,7 @@ const Trading = lazy(() => import("./pages/Trading"));
 const NicsEcosystem = lazy(() => import("./pages/NicsEcosystem"));
 const NicsMultimedia = lazy(() => import("./pages/NicsMultimedia"));
 const NicsForge = lazy(() => import("./pages/NicsForge"));
+const NicsGames = lazy(() => import("./pages/NicsGames"));
 const NicsVideo = lazy(() => import("./pages/NicsVideo"));
 const NicsStudio = lazy(() => import("./pages/NicsStudio"));
 const NicsWindowsApp = lazy(() => import("./pages/NicsWindowsApp"));
@@ -122,6 +123,7 @@ const App = () => (
             <Route path="/nics-ecosystem" element={<NicsEcosystem />} />
             <Route path="/nics-multimedia" element={<NicsMultimedia />} />
             <Route path="/nics-forge" element={<NicsForge />} />
+            <Route path="/nics-games" element={<NicsGames />} />
             <Route path="/nics-video" element={<NicsVideo />} />
             <Route path="/nics-studio" element={<NicsStudio />} />
             {/* Windows app page: EN + phased SEO languages (src/i18n/windowsApp.ts WINDOWS_APP_LANGS). */}
