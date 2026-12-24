@@ -14,12 +14,11 @@ import { HERO_PRODUCTS, homeAxisPoint, type HeroProduct } from "./homeDna";
 // Position on the axis (0 = bottom-left start, 1 = top-right end) and the
 // side the label goes to. Chosen so no label touches the headline.
 const PLACES: Record<string, { u: number; side: -1 | 1 }> = {
-  "NICS Video": { u: 0.33, side: 1 },
-  "NICS Trading Ecosystem": { u: 0.44, side: 1 },
-  "NICS Real Estate": { u: 0.55, side: -1 },
-  "NICS Multimedia": { u: 0.66, side: -1 },
+  "NICS Games": { u: 0.44, side: 1 },
+  "NICS Vision": { u: 0.55, side: -1 },
+  "NICS Language": { u: 0.66, side: -1 },
   "NICS AI Lab": { u: 0.78, side: -1 },
-  "NICS Trading": { u: 0.88, side: -1 },
+  "AquaTerra World": { u: 0.88, side: -1 },
 };
 
 const LEADER = 46;

@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { motion, useInView, useMotionValue, useTransform, animate, AnimatePresence } from "framer-motion";
 import { ArrowRight, X, Bitcoin, TrendingUp, Globe2, Users, Box, Music, Building2, Clapperboard, Smartphone } from "lucide-react";
 import { homeCorp } from "@/i18n/homeCorp";
@@ -508,17 +509,111 @@ function RowBus() {
   );
 }
 
+/*
+ * 2026-12-24 (Alexander): on phones the opened card did not close and the page
+ * scrolled behind it. Now the card is portalled to <body> (no transformed
+ * ancestor can trap the fixed layer), the page underneath is locked in the
+ * iOS-safe way (body position:fixed + restore scroll), the card scrolls inside
+ * the overlay, the close button stays on screen with safe-area insets, and
+ * Escape or the phone's Back gesture closes it too.
+ */
+function useCardLock(open: boolean, onClose: () => void) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    const body = document.body;
+    const html = document.documentElement;
+    const y = window.scrollY;
+    // Back button / back swipe closes the card instead of leaving the page.
+    // Pushed before the lock, so the browser remembers the real scroll position.
+    let pushed = false;
+    try {
+      window.history.pushState({ ...(window.history.state ?? {}), nicsCard: true }, "");
+      pushed = true;
+    } catch {
+      /* ignore */
+    }
+    const prev = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+      htmlOverflow: html.style.overflow,
+    };
+    body.style.position = "fixed";
+    body.style.top = `-${y}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+
+    const onPop = () => {
+      pushed = false;
+      closeRef.current();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeRef.current();
+    };
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("keydown", onKey);
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.left = prev.left;
+      body.style.right = prev.right;
+      body.style.width = prev.width;
+      body.style.overflow = prev.overflow;
+      html.style.overflow = prev.htmlOverflow;
+      window.scrollTo(0, y);
+      if (pushed && window.history.state?.nicsCard) window.history.back();
+    };
+  }, [open]);
+}
+
 function ExpandedCase({ open, onClose, c }: { open: boolean; onClose: () => void; c: Case }) {
-  return (
+  useCardLock(open, onClose);
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 md:p-10 bg-black/80 backdrop-blur-sm"
+        // Outside the overlay: its backdrop-filter would make it the containing
+        // block of a fixed child, and the button would scroll away with the card.
+        <motion.button
+          key="close"
+          type="button"
+          onClick={onClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={onClose}
+          className="fixed z-[1001] flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white shadow-lg backdrop-blur hover:bg-black/90 md:h-10 md:w-10"
+          style={{ top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))" }}
+          aria-label="Close"
         >
+          <X className="h-5 w-5" />
+        </motion.button>
+      )}
+      {open && (
+        <motion.div
+          key="card"
+          role="dialog"
+          aria-modal="true"
+          aria-label={c.name}
+          className="fixed inset-0 z-[1000] overflow-y-auto overscroll-contain bg-black/85 backdrop-blur-sm [-webkit-overflow-scrolling:touch]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <div
+            className="flex min-h-full items-start justify-center px-3 pt-16 md:items-center md:p-10"
+            style={{ paddingBottom: "max(24px, env(safe-area-inset-bottom))" }}
+            onClick={onClose}
+          >
           <motion.div
             initial={{ scale: 0.92, y: 40, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
@@ -527,14 +622,7 @@ function ExpandedCase({ open, onClose, c }: { open: boolean; onClose: () => void
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 shadow-2xl"
           >
-            <button
-              onClick={onClose}
-              className="absolute right-4 top-4 z-10 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
-              aria-label="Close"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <div className="relative h-64 md:h-80">
+            <div className="relative h-56 md:h-80">
               <img src={c.detailImage ?? c.image} alt={c.name} style={{ objectPosition: c.detailImage ? "left top" : c.imagePos ?? "center" }} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-transparent" />
               <div className="absolute bottom-0 p-6 md:p-8">
@@ -600,7 +688,13 @@ function ExpandedCase({ open, onClose, c }: { open: boolean; onClose: () => void
                   </a>
                 )}
                 <button
-                  onClick={() => handleCta(c)}
+                  onClick={() => {
+                    if (!c.href) {
+                      // Close first: the page under the card is locked while it is open.
+                      onClose();
+                      window.setTimeout(scrollToContact, 350);
+                    } else handleCta(c);
+                  }}
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-semibold text-white shadow-gold hover:opacity-90"
                 >
                   {c.cta} <ArrowRight className="h-4 w-4" />
@@ -608,9 +702,11 @@ function ExpandedCase({ open, onClose, c }: { open: boolean; onClose: () => void
               </div>
             </div>
           </motion.div>
+          </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
 

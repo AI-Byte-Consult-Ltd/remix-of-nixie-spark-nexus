@@ -45,13 +45,12 @@ export type HeroProduct = { label: string; href: string; external?: boolean; col
 // The NICS products shown in the home hero. If a product is added to the
 // Header services menu, add it here too.
 export const HERO_PRODUCTS: HeroProduct[] = [
-  { label: "NICS Trading Ecosystem", href: "/trading", color: "#f5b83d" },
-  // Our own Bitcoin instead of NICS Video (Alexander, 2026-12-12). Since 2026-12-18 the BQN block
-  // under the hero gave its place to the app publishing service, so this opens the Bitcoin Qnics paper.
-  { label: "Bitcoin Qnics", href: "/blog/bitcoin-qnics-quantum-safe-bitcoin/", color: "#f7931a" },
-  { label: "NICS Real Estate", href: "https://estate.aibyteconsult.com", external: true, color: "#4ade80" },
-  { label: "NICS Multimedia", href: "/nics-multimedia", color: "#a78bfa" },
+  // 2026-12-24 (Alexander): the spiral shows AquaTerra World, NICS Games, NICS Language,
+  // NICS Vision and NICS AI Lab. NICS Trading, NICS Multimedia, NICS Real Estate,
+  // Bitcoin Qnics and NICS Trading Ecosystem left the spiral (still in the menu).
+  { label: "AquaTerra World", href: "https://aquaterra.aibyteconsult.com/", external: true, color: "#22d3ee" },
+  { label: "NICS Games", href: "#ecosystem", color: "#f472b6" },
+  { label: "NICS Language", href: "#nics-ai-lab", color: "#a78bfa" },
+  { label: "NICS Vision", href: "#nics-ai-lab", color: "#4ade80" },
   { label: "NICS AI Lab", href: "https://github.com/AI-Byte-Consult-Ltd/nics-ai-lab", external: true, color: "#6cc6ff" },
-  // Our own trading model (Alexander, 2026-11-18); jumps to the lab block below the hero.
-  { label: "NICS Trading", href: "#nics-ai-lab", color: "#fde047" },
 ];
