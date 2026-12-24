@@ -81,6 +81,7 @@ const Footer = () => {
                 <li><Link to={phasedPath("/app-publishing", language)} className="text-muted-foreground hover:text-primary transition-colors">{APPS_LABEL[language] ?? APPS_LABEL.en}</Link></li>
                 <li><a href={TRADING_LAB_URL} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">NICS Trading Lab (YouTube)</a></li>
                 <li><a href="https://pride.aibyteconsult.com/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">NICS Social</a></li>
+                <li><Link to="/nics-games" className="text-muted-foreground hover:text-primary transition-colors">NICS Games</Link></li>
                 <li><a href="https://aquaterra.aibyteconsult.com/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">AquaTerra World</a></li>
               </ul>
             </div>

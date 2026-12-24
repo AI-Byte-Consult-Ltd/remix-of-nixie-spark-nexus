@@ -1,43 +1,43 @@
 {
   "/": {
-    "hash": "8aeb62bc384e1f56",
+    "hash": "e541e21b5dd7106e",
     "date": "2026-12-24"
   },
   "/about/": {
-    "hash": "8236d4045c1f9ddb",
-    "date": "2026-12-18"
+    "hash": "7e1e2af5edf004f5",
+    "date": "2026-12-24"
   },
   "/app-publishing/": {
-    "hash": "0647750ffc2fffbf",
-    "date": "2026-12-18"
+    "hash": "c82be628cd9fed03",
+    "date": "2026-12-24"
   },
   "/ar/": {
-    "hash": "151e5de175e0ad7d",
+    "hash": "482460275b377ad7",
     "date": "2026-12-24"
   },
   "/ar/nics-studio/": {
-    "hash": "ebbccf87f1e50771",
-    "date": "2026-12-18"
+    "hash": "3cbc5fffe80663d3",
+    "date": "2026-12-24"
   },
   "/ar/nics-video/": {
-    "hash": "844e7508ee0862ff",
+    "hash": "fd86ff3bc0bd85db",
     "date": "2026-12-24"
   },
   "/ar/trading/": {
-    "hash": "1f0db0f555bfd1f7",
-    "date": "2026-12-18"
+    "hash": "826928373b2654ef",
+    "date": "2026-12-24"
   },
   "/bg/": {
-    "hash": "df29042a99aabf9a",
+    "hash": "a37e4b64042bdcd2",
     "date": "2026-12-24"
   },
   "/bg/about/": {
-    "hash": "8b0fe9477f2ffd32",
-    "date": "2026-12-18"
+    "hash": "1f5c53a9d0132324",
+    "date": "2026-12-24"
   },
   "/bg/app-publishing/": {
-    "hash": "0d5c9bbca5b4a72d",
-    "date": "2026-12-18"
+    "hash": "f4f8bb32e039553a",
+    "date": "2026-12-24"
   },
   "/bg/journal/": {
     "hash": "f3d0aeccab4ed81a",
@@ -48,144 +48,144 @@
     "date": "2026-12-10"
   },
   "/bg/nics-ecosystem/": {
-    "hash": "5293b3ba05dc7648",
-    "date": "2026-12-18"
+    "hash": "a9f30d51e45018f8",
+    "date": "2026-12-24"
   },
   "/bg/nics-studio/": {
-    "hash": "ec234a2006d9bff4",
-    "date": "2026-12-18"
+    "hash": "36a95fb0489b600a",
+    "date": "2026-12-24"
   },
   "/bg/nics-trading-software/": {
-    "hash": "8e060140d4b4a9f8",
-    "date": "2026-12-18"
+    "hash": "5f60563cefc3dd52",
+    "date": "2026-12-24"
   },
   "/bg/nics-video/": {
-    "hash": "c91abd5135377f9a",
-    "date": "2026-12-18"
+    "hash": "7b4dc4f29b32cd6d",
+    "date": "2026-12-24"
   },
   "/bg/nics-windows-app/": {
-    "hash": "3d448e9d7226b41b",
-    "date": "2026-12-18"
+    "hash": "5f51e3aa5215e16b",
+    "date": "2026-12-24"
   },
   "/bg/subtitles/": {
-    "hash": "f0b1960a50465fd1",
-    "date": "2026-12-18"
+    "hash": "a2ec99c60da42694",
+    "date": "2026-12-24"
   },
   "/bg/trading/": {
-    "hash": "ad9185eeebe577a5",
-    "date": "2026-12-18"
+    "hash": "be1f09d676e54f7b",
+    "date": "2026-12-24"
   },
   "/de/": {
-    "hash": "c6c2f02cd8e4caba",
+    "hash": "c6770a4e7bd8c7a6",
     "date": "2026-12-24"
   },
   "/de/about/": {
-    "hash": "3763381029835cee",
-    "date": "2026-12-18"
+    "hash": "60670f947b6db84d",
+    "date": "2026-12-24"
   },
   "/de/app-publishing/": {
-    "hash": "223efcd9f9a4753a",
-    "date": "2026-12-18"
+    "hash": "fb5383b9f45804e4",
+    "date": "2026-12-24"
   },
   "/de/nics-ecosystem/": {
-    "hash": "9ae278b29a44ac57",
-    "date": "2026-12-18"
+    "hash": "e185bd781f7d4850",
+    "date": "2026-12-24"
   },
   "/de/nics-studio/": {
-    "hash": "500a4737e421e486",
-    "date": "2026-12-18"
+    "hash": "fa20deb098f66150",
+    "date": "2026-12-24"
   },
   "/de/nics-trading-software/": {
-    "hash": "f576e864828220cb",
-    "date": "2026-12-18"
+    "hash": "154d79a7f5755acd",
+    "date": "2026-12-24"
   },
   "/de/nics-video/": {
-    "hash": "696162e27a499b0a",
-    "date": "2026-12-18"
+    "hash": "f59b14c6de0ff7af",
+    "date": "2026-12-24"
   },
   "/de/nics-windows-app/": {
-    "hash": "598531090b16f42e",
-    "date": "2026-12-18"
+    "hash": "19d9e8e0dd73cf27",
+    "date": "2026-12-24"
   },
   "/de/trading/": {
-    "hash": "a9ce4b3de966e3aa",
-    "date": "2026-12-18"
+    "hash": "ac8aaaa25979158b",
+    "date": "2026-12-24"
   },
   "/delete/": {
-    "hash": "57804c8b38c0b095",
-    "date": "2026-12-18"
+    "hash": "8c7b0a0015607524",
+    "date": "2026-12-24"
   },
   "/es/": {
-    "hash": "e7a8ed9bf92da64c",
+    "hash": "60458985924d8891",
     "date": "2026-12-24"
   },
   "/es/about/": {
-    "hash": "02515af3f4020b98",
-    "date": "2026-12-18"
+    "hash": "5ea53625becca77b",
+    "date": "2026-12-24"
   },
   "/es/app-publishing/": {
-    "hash": "8442288669fa320c",
-    "date": "2026-12-18"
+    "hash": "b8851e0fd97a981e",
+    "date": "2026-12-24"
   },
   "/es/nics-ecosystem/": {
-    "hash": "45b1cba219c73916",
-    "date": "2026-12-18"
+    "hash": "9ef74774191165c1",
+    "date": "2026-12-24"
   },
   "/es/nics-studio/": {
-    "hash": "709506c5ac0ea87c",
-    "date": "2026-12-18"
+    "hash": "f6cca4fb9068bdc2",
+    "date": "2026-12-24"
   },
   "/es/nics-trading-software/": {
-    "hash": "af8812dc18865bfa",
-    "date": "2026-12-18"
+    "hash": "4d0cf91b2a7a135f",
+    "date": "2026-12-24"
   },
   "/es/nics-video/": {
-    "hash": "cf73cf54cfd19e1f",
-    "date": "2026-12-18"
+    "hash": "7b3e1e041e0e0104",
+    "date": "2026-12-24"
   },
   "/es/nics-windows-app/": {
-    "hash": "2a3060238544a0de",
-    "date": "2026-12-18"
+    "hash": "15dcbcc419b5b08e",
+    "date": "2026-12-24"
   },
   "/es/trading/": {
-    "hash": "ec0a0a38920c898b",
-    "date": "2026-12-18"
+    "hash": "faef6b32c41c6158",
+    "date": "2026-12-24"
   },
   "/estate/": {
-    "hash": "4439748b1bb89498",
-    "date": "2026-12-18"
+    "hash": "69ef3a2574e5f4c2",
+    "date": "2026-12-24"
   },
   "/fr/": {
-    "hash": "81a370b6767e0bce",
+    "hash": "a47f56460b361957",
     "date": "2026-12-24"
   },
   "/fr/nics-studio/": {
-    "hash": "857adb8f9ae0a5a0",
-    "date": "2026-12-18"
+    "hash": "fad736aafc9e90a7",
+    "date": "2026-12-24"
   },
   "/fr/nics-video/": {
-    "hash": "f477ec8b3728916e",
-    "date": "2026-12-18"
+    "hash": "f8182a6ac0c0ea45",
+    "date": "2026-12-24"
   },
   "/fr/trading/": {
-    "hash": "01018843cc1793ed",
-    "date": "2026-12-18"
+    "hash": "85b88875f83ab5ee",
+    "date": "2026-12-24"
   },
   "/it/": {
-    "hash": "2f0f9e750daa1cbf",
+    "hash": "fd5b67a3b7f896b5",
     "date": "2026-12-24"
   },
   "/it/nics-studio/": {
-    "hash": "818a7fed203a76f8",
-    "date": "2026-12-18"
+    "hash": "45379d04f2f94379",
+    "date": "2026-12-24"
   },
   "/it/nics-video/": {
-    "hash": "0ec7b61fe28939b7",
-    "date": "2026-12-18"
+    "hash": "82cd697d96b603d6",
+    "date": "2026-12-24"
   },
   "/it/trading/": {
-    "hash": "8a06908a3d001fc9",
-    "date": "2026-12-18"
+    "hash": "f430b808a40f0e2f",
+    "date": "2026-12-24"
   },
   "/journal/": {
     "hash": "20f1c0d35e538161",
@@ -196,111 +196,115 @@
     "date": "2026-12-10"
   },
   "/nics-ecosystem/": {
-    "hash": "7582294620a4a0cf",
-    "date": "2026-12-18"
+    "hash": "56c402e2640f37fe",
+    "date": "2026-12-24"
   },
   "/nics-forge/": {
-    "hash": "ff38bc1f4b2d0540",
-    "date": "2026-12-18"
+    "hash": "3275b7c6d9057b14",
+    "date": "2026-12-24"
+  },
+  "/nics-games/": {
+    "hash": "b4634932dd900fa5",
+    "date": "2026-12-24"
   },
   "/nics-multimedia/": {
-    "hash": "7d08ddd04e0e4eee",
-    "date": "2026-12-18"
+    "hash": "03fe1042cc4e9d63",
+    "date": "2026-12-24"
   },
   "/nics-studio/": {
-    "hash": "7f27e516f8e47543",
-    "date": "2026-12-18"
+    "hash": "0eb104d75189213c",
+    "date": "2026-12-24"
   },
   "/nics-trading-software/": {
-    "hash": "15f0bb4165c44df1",
-    "date": "2026-12-18"
+    "hash": "5549b25a52617fcb",
+    "date": "2026-12-24"
   },
   "/nics-video/": {
-    "hash": "a332f2fd72d37043",
-    "date": "2026-12-18"
+    "hash": "d864a74b5d8c0a14",
+    "date": "2026-12-24"
   },
   "/nics-windows-app/": {
-    "hash": "a1b71f9870b350fe",
-    "date": "2026-12-18"
+    "hash": "7ce31d2da6c53781",
+    "date": "2026-12-24"
   },
   "/pl/": {
-    "hash": "ba14284e81f7d2e0",
+    "hash": "455de8e4ff4489d0",
     "date": "2026-12-24"
   },
   "/pl/nics-studio/": {
-    "hash": "054382f61898f2fd",
-    "date": "2026-12-18"
+    "hash": "a36e21f24f6671ef",
+    "date": "2026-12-24"
   },
   "/pl/nics-video/": {
-    "hash": "6fab4ed99fa325b9",
-    "date": "2026-12-18"
+    "hash": "4c0d6d842a2c4a32",
+    "date": "2026-12-24"
   },
   "/pl/trading/": {
-    "hash": "4ceeda226ed3933e",
-    "date": "2026-12-18"
+    "hash": "99a826f2f6628da8",
+    "date": "2026-12-24"
   },
   "/privacy/": {
-    "hash": "a8c7f59951db1020",
-    "date": "2026-12-18"
+    "hash": "7835c26e23b16aa7",
+    "date": "2026-12-24"
   },
   "/pt/": {
-    "hash": "1c235ea994daa327",
+    "hash": "66e2fdc5688c245d",
     "date": "2026-12-24"
   },
   "/pt/nics-studio/": {
-    "hash": "ebb082538cb2995a",
-    "date": "2026-12-18"
+    "hash": "24d09f1bb68a3074",
+    "date": "2026-12-24"
   },
   "/pt/nics-video/": {
-    "hash": "82f0dcc4789d0525",
-    "date": "2026-12-18"
+    "hash": "3a879e1448885e20",
+    "date": "2026-12-24"
   },
   "/pt/trading/": {
-    "hash": "3589acd6c8f86e67",
-    "date": "2026-12-18"
+    "hash": "d5344fb04aef5abe",
+    "date": "2026-12-24"
   },
   "/subtitles/": {
-    "hash": "3f5cbfec24e94b80",
-    "date": "2026-12-18"
+    "hash": "01ec760a4985871c",
+    "date": "2026-12-24"
   },
   "/terms/": {
-    "hash": "096ced6becf28550",
-    "date": "2026-12-18"
+    "hash": "600c7045c3f2b384",
+    "date": "2026-12-24"
   },
   "/tr/": {
-    "hash": "9e7d634d5b13d9ea",
+    "hash": "fe0421bf4ed4ab3d",
     "date": "2026-12-24"
   },
   "/tr/nics-studio/": {
-    "hash": "3b3f7e72d82f52a9",
-    "date": "2026-12-18"
+    "hash": "adaf7c4d9d49b1fc",
+    "date": "2026-12-24"
   },
   "/tr/nics-video/": {
-    "hash": "29939d354725a236",
-    "date": "2026-12-18"
+    "hash": "671f6894b316d708",
+    "date": "2026-12-24"
   },
   "/tr/trading/": {
-    "hash": "7b33504f01ec56f9",
-    "date": "2026-12-18"
+    "hash": "5407eeb77e1ede54",
+    "date": "2026-12-24"
   },
   "/trading/": {
-    "hash": "31f934f116698dcb",
-    "date": "2026-12-18"
+    "hash": "26330b2e70f21840",
+    "date": "2026-12-24"
   },
   "/zh/": {
-    "hash": "95636a5e3858566b",
+    "hash": "325291601c69a6c9",
     "date": "2026-12-24"
   },
   "/zh/nics-studio/": {
-    "hash": "4d895ffadf4bd1f6",
-    "date": "2026-12-18"
+    "hash": "db798f93f1ff7e99",
+    "date": "2026-12-24"
   },
   "/zh/nics-video/": {
-    "hash": "fd522d3c15bab6d2",
+    "hash": "91b2f2212eec9015",
     "date": "2026-12-24"
   },
   "/zh/trading/": {
-    "hash": "87f825a7ff045559",
-    "date": "2026-12-18"
+    "hash": "b83add95d70cacdf",
+    "date": "2026-12-24"
   }
 }

@@ -49,7 +49,7 @@ export const HERO_PRODUCTS: HeroProduct[] = [
   // NICS Vision and NICS AI Lab. NICS Trading, NICS Multimedia, NICS Real Estate,
   // Bitcoin Qnics and NICS Trading Ecosystem left the spiral (still in the menu).
   { label: "AquaTerra World", href: "https://aquaterra.aibyteconsult.com/", external: true, color: "#22d3ee" },
-  { label: "NICS Games", href: "#ecosystem", color: "#f472b6" },
+  { label: "NICS Games", href: "/nics-games", color: "#f472b6" },
   { label: "NICS Language", href: "#nics-ai-lab", color: "#a78bfa" },
   { label: "NICS Vision", href: "#nics-ai-lab", color: "#4ade80" },
   { label: "NICS AI Lab", href: "https://github.com/AI-Byte-Consult-Ltd/nics-ai-lab", external: true, color: "#6cc6ff" },

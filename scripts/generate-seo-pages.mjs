@@ -447,6 +447,14 @@ const pages = [
     schemaType: "MusicAlbum",
   },
   {
+    route: "/nics-games",
+    title: "NICS Games — Game Development by AI Byte Consult | AquaTerra World",
+    description:
+      "NICS Games is the games studio of AI Byte Consult. Our first game, AquaTerra World, is a free living simulation world co-run by our own NICS AI: browser, Windows and Android.",
+    type: "website",
+    schemaType: "WebPage",
+  },
+  {
     route: "/nics-forge",
     title: "Alessandro Studio — AI-Designed, 3D-Printed Products",
     description:
@@ -688,6 +696,7 @@ const sitemapMeta = {
   "/estate": { priority: "0.8", changefreq: "monthly" },
   "/nics-multimedia": { priority: "0.5", changefreq: "monthly" },
   "/nics-forge": { priority: "0.5", changefreq: "monthly" },
+  "/nics-games": { priority: "0.8", changefreq: "weekly" },
   "/nics-video": { priority: "0.8", changefreq: "weekly" },
   "/nics-studio": { priority: "0.6", changefreq: "monthly" },
   "/nics-windows-app": { priority: "0.9", changefreq: "weekly" },
