@@ -20,7 +20,7 @@
     "date": "2026-12-24"
   },
   "/ar/nics-video/": {
-    "hash": "a8bb89e78326804c",
+    "hash": "fd86ff3bc0bd85db",
     "date": "2026-12-25"
   },
   "/ar/trading/": {
@@ -197,10 +197,6 @@
   },
   "/nics-ecosystem/": {
     "hash": "56c402e2640f37fe",
-    "date": "2026-12-24"
-  },
-  "/nics-forge/": {
-    "hash": "3275b7c6d9057b14",
     "date": "2026-12-24"
   },
   "/nics-games/": {

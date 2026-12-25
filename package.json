@@ -33,7 +33,6 @@
     "@capacitor/share": "^8.0.3",
     "@capgo/capacitor-native-biometric": "^8.9.3",
     "@capgo/native-purchases": "^8.11.2",
-    "@google/model-viewer": "^4.3.1",
     "@hookform/resolvers": "^3.10.0",
     "@huggingface/transformers": "3.8.1",
     "@radix-ui/react-accordion": "^1.2.11",

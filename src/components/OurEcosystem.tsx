@@ -181,7 +181,7 @@ const modules: EcosystemModule[] = [
     who: "Shoppers looking for printed products today, and — soon — anyone who wants a custom object designed and printed on demand.",
     connection:
       "Applies NICS generative AI to physical products — from a text or voice request to a shipped object.",
-    cta: { label: "Visit Alessandro Studio", href: "/nics-forge" },
+    cta: { label: "Visit Alessandro Studio", href: "https://alessandro-studio.eu/", external: true },
   },
 ];
 
