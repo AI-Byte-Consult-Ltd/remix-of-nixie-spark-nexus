@@ -27,7 +27,7 @@ const productHref = (id: EcosystemProduct, lang: string) => {
   if (id === "trader") return `${prefix}/trading`;
   if (id === "video") return `${prefix}/nics-video`;
   if (id === "studio") return `${prefix}/nics-studio`;
-  if (id === "forge") return "/nics-forge";
+  if (id === "forge") return "https://alessandro-studio.eu/";
   return LAB_REPO;
 };
 

@@ -454,14 +454,6 @@ const pages = [
     type: "website",
     schemaType: "WebPage",
   },
-  {
-    route: "/nics-forge",
-    title: "Alessandro Studio — AI-Designed, 3D-Printed Products",
-    description:
-      "Alessandro Studio is part of the NICS AI ecosystem: ready-made 3D-printed pieces and a custom AI studio that turns your photo into a 3D model we print and ship to you.",
-    type: "website",
-    schemaType: "Organization",
-  },
 ];
 
 // Pixel sizes of the social preview images in public/, so og:image can carry
@@ -695,7 +687,6 @@ const sitemapMeta = {
   "/about": { priority: "0.85", changefreq: "monthly" },
   "/estate": { priority: "0.8", changefreq: "monthly" },
   "/nics-multimedia": { priority: "0.5", changefreq: "monthly" },
-  "/nics-forge": { priority: "0.5", changefreq: "monthly" },
   "/nics-games": { priority: "0.8", changefreq: "weekly" },
   "/nics-video": { priority: "0.8", changefreq: "weekly" },
   "/nics-studio": { priority: "0.6", changefreq: "monthly" },
