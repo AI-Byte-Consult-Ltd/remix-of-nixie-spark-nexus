@@ -1067,12 +1067,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aibyteconsult.com/nics-forge/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://aibyteconsult.com/bg/blog/ai-automation-small-business-bulgaria/</loc>
     <xhtml:link rel="alternate" hreflang="bg" href="https://aibyteconsult.com/bg/blog/ai-automation-small-business-bulgaria/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aibyteconsult.com/blog/ai-automation-small-business-bulgaria/" />
